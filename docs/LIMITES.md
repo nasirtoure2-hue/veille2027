@@ -21,6 +21,12 @@
 - La détection statistique (pics, termes émergents) nécessite quelques jours d'historique avant d'être significative ; la plateforme n'affiche rien plutôt que d'inventer une tendance.
 - Aucune publication n'est fabriquée : tout élément du fil provient d'une source identifiée, avec lien d'origine.
 
+## Rétention courte (si VEILLE_RETENTION_DAYS > 0)
+
+Avec une rétention de 2 jours, l'historique détaillé n'est pas conservé : recherche et fil limités à aujourd'hui et hier,
+suivi des menaces sur plusieurs semaines réduit aux compteurs quotidiens et aux synthèses, pas d'alerte « sujet émergent »
+(comparaison impossible sans historique). Exporter en CSV ce qui doit être gardé.
+
 ## Conformité juridique (à valider par votre service juridique)
 
 - **Droit d'auteur** : seuls les métadonnées, titres, liens et extraits diffusés par les éditeurs dans leurs flux sont conservés et affichés (usage interne de veille). Le texte intégral éventuellement lu sur des pages institutionnelles sert uniquement à l'analyse et n'est pas republié. Pas d'archivage de PDF sans autorisation de diffusion (option par source).

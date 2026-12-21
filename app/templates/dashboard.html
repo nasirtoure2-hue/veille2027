@@ -5,7 +5,7 @@
 <p class="sub">Situation au {{ now.isoformat()|dt }} — mise à jour automatique à l'arrivée de nouvelles publications.
 {% if not ai_on %}<br><span class="status-wait">Analyse IA inactive</span> (clé API non configurée) : classification par règles et résumés extractifs.{% endif %}</p>
 <div class="grid g4">
-  <div class="card kpi"><div class="l">Publications collectées</div><div class="v">{{ "{:,}".format(kpi.total).replace(",", " ") }}</div><div class="d">historique complet conservé</div></div>
+  <div class="card kpi"><div class="l">Publications collectées</div><div class="v">{{ "{:,}".format(kpi.total).replace(",", " ") }}</div><div class="d">{% if retention %}{{ "aujourd'hui et hier conservés" if retention == 2 else retention ~ " derniers jours conservés" }} — suppression chaque nuit{% else %}historique complet conservé{% endif %}</div></div>
   <div class="card kpi"><div class="l">Reçues aujourd'hui</div><div class="v">{{ kpi.today }}</div><div class="d"><a href="/fil?crit=2">{{ kpi.h24_high }} de criticité élevée+ (24 h)</a></div></div>
   <div class="card kpi"><div class="l">Alertes ouvertes</div><div class="v">{{ open_alerts.n }}</div><div class="d"><a href="/alertes">{{ kpi.weak }} signaux faibles (7 j)</a></div></div>
   <div class="card kpi"><div class="l">Sources actives</div><div class="v">{{ kpi.sources_on }}</div>

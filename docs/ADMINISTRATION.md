@@ -65,6 +65,12 @@ Après modification : redémarrer (`docker compose restart web worker`), puis r�
 Renseigner `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`. Les alertes en attente sont regroupées et envoyées chaque minute.
 Une erreur d'envoi apparaît dans *Journal & supervision*.
 
+## Rétention (suppression automatique)
+
+`VEILLE_RETENTION_DAYS` dans `.env` : `0` = tout conserver ; `2` = on garde aujourd'hui et hier, et chaque nuit à 00:05
+tout ce qui a été collecté avant hier est supprimé (publications, alertes, sujets, PDF, journal de collecte).
+Les compteurs quotidiens (graphiques), les synthèses et le journal d'audit sont conservés. Purge manuelle : `python -m app.cli purge`.
+
 ## Commandes utiles
 
 | Commande | Effet |

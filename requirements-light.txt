@@ -1,0 +1,12 @@
+# Installation allégée (≈ 20 Mo) pour hébergement à espace disque réduit (ex. alwaysdata gratuit).
+# Sans le module IA : classification par règles et résumés extractifs.
+# Pour activer l'IA plus tard : pip install anthropic (≈ 40 Mo supplémentaires).
+fastapi>=0.115
+uvicorn>=0.30
+jinja2>=3.1
+python-multipart>=0.0.9
+httpx>=0.27
+feedparser>=6.0
+beautifulsoup4>=4.12
+pyyaml>=6.0
+apscheduler>=3.10,<4

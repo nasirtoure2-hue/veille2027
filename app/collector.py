@@ -448,7 +448,7 @@ def ingest(source, items: list[RawItem], client: httpx.Client | None = None) -> 
         summary = first_sentences(it.excerpt or fulltext, n=3) if (it.excerpt or fulltext) else ""
         doc_type = _doc_type(source, it)
         local_file = None
-        if it.pdf_url and source["allow_download"] and client is not None:
+        if it.pdf_url and source["allow_download"] and settings.download_pdf and client is not None:
             local_file = download_pdf(client, it.pdf_url)
         ai_status = "pending" if c.relevance >= settings.ai_min_relevance else "skipped"
         now = db.now_iso()

@@ -190,6 +190,15 @@ CREATE TABLE IF NOT EXISTS audit_log (
 );
 
 CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT);
+
+-- Compteurs quotidiens conservés après la suppression des publications (graphiques, détection des pics)
+CREATE TABLE IF NOT EXISTS daily_stats (
+    day TEXT NOT NULL,
+    theme TEXT NOT NULL,
+    n INTEGER NOT NULL DEFAULT 0,
+    high INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, theme)
+);
 """
 
 _local = threading.local()

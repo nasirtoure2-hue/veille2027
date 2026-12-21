@@ -10,6 +10,8 @@
   python -m app.cli report daily|weekly       génère une synthèse
   python -m app.cli backup                    sauvegarde immédiate
   python -m app.cli check-sources             teste chaque source et affiche un rapport
+  python -m app.cli purge [--days N]          supprime les publications hors période de rétention
+  python -m app.cli run-once                  un passage complet (collecte, analyse, alertes…) pour tâche planifiée
 """
 from __future__ import annotations
 
@@ -20,7 +22,7 @@ import sys
 
 import yaml
 
-from . import analysis, auth, collector, db, signals
+from . import analysis, auth, collector, db, retention, signals
 from .backup import run_backup
 from .config import settings
 
@@ -61,6 +63,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("report"); p.add_argument("period", choices=["daily", "weekly"])
     sub.add_parser("backup")
     sub.add_parser("check-sources")
+    p = sub.add_parser("purge"); p.add_argument("--days", type=int)
+    sub.add_parser("run-once")
     a = ap.parse_args(argv)
     db.init_db()
 
@@ -102,6 +106,16 @@ def main(argv: list[str] | None = None) -> int:
         print(signals.run_detection())
     elif a.cmd == "report":
         print(f"Synthèse créée : #{signals.build_report(a.period)}")
+    elif a.cmd == "purge":
+        if not (a.days or settings.retention_days):
+            print("Rétention désactivée (VEILLE_RETENTION_DAYS=0) : rien à supprimer. Utilisez --days N pour forcer.")
+        else:
+            print(retention.purge(a.days))
+    elif a.cmd == "run-once":
+        from .worker import run_once
+        from .logsetup import setup
+        setup("worker")
+        print(run_once())
     elif a.cmd == "backup":
         print(run_backup())
     return 0

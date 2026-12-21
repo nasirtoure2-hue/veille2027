@@ -46,6 +46,7 @@ class Settings:
     http_timeout: float = float(os.environ.get("VEILLE_HTTP_TIMEOUT", "20"))
     max_workers: int = int(os.environ.get("VEILLE_COLLECT_WORKERS", "8"))
     min_relevance: int = int(os.environ.get("VEILLE_MIN_RELEVANCE", "20"))
+    heartbeat_max_s: int = int(os.environ.get("VEILLE_HEARTBEAT_MAX_S", "180"))
     scheduler_tick: int = int(os.environ.get("VEILLE_TICK_SECONDS", "20"))
     max_pdf_mb: int = int(os.environ.get("VEILLE_MAX_PDF_MB", "25"))
     fetch_fulltext: bool = _bool("VEILLE_FETCH_FULLTEXT", True)
@@ -69,6 +70,13 @@ class Settings:
     # Sauvegardes
     backup_keep: int = int(os.environ.get("VEILLE_BACKUP_KEEP", "14"))
 
+    # Rétention : nombre de jours conservés (0 = tout conserver).
+    # 2 = on garde aujourd'hui et hier ; chaque nuit, ce qui précède est supprimé.
+    retention_days: int = int(os.environ.get("VEILLE_RETENTION_DAYS", "0"))
+    download_pdf: bool = _bool("VEILLE_DOWNLOAD_PDF", True)
+    log_max_mb: int = int(os.environ.get("VEILLE_LOG_MAX_MB", "10"))
+    log_backups: int = int(os.environ.get("VEILLE_LOG_BACKUPS", "10"))
+
     @property
     def db_path(self) -> Path:
         return self.data_dir / "veille.db"
@@ -76,7 +84,10 @@ class Settings:
     @property
     def ai_available(self) -> bool:
         has_cred = bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
-        return self.ai_enabled and has_cred
+        if not (self.ai_enabled and has_cred):
+            return False
+        import importlib.util
+        return importlib.util.find_spec("anthropic") is not None  # absent dans l'installation allégée
 
     @property
     def smtp_configured(self) -> bool:

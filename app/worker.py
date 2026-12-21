@@ -6,7 +6,8 @@ Tâches planifiées :
 - toutes les 60 s : envoi des alertes par e-mail ;
 - toutes les 10 min : détection des signaux faibles et des pics ; analyse des rapprochements ;
 - chaque jour 06:30 : synthèse quotidienne ; lundi 06:45 : synthèse hebdomadaire ;
-- chaque jour 03:15 : sauvegarde de la base.
+- chaque jour 03:15 : sauvegarde de la base ;
+- chaque jour 00:05 : suppression des publications hors période de rétention (si VEILLE_RETENTION_DAYS > 0).
 """
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from apscheduler.schedulers.blocking import BlockingScheduler
 from apscheduler.triggers.cron import CronTrigger
 
-from . import alerts, analysis, collector, db, signals
+from . import alerts, analysis, collector, db, retention, signals
 from .backup import run_backup
 from .config import settings
 from .logsetup import setup
@@ -73,6 +74,8 @@ def main() -> None:
     sched.add_job(safe(signals.build_report, "daily"), CronTrigger(hour=6, minute=30), id="daily")
     sched.add_job(safe(signals.build_report, "weekly"), CronTrigger(day_of_week="mon", hour=6, minute=45), id="weekly")
     sched.add_job(safe(run_backup), CronTrigger(hour=3, minute=15), id="backup")
+    if settings.retention_days > 0:
+        sched.add_job(safe(retention.purge), CronTrigger(hour=0, minute=5), id="purge")
 
     def stop(*_):
         log.info("Arrêt demandé")
@@ -84,6 +87,50 @@ def main() -> None:
     signal.signal(signal.SIGINT, stop)
     safe(collect_tick)()
     sched.start()
+
+
+def run_once() -> dict:
+    """Un passage complet, pour un hébergement sans processus permanent (tâche planifiée
+    toutes les 5 minutes par exemple). Un verrou empêche deux passages simultanés."""
+    import fcntl
+    from datetime import datetime as _dt
+    from zoneinfo import ZoneInfo
+
+    settings.ensure_dirs()
+    lock = open(settings.data_dir / "run_once.lock", "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        return {"skipped": "passage précédent encore en cours"}
+    db.init_db()
+    heartbeat()
+    res: dict = {}
+    sids = collector.due_sources()
+    list(_pool.map(lambda s: collector.collect_source(s), sids))
+    res["sources_collectees"] = len(sids)
+    heartbeat()
+    res["analyses_ia"] = analysis.process_queue()
+    res["emails"] = alerts.dispatch_emails()
+    now = _dt.now(ZoneInfo(settings.timezone))
+    today = now.date().isoformat()
+    last = db.kv_get("last_detect")
+    if not last or (_dt.fromisoformat(last) - _dt.fromisoformat(db.now_iso())).total_seconds() < -540:
+        res["detection"] = signals.run_detection()
+        analysis.analyze_clusters()
+        db.kv_set("last_detect", db.now_iso())
+    if settings.retention_days > 0 and db.kv_get("purge_day") != today:
+        res["purge"] = retention.purge()
+        db.kv_set("purge_day", today)
+    if (now.hour, now.minute) >= (6, 30) and db.kv_get("report_daily_day") != today:
+        signals.build_report("daily")
+        db.kv_set("report_daily_day", today)
+        if now.weekday() == 0:
+            signals.build_report("weekly")
+    if (now.hour, now.minute) >= (3, 15) and db.kv_get("backup_day") != today:
+        run_backup()
+        db.kv_set("backup_day", today)
+    heartbeat()
+    return res
 
 
 if __name__ == "__main__":

@@ -24,27 +24,55 @@ def _utc(days: float = 0, hours: float = 0) -> str:
     return (datetime.now(timezone.utc) - timedelta(days=days, hours=hours)).isoformat()
 
 
+# --------------------------------------------------------- compteurs quotidiens
+def daily_counts(days: int) -> dict[str, dict[str, list[int]]]:
+    """{jour local: {thème: [publications, criticité élevée+]}} sur N jours, en combinant
+    les publications présentes et les compteurs conservés après suppression (daily_stats)."""
+    from zoneinfo import ZoneInfo
+    tz = ZoneInfo(settings.timezone)
+    today = datetime.now(timezone.utc).astimezone(tz).date()
+    start = today - timedelta(days=days - 1)
+    out: dict[str, dict[str, list[int]]] = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+    for r in db.q("SELECT day, theme, n, high FROM daily_stats WHERE day >= ?", (start.isoformat(),)):
+        v = out[r["day"]][r["theme"]]
+        v[0] += r["n"]; v[1] += r["high"]
+    since = (datetime.combine(start, datetime.min.time(), tzinfo=tz)).astimezone(timezone.utc).isoformat()
+    for r in db.q("SELECT collected_at, COALESCE(theme, '-') theme, criticity FROM articles WHERE collected_at >= ?", (since,)):
+        day = datetime.fromisoformat(r["collected_at"]).astimezone(tz).date().isoformat()
+        v = out[day][r["theme"]]
+        v[0] += 1; v[1] += 1 if r["criticity"] >= 2 else 0
+    return out
+
+
+def history_days() -> int:
+    first = db.q1("SELECT MIN(d) m FROM (SELECT MIN(day) d FROM daily_stats UNION ALL SELECT MIN(substr(collected_at,1,10)) FROM articles)")
+    if not first or not first["m"]:
+        return 0
+    return (datetime.now(timezone.utc).date() - datetime.fromisoformat(first["m"]).date()).days
+
+
 # --------------------------------------------------------- pics de volume
 def volume_anomalies(baseline_days: int = 14, min_count: int = 5, z_threshold: float = 2.5) -> list[dict]:
     """Compare le volume des dernières 24 h à la moyenne quotidienne des N jours précédents, par thème."""
     tx = load()
     out = []
-    since = _utc(days=baseline_days + 1)
-    rows = db.q("SELECT theme, collected_at FROM articles WHERE collected_at >= ? AND theme IS NOT NULL", (since,))
-    now = datetime.now(timezone.utc)
+    # Comparaison par jour civil (heure locale) : jour en cours vs jours précédents
+    counts_by_day = daily_counts(baseline_days + 1)
+    from zoneinfo import ZoneInfo
+    today = datetime.now(timezone.utc).astimezone(ZoneInfo(settings.timezone)).date()
+    days_list = [(today - timedelta(days=i)).isoformat() for i in range(baseline_days + 1)]
     per_theme: dict[str, list[int]] = defaultdict(lambda: [0] * (baseline_days + 1))
-    for r in rows:
-        age_days = int((now - datetime.fromisoformat(r["collected_at"])).total_seconds() // 86400)
-        if 0 <= age_days <= baseline_days:
-            per_theme[r["theme"]][age_days] += 1
+    for i, d in enumerate(days_list):
+        for theme, v in counts_by_day.get(d, {}).items():
+            if theme != "-":
+                per_theme[theme][i] = v[0]
     # Pas d'historique suffisant = pas d'appréciation (on ne prétend pas détecter un pic).
-    first = db.q1("SELECT MIN(collected_at) m FROM articles")
-    history_days = (now - datetime.fromisoformat(first["m"])).days if first and first["m"] else 0
-    if history_days < 3:
+    hist = history_days()
+    if hist < 3:
         return []
     for theme, counts in per_theme.items():
         current = counts[0]
-        base = counts[1 : min(baseline_days, history_days) + 1]
+        base = counts[1 : min(baseline_days, hist) + 1]
         if not base:
             continue
         mean = sum(base) / len(base)
@@ -121,7 +149,7 @@ def run_detection() -> dict:
                          "Appréciation statistique : peut traduire un événement en cours ou un effet de couverture.",
                          theme=a["theme"], dedup_key=f"pic:{a['theme']}:{day}"):
             n += 1
-    for t in emerging_terms():
+    for t in (emerging_terms() if history_days() >= 7 else []):
         if t["sources"] >= 3 and t["is_new"]:
             if alerts.create(1, "signal_faible", f"Sujet émergent : « {t['term']} »",
                              f"Terme absent des 30 derniers jours, apparu dans {t['recent']} publications de {t['sources']} sources distinctes en 48 h. "
@@ -141,25 +169,17 @@ def run_detection() -> dict:
 # --------------------------------------------------------- séries temporelles
 def timeseries(days: int = 30) -> dict:
     tx = load()
-    start = (datetime.now(timezone.utc) - timedelta(days=days - 1)).date()
-    labels = [(start + timedelta(days=i)).isoformat() for i in range(days)]
-    idx = {d: i for i, d in enumerate(labels)}
-    series = {code: [0] * days for code in tx.themes}
-    total = [0] * days
-    crit = [0] * days
-    for r in db.q("SELECT substr(collected_at,1,10) d, theme, criticity FROM articles WHERE collected_at >= ?", (start.isoformat(),)):
-        i = idx.get(r["d"])
-        if i is None:
-            continue
-        total[i] += 1
-        if r["theme"] in series:
-            series[r["theme"]][i] += 1
-        if r["criticity"] >= 2:
-            crit[i] += 1
+    from zoneinfo import ZoneInfo
+    today = datetime.now(timezone.utc).astimezone(ZoneInfo(settings.timezone)).date()
+    labels = [(today - timedelta(days=days - 1 - i)).isoformat() for i in range(days)]
+    counts = daily_counts(days)
+    series = {code: [counts.get(d, {}).get(code, [0, 0])[0] for d in labels] for code in tx.themes}
+    total = [sum(v[0] for v in counts.get(d, {}).values()) for d in labels]
+    high = [sum(v[1] for v in counts.get(d, {}).values()) for d in labels]
     return {
         "labels": labels,
         "total": total,
-        "high": crit,
+        "high": high,
         "themes": [{"code": c, "label": tx.themes[c]["label"], "color": tx.themes[c]["color"], "data": series[c]} for c in tx.themes],
     }
 

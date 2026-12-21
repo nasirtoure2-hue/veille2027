@@ -104,11 +104,11 @@ def check_csrf(user, token: str) -> None:
 def render(request: Request, name: str, user, **ctx: Any) -> HTMLResponse:
     tx = load()
     hb = db.kv_get("worker_heartbeat")
-    worker_ok = bool(hb) and (datetime.now(timezone.utc) - datetime.fromisoformat(hb)).total_seconds() < 180
+    worker_ok = bool(hb) and (datetime.now(timezone.utc) - datetime.fromisoformat(hb)).total_seconds() < settings.heartbeat_max_s
     open_alerts = db.q1("SELECT COUNT(*) n, MAX(level) m FROM alerts WHERE acknowledged_at IS NULL")
     return templates.TemplateResponse(request, name, {
         "user": user, "tx": tx, "worker_ok": worker_ok, "worker_hb": hb, "open_alerts": open_alerts,
-        "ai_on": settings.ai_available, "path": request.url.path, **ctx,
+        "ai_on": settings.ai_available, "retention": settings.retention_days, "path": request.url.path, **ctx,
     })
 
 
@@ -578,7 +578,7 @@ def account_save(action: str = Form(...), email: str = Form(""), alert_email_lev
 def health():
     hb = db.kv_get("worker_heartbeat")
     age = int((datetime.now(timezone.utc) - datetime.fromisoformat(hb)).total_seconds()) if hb else None
-    ok = age is not None and age < 180
+    ok = age is not None and age < settings.heartbeat_max_s
     return JSONResponse({"status": "ok" if ok else "degraded", "worker_heartbeat_age_s": age}, status_code=200 if ok else 503)
 
 

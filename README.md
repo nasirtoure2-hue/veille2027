@@ -36,6 +36,7 @@ uvicorn app.web:app --port 8000        # interface : http://localhost:8000
 ## Mise en production (accessible 24 h/24, ordinateur personnel éteint)
 
 Voir **`docs/DEPLOIEMENT.md`** : un petit serveur (VPS) + `sudo bash deploy/install.sh`.
+Hébergement gratuit alwaysdata (version allégée, rétention 2 jours) : **`deploy/alwaysdata/GUIDE.md`**.
 
 ## Documentation
 
