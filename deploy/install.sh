@@ -9,8 +9,16 @@ if ! command -v docker >/dev/null; then
 fi
 [ -f .env ] || { cp .env.example .env; echo ">> Complétez le fichier .env (DOMAIN, VEILLE_ADMIN_PASSWORD, ANTHROPIC_API_KEY, SMTP_*) puis relancez ce script."; exit 1; }
 mkdir -p data && chown -R 1000:1000 data
-# Pare-feu : seuls SSH, HTTP et HTTPS sont ouverts
-if command -v ufw >/dev/null; then ufw allow OpenSSH; ufw allow 80/tcp; ufw allow 443/tcp; ufw --force enable; fi
+# Pare-feu : seuls SSH, HTTP et HTTPS sont ouverts.
+# Les images Ubuntu d'Oracle Cloud filtrent déjà avec iptables (ufw y est déconseillé) : on y ouvre 80/443.
+if command -v netfilter-persistent >/dev/null && iptables -S INPUT | grep -q "REJECT"; then
+  for p in 80 443; do
+    iptables -C INPUT -p tcp -m state --state NEW --dport $p -j ACCEPT 2>/dev/null || iptables -I INPUT 6 -p tcp -m state --state NEW --dport $p -j ACCEPT
+  done
+  netfilter-persistent save
+elif command -v ufw >/dev/null; then
+  ufw allow OpenSSH; ufw allow 80/tcp; ufw allow 443/tcp; ufw --force enable
+fi
 docker compose build
 docker compose run --rm web python -m app.cli init
 docker compose run --rm web python -m app.cli import-sources
