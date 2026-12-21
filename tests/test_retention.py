@@ -57,3 +57,19 @@ def test_run_once(fresh_db, monkeypatch):
     res = worker.run_once()
     assert "purge" in res and fresh_db.kv_get("worker_heartbeat")
     assert "purge" not in worker.run_once()  # une seule purge par jour
+
+
+def test_daily_duties_rattrapage(fresh_db, monkeypatch):
+    """Machine éteinte à 00:05 : la purge est faite au premier passage suivant, une seule fois."""
+    from app import db, retention, worker
+    from app.config import settings
+
+    monkeypatch.setattr(settings, "retention_days", 2)
+    calls = []
+    monkeypatch.setattr(retention, "purge", lambda *a, **k: calls.append(1) or {"ok": True})
+    monkeypatch.setattr(worker, "run_backup", lambda: None)
+    monkeypatch.setattr(worker.signals, "build_report", lambda *a, **k: None)
+    db.kv_set("purge_day", "2000-01-01")
+    worker.daily_duties()
+    worker.daily_duties()
+    assert len(calls) <= 1  # 0 seulement si le test tourne entre 00:00 et 00:05

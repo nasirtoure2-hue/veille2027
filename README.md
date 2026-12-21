@@ -22,16 +22,22 @@ les classe, les analyse (IA facultative), détecte les signaux faibles et émet 
 | Sécurité | Comptes et rôles (lecteur, analyste, administrateur), mots de passe scrypt, CSRF, anti-force brute, en-têtes de sécurité, HTTPS, journal d'audit |
 | Exploitation | Sauvegardes quotidiennes avec rotation, journaux, page de supervision, sonde `/api/health`, conteneurs redémarrés automatiquement |
 
-## Démarrage rapide (poste local, pour essai)
+## Utilisation sur votre ordinateur
 
-```bash
-python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-python -m app.cli import-sources
-python -m app.cli create-user admin --role admin
-python -m app.worker &                 # collecte continue
-uvicorn app.web:app --port 8000        # interface : http://localhost:8000
-```
+Prérequis : Python 3.11 ou plus récent (https://www.python.org/downloads/ ; sous Windows, cocher « Add python.exe to PATH »).
+
+- **Windows** : double-cliquer sur `lancer.bat`.
+- **macOS / Linux** : dans un terminal, `./lancer.sh`.
+
+Au premier lancement, le script installe tout (quelques minutes), crée le fichier `.env`, importe les sources
+et demande l'identifiant et le mot de passe administrateur. Le navigateur s'ouvre ensuite sur
+http://127.0.0.1:8000. Les lancements suivants démarrent directement. **Ctrl+C** (ou fermer la fenêtre) arrête tout.
+
+- La collecte ne fonctionne que tant que la fenêtre est ouverte et l'ordinateur allumé (ni veille ni arrêt).
+- Rétention par défaut : aujourd'hui + hier (`VEILLE_RETENTION_DAYS=2` dans `.env`). La purge nocturne, la
+  sauvegarde et la synthèse quotidienne manquées pendant que l'ordinateur était éteint sont faites au démarrage suivant.
+- Le site n'écoute que sur 127.0.0.1 : il n'est pas accessible depuis d'autres appareils du réseau.
+- Port occupé : `python lancer.py --port 8080`.
 
 ## Mise en production (accessible 24 h/24, ordinateur personnel éteint)
 

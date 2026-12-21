@@ -17,7 +17,6 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from apscheduler.schedulers.blocking import BlockingScheduler
-from apscheduler.triggers.cron import CronTrigger
 
 from . import alerts, analysis, collector, db, retention, signals
 from .backup import run_backup
@@ -71,11 +70,9 @@ def main() -> None:
     sched.add_job(safe(alerts.dispatch_emails), "interval", seconds=60, id="mail")
     sched.add_job(safe(signals.run_detection), "interval", minutes=10, id="signals")
     sched.add_job(safe(analysis.analyze_clusters), "interval", minutes=10, id="clusters")
-    sched.add_job(safe(signals.build_report, "daily"), CronTrigger(hour=6, minute=30), id="daily")
-    sched.add_job(safe(signals.build_report, "weekly"), CronTrigger(day_of_week="mon", hour=6, minute=45), id="weekly")
-    sched.add_job(safe(run_backup), CronTrigger(hour=3, minute=15), id="backup")
-    if settings.retention_days > 0:
-        sched.add_job(safe(retention.purge), CronTrigger(hour=0, minute=5), id="purge")
+    # Tâches quotidiennes (purge après 00:05, sauvegarde après 03:15, synthèse après 06:30) :
+    # vérifiées toutes les 5 minutes, donc rattrapées au démarrage si la machine était éteinte.
+    sched.add_job(safe(daily_duties), "interval", minutes=5, id="daily")
 
     def stop(*_):
         log.info("Arrêt demandé")
@@ -86,20 +83,22 @@ def main() -> None:
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
     safe(collect_tick)()
+    safe(daily_duties)()
     sched.start()
 
 
 def run_once() -> dict:
     """Un passage complet, pour un hébergement sans processus permanent (tâche planifiée
     toutes les 5 minutes par exemple). Un verrou empêche deux passages simultanés."""
-    import fcntl
     from datetime import datetime as _dt
-    from zoneinfo import ZoneInfo
 
     settings.ensure_dirs()
     lock = open(settings.data_dir / "run_once.lock", "w")
     try:
+        import fcntl
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except ImportError:  # Windows : pas de verrou (lancer un seul passage à la fois)
+        pass
     except BlockingIOError:
         return {"skipped": "passage précédent encore en cours"}
     db.init_db()
@@ -111,25 +110,37 @@ def run_once() -> dict:
     heartbeat()
     res["analyses_ia"] = analysis.process_queue()
     res["emails"] = alerts.dispatch_emails()
-    now = _dt.now(ZoneInfo(settings.timezone))
-    today = now.date().isoformat()
     last = db.kv_get("last_detect")
     if not last or (_dt.fromisoformat(last) - _dt.fromisoformat(db.now_iso())).total_seconds() < -540:
         res["detection"] = signals.run_detection()
         analysis.analyze_clusters()
         db.kv_set("last_detect", db.now_iso())
-    if settings.retention_days > 0 and db.kv_get("purge_day") != today:
+    res.update(daily_duties())
+    heartbeat()
+    return res
+
+
+def daily_duties() -> dict:
+    """Purge de rétention, sauvegarde et synthèses, une fois par jour local chacune.
+    Une tâche manquée (machine éteinte) est exécutée au passage suivant."""
+    from datetime import datetime as _dt
+    from zoneinfo import ZoneInfo
+
+    now = _dt.now(ZoneInfo(settings.timezone))
+    today = now.date().isoformat()
+    res: dict = {}
+    if settings.retention_days > 0 and (now.hour, now.minute) >= (0, 5) and db.kv_get("purge_day") != today:
         res["purge"] = retention.purge()
         db.kv_set("purge_day", today)
-    if (now.hour, now.minute) >= (6, 30) and db.kv_get("report_daily_day") != today:
-        signals.build_report("daily")
-        db.kv_set("report_daily_day", today)
-        if now.weekday() == 0:
-            signals.build_report("weekly")
     if (now.hour, now.minute) >= (3, 15) and db.kv_get("backup_day") != today:
         run_backup()
         db.kv_set("backup_day", today)
-    heartbeat()
+    if (now.hour, now.minute) >= (6, 30) and db.kv_get("report_daily_day") != today:
+        signals.build_report("daily")
+        db.kv_set("report_daily_day", today)
+        res["synthese"] = "quotidienne"
+        if now.weekday() == 0:
+            signals.build_report("weekly")
     return res
 
 

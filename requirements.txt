@@ -8,3 +8,5 @@ beautifulsoup4>=4.12
 pyyaml>=6.0
 apscheduler>=3.10,<4
 anthropic>=0.70
+# Base des fuseaux horaires (indispensable sous Windows)
+tzdata>=2024.1
