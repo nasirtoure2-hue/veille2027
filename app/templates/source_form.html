@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Source{% endblock %}
+{% block content %}
+<p><a href="/sources">← Sources</a></p>
+<h1>{{ 'Modifier la source' if s else 'Nouvelle source' }}</h1>
+<form class="card" method="post" action="/sources/enregistrer">
+<input type="hidden" name="csrf" value="{{ user.csrf }}"><input type="hidden" name="sid" value="{{ s.id if s else '' }}">
+<div class="grid g3">
+  <div><label>Identifiant unique</label><input name="key" value="{{ s.key if s else '' }}" required pattern="[a-z0-9\-]+"></div>
+  <div><label>Nom affiché</label><input name="name" value="{{ s.name if s else '' }}" required></div>
+  <div><label>Catégorie</label><select name="category">{% for k, v in CATEGORIES.items() %}<option value="{{ k }}" {{ 'selected' if s and s.category == k }}>{{ v }}</option>{% endfor %}</select></div>
+  <div><label>Type de collecte</label><select name="type">{% for t in ['rss','html','gdelt','hal','openalex'] %}<option {{ 'selected' if s and s.type == t }}>{{ t }}</option>{% endfor %}</select></div>
+  <div style="grid-column:span 2"><label>URL (flux RSS/Atom, page de liste, ou point d'accès API)</label><input name="url" value="{{ s.url if s else '' }}" required></div>
+  <div><label>Intervalle (secondes, min. 60)</label><input type="number" name="interval_seconds" min="60" value="{{ s.interval_seconds if s else 600 }}"></div>
+  <div><label>Fiabilité</label><select name="reliability">{% for r, l in [('A','A — officielle / primaire'),('B','B — média ou organisme reconnu'),('C','C — agrégateur, à recouper')] %}<option value="{{ r }}" {{ 'selected' if s and s.reliability == r }}>{{ l }}</option>{% endfor %}</select></div>
+  <div><label>Langue</label><input name="lang" value="{{ s.lang if s else 'fr' }}"></div>
+  <div style="grid-column:span 3"><label>Paramètres (JSON) — ex. pour html : {"link_selector": "a[href*='/actualites/']", "include": "/actualites/"}</label><textarea name="params">{{ s.params if s else '{}' }}</textarea></div>
+  <div style="grid-column:span 3"><label>Notes</label><input name="notes" value="{{ s.notes if s else '' }}"></div>
+</div>
+<div class="row" style="margin:12px 0">
+  <label><input type="checkbox" name="enabled" value="1" style="width:auto" {{ 'checked' if not s or s.enabled }}> Active</label>
+  <label><input type="checkbox" name="critical" value="1" style="width:auto" {{ 'checked' if s and s.critical }}> Prioritaire</label>
+  <label><input type="checkbox" name="keep_all" value="1" style="width:auto" {{ 'checked' if s and s.keep_all }}> Tout conserver (pas de filtre hors-sujet)</label>
+  <label><input type="checkbox" name="allow_download" value="1" style="width:auto" {{ 'checked' if s and s.allow_download }}> Archiver les PDF (diffusion autorisée)</label>
+</div>
+<p class="meta">Avant d'ajouter une page HTML, vérifiez que l'éditeur ne propose pas de flux RSS ou d'API et que ses conditions d'utilisation autorisent la surveillance automatisée. Le collecteur respecte robots.txt.</p>
+<button>Enregistrer</button></form>
+{% if runs %}<div class="card" style="margin-top:14px"><h2>Dernières collectes</h2><table class="tbl"><thead><tr><th>Date</th><th>État</th><th>Durée</th><th>Récupérés</th><th>Nouveaux</th><th>Hors-sujet</th><th>Doublons</th><th>Erreur</th></tr></thead><tbody>
+{% for r in runs %}<tr><td>{{ r.started_at|dt }}</td><td class="{{ 'status-ok' if r.status=='ok' else 'status-ko' }}">{{ r.status }}</td><td>{{ r.duration_ms }} ms</td><td>{{ r.fetched }}</td><td>{{ r.new_items }}</td><td>{{ r.off_topic }}</td><td>{{ r.duplicates }}</td><td class="meta">{{ r.error or '' }}</td></tr>{% endfor %}
+</tbody></table></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,107 @@
+# =====================================================================
+# Classification des risques — Veille présidentielle 2027
+# ---------------------------------------------------------------------
+# Chaque thème (A–F) contient des sous-risques. Chaque sous-risque a une
+# liste de mots-clés (FR + EN). Règles de syntaxe des mots-clés :
+#   - insensible à la casse et aux accents ;
+#   - "mot*"  = préfixe (désinformation*, cyberattaqu*) ;
+#   - "a b"   = expression exacte ;
+#   - suffixe "^N" = poids N (défaut 1). Les poids alimentent la pertinence.
+# "critical_terms" : termes qui élèvent la criticité potentielle (1=modéré,
+# 2=élevé, 3=critique). Ces niveaux sont une appréciation automatique
+# indicative, et non une certitude : l'analyste reste décisionnaire.
+# =====================================================================
+
+election_context:
+  # Termes qui rattachent une publication à l'échéance électorale.
+  strong:   ["présidentielle*^3", "presidential election^3", "élection présidentielle^3", "2027^2", "campagne présidentielle^3",
+             "scrutin*^2", "bureau de vote^2", "bureaux de vote^2", "candidat*^2", "parrainages^2", "conseil constitutionnel^2",
+             "processus électoral^3", "electoral process^3", "election integrity^3", "intégrité du scrutin^3",
+             "comptes de campagne^2", "cnccfp^2", "élections^2", "election*^1", "électora*^2", "vote*^1"]
+  france:   ["france^2", "français*^1", "french^1", "paris^1", "élysée^2", "elysee^2", "matignon^1", "assemblée nationale^1",
+             "sénat^1", "gouvernement^1", "ministère de l'intérieur^2", "place beauvau^2", "viginum^3", "anssi^2", "sgdsn^2", "arcom^2"]
+
+themes:
+  A:
+    label: "Sécurité et ordre public"
+    color: "#c2410c"
+    risks:
+      A1: { label: "Terrorisme et extrémisme violent", keywords: ["terroris*^3", "attentat*^3", "djihad*^2", "jihad*^2", "dgsi^2", "pnat^2", "extrémis*^2", "ultradroite^3", "ultragauche^3", "ultra-droite^3", "ultra-gauche^3", "terror*^2", "plot^1"] }
+      A2: { label: "Violences politiques", keywords: ["violence politique^3", "violences politiques^3", "political violence^3", "agression d'un élu^3", "agressions d'élus^3", "agressé*^1", "permanence vandalisée^2", "permanence saccagée^2", "militants agressés^2"] }
+      A3: { label: "Radicalisation", keywords: ["radicalis*^3", "groupuscule*^2", "dissolution^1", "mouvance*^1", "milice*^2"] }
+      A4: { label: "Menaces contre candidats, élus, institutions", keywords: ["menace de mort^3", "menaces de mort^3", "death threat*^3", "menacé*^1", "protection rapprochée^2", "tentative d'assassinat^3", "assassinat^2", "harcèlement des élus^3", "sécurité des candidats^3", "intimidation*^2"] }
+      A5: { label: "Troubles à l'ordre public", keywords: ["émeute*^3", "riot*^2", "affrontements^2", "maintien de l'ordre^2", "black bloc^2", "manifestation violente^3", "dégradations^1", "couvre-feu^2", "ordre public^2"] }
+      A6: { label: "Menaces sur les opérations électorales", keywords: ["bureau de vote^2", "bureaux de vote^2", "urnes^2", "fraude électorale^3", "electoral fraud^3", "dépouillement^2", "procurations^2", "listes électorales^2", "machines à voter^3"] }
+  B:
+    label: "Désinformation et manipulation de l'information"
+    color: "#7c3aed"
+    risks:
+      B1: { label: "Campagnes de désinformation", keywords: ["désinformation^3", "disinformation^3", "misinformation^2", "infox^3", "fake news^2", "fausses informations^3", "fausse information^3", "manipulation de l'information^3", "information manipulation^3", "fimi^3", "propagande^2", "propaganda^2", "complotis*^2", "conspira*^1"] }
+      B2: { label: "Ingérences étrangères (informationnelles)", keywords: ["ingérence*^3", "interference*^2", "foreign influence^3", "influence étrangère^3", "viginum^3", "doppelgänger^3", "doppelganger^3", "storm-1516^3", "storm-1679^3", "matriochka^3", "matryoshka^3", "portal kombat^3", "pravda network^3", "réseau pravda^3", "spamouflage^3"] }
+      B3: { label: "Fausses informations sur candidats et institutions", keywords: ["rumeur*^2", "fausse rumeur^3", "diffamation^1", "faux site*^2", "usurpation^2", "typosquatting^3", "site clone^3", "faux articles^3"] }
+      B4: { label: "Manipulation des réseaux sociaux", keywords: ["bots^2", "bot network^3", "faux comptes^3", "fake accounts^3", "inauthentic*^3", "comportement inauthentique^3", "astroturf*^3", "trolls^2", "ferme à trolls^3", "troll farm^3", "amplification artificielle^3", "x (twitter)^1", "tiktok^1", "telegram^1", "réseaux sociaux^1", "algorithm*^1", "dsa^2", "digital services act^2"] }
+      B5: { label: "Deepfakes et contenus générés par IA", keywords: ["deepfake*^3", "hypertrucage*^3", "trucage^2", "contenu généré par ia^3", "ia générative^2", "generative ai^2", "voice cloning^3", "clonage de voix^3", "vidéo truquée^3", "synthetic media^3", "manipulated video^3"] }
+      B6: { label: "Opérations informationnelles coordonnées / cyberactivisme", keywords: ["opération d'influence^3", "influence operation*^3", "coordinated^2", "coordonnée*^1", "campagne coordonnée^3", "hacktivis*^3", "cyberactivis*^3", "lutte informationnelle^3", "guerre informationnelle^3", "information warfare^3", "narratif*^1", "narrative*^1"] }
+  C:
+    label: "Cyber et numérique"
+    color: "#0369a1"
+    risks:
+      C1: { label: "Cyberattaques contre les institutions", keywords: ["cyberattaqu*^3", "cyber-attaqu*^3", "cyberattack*^3", "cyber attack*^3", "cybersécurité^1", "cybersecurity^1", "piratage^3", "piraté*^2", "hack*^2", "intrusion*^2", "cert-fr^2", "anssi^2", "apt28^3", "apt29^3", "fancy bear^3", "sandworm^3"] }
+      C2: { label: "Attaques contre les systèmes électoraux", keywords: ["vote électronique^3", "e-voting^3", "système électoral^3", "election infrastructure^3", "procuration en ligne^2", "maprocuration^3", "plateforme électorale^2"] }
+      C3: { label: "Rançongiciels et attaques informatiques", keywords: ["rançongiciel*^3", "ransomware*^3", "lockbit^3", "extorsion^2", "ddos^3", "déni de service^3", "noname057^3", "malware*^2", "logiciel malveillant^2", "phishing^2", "hameçonnage^2", "vulnérabilité*^1", "vulnerabilit*^1", "zero-day^2", "cve-^1"] }
+      C4: { label: "Compromission de données sensibles", keywords: ["fuite de données^3", "data breach^3", "data leak^3", "fuite*^1", "leak*^1", "exfiltration^3", "hack and leak^3", "macronleaks^3", "données personnelles^2", "cnil^1"] }
+      C5: { label: "Attaques contre les infrastructures numériques", keywords: ["infrastructure critique^3", "infrastructures critiques^3", "critical infrastructure^3", "sabotage^3", "câble sous-marin^2", "panne massive^2", "réseau électrique^1"] }
+      C6: { label: "Menaces contre médias et organisations politiques", keywords: ["site du parti^3", "partis politiques^1", "équipe de campagne^2", "campaign staff^2", "média piraté^3", "journalistes visés^3", "espionnage^3", "espionage^3", "pegasus^3", "logiciel espion^3", "spyware^3"] }
+  D:
+    label: "Politique et institutionnel"
+    color: "#15803d"
+    risks:
+      D1: { label: "Instabilité politique et institutionnelle", keywords: ["motion de censure^3", "censure du gouvernement^3", "dissolution^2", "démission du gouvernement^3", "instabilité^2", "crise politique^3", "crise institutionnelle^3", "remaniement^1", "49.3^2", "article 49^2", "gouvernement renversé^3", "cohabitation^1"] }
+      D2: { label: "Crise de confiance envers les institutions", keywords: ["défiance^2", "crise de confiance^3", "confiance dans les institutions^3", "abstention^2", "baromètre de la confiance^3", "cevipof^2", "antiparlementaris*^3"] }
+      D3: { label: "Contestation des résultats et de la légitimité", keywords: ["contestation des résultats^3", "contester les résultats^3", "élection volée^3", "stolen election^3", "fraude massive^3", "légitimité du scrutin^3", "recours^1", "annulation de l'élection^3", "invalidation^2"] }
+      D4: { label: "Blocage institutionnel", keywords: ["blocage institutionnel^3", "paralysie^2", "article 16^3", "vacance du pouvoir^3", "budget rejeté^2", "shutdown^1", "loi spéciale^2"] }
+      D5: { label: "Tensions politiques à risque", keywords: ["polarisation politique^2", "tensions politiques^2", "inéligibilité^3", "ineligibility^3", "exécution provisoire^3", "procès^1", "condamnation^1", "affaire judiciaire^1", "financement de campagne^2"] }
+  E:
+    label: "Géopolitique et ingérences étrangères"
+    color: "#b91c1c"
+    risks:
+      E1: { label: "Influence d'États étrangers", keywords: ["russie^2", "russia^2", "kremlin^2", "chine^2", "china^2", "iran^2", "azerbaïdjan^2", "azerbaijan^2", "turquie^1", "algérie^1", "états-unis^1", "musk^1", "soft power^2", "puissance étrangère^3", "foreign power^3", "état étranger^3"] }
+      E2: { label: "Opérations de déstabilisation", keywords: ["déstabilisation^3", "destabiliz*^3", "destabilis*^3", "guerre hybride^3", "hybrid warfare^3", "hybrid threat*^3", "menace hybride^3", "menaces hybrides^3", "sabotage^2", "mains rouges^3", "étoiles de david^3", "cercueils^2", "provocation*^1"] }
+      E3: { label: "Interférences dans le débat public", keywords: ["ingérence dans les élections^3", "election interference^3", "election meddling^3", "interférence*^3", "ingérence étrangère^3", "foreign interference^3"] }
+      E4: { label: "Instrumentalisation des tensions internationales", keywords: ["ukraine^1", "gaza^1", "israël^1", "nouvelle-calédonie^2", "outre-mer^1", "afrique^1", "sahel^1", "instrumentalis*^2"] }
+      E5: { label: "Financement étranger illicite", keywords: ["financement étranger^3", "foreign funding^3", "prêt russe^3", "financement illégal^3", "financement illicite^3", "dark money^2", "corruption^2", "blanchiment^2", "hatvp^2"] }
+      E6: { label: "Réseaux d'influence étrangers", keywords: ["agent d'influence^3", "agents d'influence^3", "réseau d'influence^3", "influence network^3", "lobbying^1", "proxy^1", "relais d'influence^3", "espion*^2", "dgse^1"] }
+  F:
+    label: "Sociétal et économique"
+    color: "#a16207"
+    risks:
+      F1: { label: "Tensions sociales", keywords: ["tensions sociales^3", "colère sociale^3", "malaise social^2", "fracture sociale^2", "mécontentement^1"] }
+      F2: { label: "Mobilisations et mouvements contestataires", keywords: ["grève*^2", "strike*^1", "mobilisation*^2", "manifestation*^2", "gilets jaunes^3", "bloquons tout^3", "intersyndicale^2", "blocage*^1", "protest*^1"] }
+      F3: { label: "Polarisation de la société", keywords: ["polarisation^3", "polarization^3", "fracturation^2", "archipellisation^3", "clivage*^1", "radicalité^2"] }
+      F4: { label: "Violences et tensions communautaires", keywords: ["communautaris*^2", "antisémit*^3", "antisemit*^3", "islamophob*^3", "racis*^2", "haine^1", "hate crime*^3", "violences urbaines^3", "tensions communautaires^3"] }
+      F5: { label: "Crises économiques", keywords: ["dette publique^2", "déficit^1", "agences de notation^2", "dégradation de la note^3", "récession^2", "inflation^1", "pouvoir d'achat^1", "chômage^1", "crise économique^3", "crise financière^3"] }
+      F6: { label: "Perturbation des transports et services essentiels", keywords: ["pénurie*^2", "panne^1", "transports perturbés^3", "grève sncf^2", "grève ratp^2", "blackout^2", "coupure d'électricité^2", "services essentiels^3", "approvisionnement^1"] }
+
+# Termes de criticité (appréciation indicative). 3 = critique, 2 = élevé, 1 = modéré.
+critical_terms:
+  3: ["attentat déjoué", "attentat", "tentative d'assassinat", "assassinat", "cyberattaque majeure", "attaque massive",
+      "ingérence étrangère avérée", "piratage du système", "fraude massive", "état d'urgence", "article 16", "terrorist attack",
+      "hack and leak", "fuite massive", "bombe", "explosion", "tué", "killed"]
+  2: ["menace de mort", "menaces de mort", "ingérence", "interference", "deepfake", "hypertrucage", "rançongiciel", "ransomware",
+      "cyberattaque", "cyberattack", "piratage", "ddos", "fuite de données", "data breach", "viginum", "émeute", "riot",
+      "opération d'influence", "influence operation", "désinformation", "disinformation", "sabotage", "motion de censure",
+      "dissolution", "inéligibilité", "contestation des résultats", "espionnage", "alerte", "vulnérabilité critique"]
+  1: ["menace", "threat", "tension", "risque", "risk", "manipulation", "fausse information", "bots", "faux comptes",
+      "manifestation", "grève", "polarisation", "crise", "vulnérabilité", "radicalisation"]
+
+# Acteurs connus (complète l'extraction automatique). Catégories libres.
+actors:
+  institution: ["VIGINUM", "ANSSI", "SGDSN", "CERT-FR", "DGSI", "DGSE", "ARCOM", "CNCCFP", "CNIL", "HATVP", "Conseil constitutionnel",
+                "Conseil d'État", "Assemblée nationale", "Sénat", "Élysée", "Matignon", "Ministère de l'Intérieur", "Commission européenne",
+                "Parlement européen", "OTAN", "NATO", "ENISA", "EEAS", "SEAE", "Europol", "Cour des comptes", "PNAT", "Parquet national financier"]
+  parti: ["Rassemblement national", "La France insoumise", "Renaissance", "Les Républicains", "Parti socialiste", "Les Écologistes",
+          "Reconquête", "Horizons", "MoDem", "Parti communiste", "Place publique", "UDR", "Debout la France", "Lutte ouvrière", "NPA"]
+  etat: ["Russie", "Chine", "Iran", "Azerbaïdjan", "Turquie", "Algérie", "Biélorussie", "Corée du Nord", "États-Unis", "Ukraine", "Israël", "Qatar"]
+  operation: ["Doppelgänger", "Storm-1516", "Storm-1679", "Matriochka", "Portal Kombat", "Pravda", "Spamouflage", "NoName057(16)",
+              "APT28", "APT29", "Sandworm", "LockBit", "Ghostwriter", "CopyCop"]
+  plateforme: ["Twitter", "TikTok", "Telegram", "Meta", "Facebook", "Instagram", "YouTube", "Google", "Microsoft", "OpenAI", "Bluesky", "VKontakte", "Rumble"]

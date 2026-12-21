@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Utilisateurs{% endblock %}
+{% block content %}
+<h1>Gestion des utilisateurs</h1>
+{% if msg %}<div class="banner info">{{ msg }}</div>{% endif %}
+<p class="sub">Lecteur : consultation. Analyste : + acquittement des alertes, règles de surveillance, synthèses à la demande. Administrateur : + sources, utilisateurs, journal.</p>
+<div class="card"><div class="tablewrap"><table class="tbl"><thead><tr><th>Identifiant</th><th>E-mail</th><th>Rôle</th><th>État</th><th>Dernière connexion</th><th>Actions</th></tr></thead><tbody>
+{% for u in rows %}<tr><td>{{ u.username }}</td><td>{{ u.email or '—' }}</td>
+<td><form method="post" class="row"><input type="hidden" name="csrf" value="{{ user.csrf }}"><input type="hidden" name="uid" value="{{ u.id }}"><input type="hidden" name="action" value="role">
+<select name="role" style="width:auto">{% for k, v in ROLES.items() %}<option value="{{ k }}" {{ 'selected' if u.role == k }}>{{ v }}</option>{% endfor %}</select><button class="small sec">OK</button></form></td>
+<td>{{ 'actif' if u.active else 'désactivé' }}</td><td>{{ u.last_login|dt if u.last_login else 'jamais' }}</td>
+<td class="row"><form method="post"><input type="hidden" name="csrf" value="{{ user.csrf }}"><input type="hidden" name="uid" value="{{ u.id }}"><input type="hidden" name="action" value="{{ 'desactiver' if u.active else 'activer' }}"><button class="small sec">{{ 'Désactiver' if u.active else 'Réactiver' }}</button></form>
+<form method="post" class="row"><input type="hidden" name="csrf" value="{{ user.csrf }}"><input type="hidden" name="uid" value="{{ u.id }}"><input type="hidden" name="action" value="motdepasse"><input type="password" name="password" placeholder="nouveau mot de passe" autocomplete="new-password" style="width:170px"><button class="small sec">Réinitialiser</button></form></td></tr>{% endfor %}
+</tbody></table></div></div>
+<form class="card" method="post" style="margin-top:14px"><h2>Nouvel utilisateur</h2><input type="hidden" name="csrf" value="{{ user.csrf }}"><input type="hidden" name="action" value="creer">
+<div class="grid g4"><div><label>Identifiant</label><input name="username" required></div><div><label>E-mail (alertes)</label><input type="email" name="email"></div>
+<div><label>Rôle</label><select name="role">{% for k, v in ROLES.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+<div><label>Mot de passe initial (12 car. min.)</label><input type="password" name="password" required autocomplete="new-password"></div></div>
+<p><button>Créer</button></p></form>
+{% endblock %}

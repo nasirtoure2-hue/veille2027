@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import crit, theme %}
+{% block title %}Sujet{% endblock %}
+{% block content %}
+<h1>Sujet : {{ c.label }}</h1>
+<p class="sub">{{ c.article_count }} publications · {{ c.source_count }} sources distinctes · du {{ c.first_seen|dt }} au {{ c.last_seen|dt }} · criticité max. {{ crit(c.max_criticity) }}</p>
+{% if ai %}<div class="card"><h2>Analyse croisée (IA)</h2><p>{{ ai.synthesis }}</p>
+  {% if ai.convergences %}<h3>Convergences</h3><ul>{% for x in ai.convergences %}<li>{{ x|md }}</li>{% endfor %}</ul>{% endif %}
+  {% if ai.contradictions %}<h3>Informations contradictoires ou divergentes</h3><ul>{% for x in ai.contradictions %}<li>{{ x.description }} {% for i in x.article_ids %}<a href="/article/{{ i }}">#{{ i }}</a> {% endfor %}</li>{% endfor %}</ul>{% endif %}
+  {% if ai.evolution %}<h3>Évolution</h3><p>{{ ai.evolution }}</p>{% endif %}
+  <p class="method">Analyse automatique ({{ ai.model }}, {{ ai.analyzed_at|dt }}) fondée uniquement sur les publications ci-dessous.</p></div>{% endif %}
+<div class="card" style="margin-top:14px"><h2>Chronologie</h2><table class="tbl"><thead><tr><th>Publié</th><th>Source</th><th>Titre</th><th>Criticité</th></tr></thead><tbody>
+{% for a in arts %}<tr><td>{{ a.published_at|dt }}</td><td>{{ a.publisher or a.s_name }}</td><td><a href="/article/{{ a.id }}">#{{ a.id }} {{ a.title }}</a></td><td>{{ crit(a.criticity) }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

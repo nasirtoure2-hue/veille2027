@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% from "_macros.html" import crit, theme %}
+{% block title %}Signaux faibles & tendances{% endblock %}
+{% block content %}
+<h1>Signaux faibles, tendances et analyse stratégique</h1>
+<p class="sub">Détections statistiques et analytiques automatiques — ce sont des appréciations à confirmer, pas des certitudes.</p>
+<div class="grid g2">
+  <div class="card"><h2>Sujets émergents (48 h vs 30 jours)</h2>
+  <table class="tbl"><thead><tr><th>Terme</th><th>Publications</th><th>Sources</th><th>Référence 30 j</th></tr></thead><tbody>
+  {% for t in emerging %}<tr><td><a href="/fil?q={{ t.term|urlencode }}">{{ t.term }}</a>{% if t.is_new %} <span class="tag w">nouveau</span>{% endif %}</td><td>{{ t.recent }}</td><td>{{ t.sources }}</td><td>{{ t.baseline }}</td></tr>
+  {% else %}<tr><td colspan="4" class="meta">Aucun terme émergent (au moins 3 sources distinctes requises).</td></tr>{% endfor %}</tbody></table></div>
+  <div class="card"><h2>Hausses inhabituelles de volume (24 h)</h2>
+  <table class="tbl"><thead><tr><th>Thème</th><th>24 h</th><th>Moyenne/jour</th><th>Écart</th></tr></thead><tbody>
+  {% for s in spikes %}<tr><td><a href="/fil?theme={{ s.theme }}">{{ s.label }}</a></td><td>{{ s.current }}</td><td>{{ s.mean }}</td><td>{{ s.z }} σ</td></tr>
+  {% else %}<tr><td colspan="4" class="meta">Aucune anomalie de volume (3 jours d'historique minimum).</td></tr>{% endfor %}</tbody></table></div>
+</div>
+<div class="card" style="margin-top:16px"><h2>Évolution des risques (12 semaines, volume hebdomadaire)</h2><div class="tablewrap">
+<table class="tbl"><thead><tr><th>Risque</th><th>Thème</th><th>Tendance (12 sem.)</th><th>Semaine en cours</th><th>Moy. 4 sem. préc.</th><th>Évolution</th><th>Criticité moy.</th></tr></thead><tbody>
+{% for r in risks %}<tr><td><a href="/fil?risk={{ r.code }}">{{ r.code }} {{ r.label }}</a></td><td>{{ theme(tx, r.theme) }}</td><td>{{ spark(r.counts) }}</td><td>{{ r.last }}</td><td>{{ r.prev_avg }}</td><td class="trend-{{ r.trend }}">{{ r.trend }}</td><td>{{ r.avg_crit }}</td></tr>
+{% else %}<tr><td colspan="7" class="meta">Pas encore de données.</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="grid g2" style="margin-top:16px">
+  <div class="card"><h2>Sujets multi-sources (rapprochements)</h2><ul class="list">
+  {% for c in clusters %}<li>{{ crit(c.max_criticity) }} <a href="/sujet/{{ c.id }}">{{ c.label }}</a><br><span class="meta">{{ c.article_count }} publications · {{ c.source_count }} sources · dernière {{ c.last_seen|ago }}{% if c.analysis %} · analysé{% endif %}</span></li>
+  {% else %}<li class="meta">Aucun rapprochement multi-sources pour l'instant.</li>{% endfor %}</ul></div>
+  <div class="card"><h2>Informations contradictoires détectées</h2><ul class="list">
+  {% for c in contradictions %}<li>{{ c.desc }} <span class="meta">— sujet <a href="/sujet/{{ c.cluster.id }}">{{ c.cluster.label }}</a> {% for i in c.ids %}<a href="/article/{{ i }}">#{{ i }}</a> {% endfor %}</span></li>
+  {% else %}<li class="meta">Aucune divergence identifiée{% if not ai_on %} (nécessite l'analyse IA){% endif %}.</li>{% endfor %}</ul></div>
+</div>
+<div class="card" style="margin-top:16px"><h2>Publications qualifiées de signal faible</h2><ul class="list">
+{% for a in weak %}<li><a href="/article/{{ a.id }}">{{ a.title }}</a> <span class="meta">— {{ a.publisher or a.s_name }} · {{ a.collected_at|ago }}</span><br><span class="meta">{{ a.weak_signal_reason or '' }}</span></li>
+{% else %}<li class="meta">Aucune{% if not ai_on %} (qualification individuelle par l'analyse IA){% endif %}.</li>{% endfor %}</ul></div>
+{% endblock %}

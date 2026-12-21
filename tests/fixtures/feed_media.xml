@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>[TEST] Média fictif</title><link>https://media.example.org</link>
+<item><title>[TEST] VIGINUM signale une campagne de désinformation visant la présidentielle 2027</title>
+<link>https://media.example.org/2026/12/viginum-campagne?utm_source=rss</link>
+<description>&lt;p&gt;Le service de vigilance VIGINUM, rattaché au SGDSN, a détecté des faux sites imitant des médias français. La campagne serait liée au réseau Storm-1516 selon le rapport.&lt;/p&gt;</description>
+<pubDate>Mon, 21 Dec 2026 08:00:00 +0000</pubDate></item>
+<item><title>[TEST] Cyberattaque contre un ministère : l'ANSSI mobilisée</title>
+<link>https://media.example.org/2026/12/cyberattaque-ministere</link>
+<description>Une attaque par déni de service (DDoS) revendiquée par NoName057(16) a visé plusieurs sites institutionnels français.</description>
+<pubDate>Mon, 21 Dec 2026 09:30:00 +0000</pubDate></item>
+<item><title>[TEST] Recette de la bûche de Noël</title>
+<link>https://media.example.org/2026/12/buche</link>
+<description>Une recette gourmande pour les fêtes.</description>
+<pubDate>Mon, 21 Dec 2026 10:00:00 +0000</pubDate></item>
+<item><title>[TEST] Rapport parlementaire sur les ingérences étrangères</title>
+<link>https://media.example.org/docs/rapport-ingerences.pdf</link>
+<description>Le rapport de la commission d'enquête sur les ingérences étrangères recommande de renforcer la protection du processus électoral.</description>
+<pubDate>Sun, 20 Dec 2026 16:00:00 +0000</pubDate></item>
+</channel></rss>

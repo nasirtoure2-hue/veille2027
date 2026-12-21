@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Journal & supervision{% endblock %}
+{% block content %}
+<h1>Journal et supervision</h1>
+<div class="grid g4">
+  <div class="card kpi"><div class="l">Collecteur</div><div class="v {{ 'status-ok' if worker_ok else 'status-ko' }}">{{ 'actif' if worker_ok else 'arrêté' }}</div><div class="d">dernier signal {{ worker_hb|ago }}</div></div>
+  <div class="card kpi"><div class="l">Collectes (24 h)</div><div class="v">{{ stats.runs_24h.n or 0 }}</div><div class="d">{{ stats.runs_24h.e or 0 }} en échec · {{ (stats.runs_24h.d or 0)|round|int }} ms en moyenne</div></div>
+  <div class="card kpi"><div class="l">Délai publication → collecte</div><div class="v">{{ (stats.latency|round(1)) if stats.latency is not none else '—' }}{% if stats.latency is not none %} min{% endif %}</div><div class="d">moyenne 24 h (sources datées)</div></div>
+  <div class="card kpi"><div class="l">Analyses IA aujourd'hui</div><div class="v">{{ stats.ai_today }}</div><div class="d">{{ 'IA active' if ai_on else 'IA inactive' }} · {{ stats.ai_errors }} échec(s) au total</div></div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h2>Base & sauvegardes</h2><p>Taille de la base : {{ stats.db_size }} Mo</p><ul>{% for b in stats.backups %}<li>{{ b }}</li>{% else %}<li class="meta">Aucune sauvegarde encore (quotidienne à 03:15).</li>{% endfor %}</ul></div>
+<div class="card"><h2>E-mails</h2>{% if stats.smtp_error %}<p class="err">Dernière erreur SMTP : {{ stats.smtp_error }}</p>{% else %}<p class="meta">Aucune erreur d'envoi enregistrée.</p>{% endif %}</div>
+</div>
+<div class="card" style="margin-top:14px"><h2>Dernières collectes</h2><div class="tablewrap"><table class="tbl"><thead><tr><th>Date</th><th>Source</th><th>État</th><th>HTTP</th><th>Durée</th><th>Récup.</th><th>Nouv.</th><th>Hors-sujet</th><th>Doublons</th><th>Erreur</th></tr></thead><tbody>
+{% for r in runs %}<tr><td>{{ r.started_at|dt }}</td><td>{{ r.s_name }}</td><td class="{{ 'status-ok' if r.status=='ok' else 'status-ko' }}">{{ r.status }}</td><td>{{ r.http_status or '' }}</td><td>{{ r.duration_ms }} ms</td><td>{{ r.fetched }}</td><td>{{ r.new_items }}</td><td>{{ r.off_topic }}</td><td>{{ r.duplicates }}</td><td class="meta">{{ r.error or '' }}</td></tr>{% endfor %}
+</tbody></table></div></div>
+<div class="card" style="margin-top:14px"><h2>Journal d'audit</h2><table class="tbl"><thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Détails</th></tr></thead><tbody>
+{% for r in audit %}<tr><td>{{ r.ts|dt }}</td><td>{{ r.username or '' }}</td><td>{{ r.action }}</td><td class="meta">{{ r.details or '' }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

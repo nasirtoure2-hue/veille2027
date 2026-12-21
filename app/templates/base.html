@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Veille 2027{% endblock %} — Veille présidentielle 2027</title>
+<link rel="stylesheet" href="/static/app.css?v={{ version }}">
+</head>
+<body data-live="1" data-autorefresh="{% block autorefresh %}0{% endblock %}">
+<div class="topbar"><button id="menu-toggle" aria-label="Menu">☰</button><strong>Veille 2027</strong></div>
+<div class="layout">
+<aside class="side">
+  <div class="brand">Veille 2027<small>Risques — élection présidentielle</small></div>
+  <nav>
+    {% macro nav(href, label, extra='') %}<a href="{{ href }}" class="{{ 'on' if (path == href or (href != '/' and path.startswith(href))) else '' }}">{{ label }}{{ extra|safe }}</a>{% endmacro %}
+    {{ nav('/', 'Tableau de bord') }}
+    {{ nav('/fil', 'Fil de veille') }}
+    {{ nav('/alertes', 'Alertes', '<span id="alert-badge" class="badge crit-' ~ (open_alerts.m or 0) ~ '"' ~ ('' if open_alerts.n else ' style="display:none"') ~ '>' ~ open_alerts.n ~ '</span>') }}
+    {{ nav('/signaux', 'Signaux faibles & tendances') }}
+    {{ nav('/syntheses', 'Synthèses') }}
+    {{ nav('/documents', 'Documents') }}
+    {{ nav('/sources', 'Sources') }}
+    {% if user.role in ('analyst','admin') %}<h4>Analyse</h4>{{ nav('/admin/regles', 'Règles de surveillance') }}{% endif %}
+    {% if user.role == 'admin' %}<h4>Administration</h4>{{ nav('/admin/utilisateurs', 'Utilisateurs') }}{{ nav('/admin/journal', 'Journal & supervision') }}{% endif %}
+    <h4>Compte</h4>{{ nav('/compte', 'Mon compte') }}
+  </nav>
+  <div class="who">{{ user.username }} · {{ ROLES[user.role] }}
+    <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ user.csrf }}"><button class="small sec">Se déconnecter</button></form>
+  </div>
+</aside>
+<main class="main">
+  {% if not worker_ok %}<div class="banner err"><strong>Collecte interrompue ou non démarrée.</strong> Le processus de collecte n'a pas donné signe de vie {{ worker_hb|ago if worker_hb else 'depuis son installation' }}. Les nouvelles publications n'arrivent plus tant qu'il n'est pas relancé (voir docs/MAINTENANCE.md).</div>{% endif %}
+  <div id="live" class="banner info"></div>
+  {% block content %}{% endblock %}
+  <p class="disclaimer">Les niveaux de criticité, résumés et détections sont des appréciations automatiques indicatives, à valider par un analyste. Chaque information renvoie à sa source d'origine. Veille 2027 v{{ version }}.</p>
+</main>
+</div>
+<script src="/static/chart.umd.min.js"></script>
+<script src="/static/app.js?v={{ version }}"></script>
+</body>
+</html>

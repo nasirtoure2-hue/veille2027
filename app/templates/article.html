@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% from "_macros.html" import crit, theme, item %}
+{% block title %}{{ a.title }}{% endblock %}
+{% block content %}
+<p><a href="/fil">← Fil de veille</a></p>
+<h1>{{ a.title }}</h1>
+<div class="meta" style="margin-bottom:12px">
+  <span><strong>{{ a.publisher or a.s_name }}</strong>{% if a.publisher %} (via {{ a.s_name }}){% endif %} · fiabilité source : {{ a.s_rel }}</span>
+  <span>publié : {{ a.published_at|dt }}</span><span>collecté : {{ a.collected_at|dt }}</span><span>{{ DOC_TYPES.get(a.doc_type, a.doc_type) }}</span>
+</div>
+<div class="row" style="margin-bottom:14px">
+  <a class="btn" href="{{ a.url }}" target="_blank" rel="noopener noreferrer">Consulter la publication originale ↗</a>
+  {% if a.local_file %}<a class="btn sec" href="/documents/{{ a.id }}/fichier">Télécharger le PDF archivé</a>{% elif a.pdf_url %}<a class="btn sec" href="{{ a.pdf_url }}" target="_blank" rel="noopener noreferrer">PDF (site d'origine) ↗</a>{% endif %}
+  {% if user.role in ('analyst','admin') and ai_on %}<form method="post" action="/article/{{ a.id }}/reanalyser"><input type="hidden" name="csrf" value="{{ user.csrf }}"><button class="sec">Relancer l'analyse IA</button></form>{% endif %}
+</div>
+<div class="grid g21">
+<div>
+  <div class="card">
+    <h2>Résumé</h2>
+    <p>{{ a.summary or 'Aucun texte fourni par la source (titre seul).' }}</p>
+    <p class="method">{% if a.summary_method == 'ia' %}Résumé généré par IA ({{ ai.model }}, {{ ai.analyzed_at|dt }}) à partir du contenu de la source — à vérifier sur l'original.{% else %}Extrait fourni par la source (aucune reformulation).{% endif %}</p>
+    {% if ai.key_points %}<h3>Informations importantes</h3><ul>{% for k in ai.key_points %}<li>{{ k }}</li>{% endfor %}</ul>{% endif %}
+    {% if ai.election_link %}<h3>Lien avec l'échéance électorale</h3><p>{{ ai.election_link }}</p>{% endif %}
+  </div>
+  {% if ai.statements %}<div class="card" style="margin-top:14px"><h2>Faits, allégations, hypothèses, interprétations</h2>
+    {% for s in ai.statements %}<div class="stmt {{ s.type }}"><b>{{ {'fait':'Fait établi (selon la source)','allegation':'Allégation','hypothese':'Hypothèse','interpretation':'Interprétation'}[s.type] }}</b> — {{ s.text }}{% if s.attributed_to %} <span class="meta">(attribué à : {{ s.attributed_to }})</span>{% endif %}</div>{% endfor %}
+  </div>{% endif %}
+  {% if a.excerpt and a.summary_method == 'ia' %}<div class="card" style="margin-top:14px"><details><summary>Extrait d'origine fourni par la source</summary><p class="meta">{{ a.excerpt }}</p></details></div>{% endif %}
+  {% if cluster %}<div class="card" style="margin-top:14px"><div class="row"><h2>Publications rapprochées ({{ cluster.article_count }} · {{ cluster.source_count }} sources)</h2><span class="spacer"></span><a href="/sujet/{{ cluster.id }}">Voir le sujet →</a></div>
+    {% if cluster_ai.contradictions %}<div class="banner warn"><strong>Informations divergentes détectées :</strong><ul>{% for c in cluster_ai.contradictions %}<li>{{ c.description }} {% for i in c.article_ids %}<a href="/article/{{ i }}">#{{ i }}</a> {% endfor %}</li>{% endfor %}</ul></div>{% endif %}
+    <ul class="list">{% for r in related %}<li>{{ crit(r.criticity) }} <a href="/article/{{ r.id }}">{{ r.title }}</a><br><span class="meta">{{ r.publisher or r.s_name }} · {{ r.published_at|dt }}</span></li>{% endfor %}</ul></div>{% endif %}
+</div>
+<div>
+  <div class="card"><h2>Qualification</h2>
+    <table class="tbl"><tbody>
+      <tr><th>Criticité potentielle</th><td>{{ crit(a.criticity) }}</td></tr>
+      <tr><th>Pertinence</th><td>{{ a.relevance }} / 100</td></tr>
+      <tr><th>Thème principal</th><td>{{ theme(tx, a.theme) }}</td></tr>
+      <tr><th>Risques</th><td>{% for r in a.risks|jl %}<a class="tag" href="/fil?risk={{ r }}">{{ r }} {{ tx.risk_label(r) }}</a> {% endfor %}</td></tr>
+      <tr><th>Mots-clés</th><td>{% for k in a.keywords|jl %}<a class="tag k" href="/fil?kw={{ k|urlencode }}">{{ k }}</a>{% endfor %}</td></tr>
+      <tr><th>Signal faible</th><td>{% if a.weak_signal %}<span class="tag w">oui</span> {{ a.weak_signal_reason or '' }}{% else %}non{% endif %}</td></tr>
+      <tr><th>Méthode</th><td class="meta">{% if a.ai_status == 'done' %}Analyse IA + règles{% elif a.ai_status == 'pending' %}Règles (analyse IA en file d'attente){% elif a.ai_status == 'error' %}Règles (analyse IA en échec : {{ a.ai_error }}){% else %}Classification par règles{% endif %}</td></tr>
+    </tbody></table></div>
+  <div class="card" style="margin-top:14px"><h2>Acteurs mentionnés</h2>
+    {% for ac in a.actors|jl %}<div><a class="tag a" href="/fil?actor={{ ac.name|urlencode }}">{{ ac.name }}</a> <span class="meta">{{ ac.type }}{% if ac.role %} — {{ ac.role }}{% endif %}{% if ac.method == 'heuristique' %} (détection automatique){% endif %}</span></div>{% else %}<p class="meta">Aucun acteur identifié.</p>{% endfor %}</div>
+  {% if alerts %}<div class="card" style="margin-top:14px"><h2>Alertes liées</h2><ul class="list">{% for al in alerts %}<li>{{ crit(al.level) }} {{ KINDS.get(al.kind) }}<br><span class="meta">{{ al.description }}</span></li>{% endfor %}</ul></div>{% endif %}
+</div>
+</div>
+{% endblock %}

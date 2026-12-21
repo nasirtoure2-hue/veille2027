@@ -1,0 +1,27 @@
+{% macro crit(level) %}<span class="badge crit-{{ level }}">{{ CRIT[level] }}</span>{% endmacro %}
+{% macro theme(tx, code) %}{% if code %}<span class="theme-dot" style="background:{{ tx.themes[code].color }}"></span>{{ tx.theme_label(code) }}{% else %}<span class="meta">Non classé</span>{% endif %}{% endmacro %}
+{% macro item(a, tx, show_summary=True) %}
+<article class="item">
+  <div class="row"><h3><a href="/article/{{ a.id }}">{{ a.title }}</a></h3></div>
+  <div class="meta">
+    <span><strong>{{ a.publisher or a.s_name }}</strong>{% if a.publisher %} (via {{ a.s_name }}){% endif %}</span>
+    <span>publié : {{ a.published_at|dt }}</span>
+    <span class="hide-sm">collecté : {{ a.collected_at|dt }}</span>
+    <span><a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">source originale ↗</a></span>
+  </div>
+  {% if show_summary and a.summary %}<p class="summary">{{ a.summary }} <span class="method">[{{ 'résumé IA' if a.summary_method == 'ia' else 'extrait de la source' }}]</span></p>{% endif %}
+  <div class="row">
+    {{ crit(a.criticity) }}
+    <span class="meta">{{ theme(tx, a.theme) }}</span>
+    {% for r in (a.risks|jl)[:3] %}<span class="tag" title="{{ tx.risk_label(r) }}">{{ r }} {{ tx.risk_label(r) }}</span>{% endfor %}
+    {% if a.weak_signal %}<span class="tag w">signal faible</span>{% endif %}
+    <span class="spacer"></span>
+    <span class="meta" title="Pertinence pour la veille">pertinence <span class="rel"><i style="width:{{ a.relevance }}%"></i></span> {{ a.relevance }}</span>
+  </div>
+  {% set kws = a.keywords|jl %}{% if kws %}<div style="margin-top:6px">{% for k in kws[:8] %}<a class="tag k" href="/fil?kw={{ k|urlencode }}">{{ k }}</a>{% endfor %}</div>{% endif %}
+</article>
+{% endmacro %}
+{% macro pager(page, pages, base) %}{% if pages > 1 %}<div class="pager">
+{% if page > 1 %}<a class="btn sec small" href="{{ base }}page={{ page-1 }}">← Précédent</a>{% endif %}
+<span class="meta">Page {{ page }} / {{ pages }}</span>
+{% if page < pages %}<a class="btn sec small" href="{{ base }}page={{ page+1 }}">Suivant →</a>{% endif %}</div>{% endif %}{% endmacro %}

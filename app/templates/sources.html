@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Sources{% endblock %}
+{% block content %}
+<div class="row"><h1>Sources surveillées</h1><span class="spacer"></span>{% if user.role == 'admin' %}<a class="btn" href="/sources/nouvelle">Ajouter une source</a>{% endif %}</div>
+<p class="sub">État de la collecte en temps réel. Une source est vérifiée à son intervalle propre ; en cas d'échec, l'intervalle double automatiquement (jusqu'à 1 h) et une alerte est émise après 3 échecs consécutifs.</p>
+<div class="card"><div class="tablewrap"><table class="tbl"><thead><tr><th>Source</th><th>Type</th><th class="hide-sm">Intervalle</th><th>État</th><th class="hide-sm">Dernière vérif.</th><th>Publications</th>{% if user.role == 'admin' %}<th>Actions</th>{% endif %}</tr></thead><tbody>
+{% for s in rows %}<tr>
+<td><strong>{{ s.name }}</strong>{% if s.critical %} <span class="tag">prioritaire</span>{% endif %}<br><span class="meta">{{ CATEGORIES.get(s.category, s.category) }} · fiabilité {{ s.reliability }} · <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.url[:60] }}{{ '…' if s.url|length > 60 }}</a></span>
+{% if s.notes %}<br><span class="meta">{{ s.notes }}</span>{% endif %}</td>
+<td>{{ s.type }}</td><td class="hide-sm">{{ (s.interval_seconds // 60) }} min</td>
+<td>{% if not s.enabled %}<span class="meta">désactivée</span>{% elif s.consecutive_failures >= 3 %}<span class="status-ko">interrompue</span><br><span class="meta">{{ s.last_error }}</span>{% elif s.last_error %}<span class="status-wait">erreur ({{ s.consecutive_failures }})</span><br><span class="meta">{{ s.last_error }}</span>{% elif s.last_success_at %}<span class="status-ok">OK</span>{% else %}<span class="status-wait">jamais collectée</span>{% endif %}</td>
+<td class="hide-sm">{{ s.last_check_at|ago }}{% if s.last_success_at %}<br><span class="meta">succès {{ s.last_success_at|ago }}</span>{% endif %}</td>
+<td><a href="/fil?source={{ s.id }}">{{ s.n_articles }}</a></td>
+{% if user.role == 'admin' %}<td class="row">
+  <a class="btn sec small" href="/sources/{{ s.id }}/modifier">Modifier</a>
+  <form method="post" action="/sources/{{ s.id }}/action"><input type="hidden" name="csrf" value="{{ user.csrf }}"><input type="hidden" name="action" value="collecter"><button class="small sec" title="Vérifier au prochain passage du collecteur">Collecter</button></form>
+  <form method="post" action="/sources/{{ s.id }}/action"><input type="hidden" name="csrf" value="{{ user.csrf }}"><input type="hidden" name="action" value="{{ 'desactiver' if s.enabled else 'activer' }}"><button class="small sec">{{ 'Désactiver' if s.enabled else 'Activer' }}</button></form>
+  <form method="post" action="/sources/{{ s.id }}/action" data-confirm="Supprimer cette source ET toutes ses publications collectées ? Préférez « Désactiver » pour conserver l'historique."><input type="hidden" name="csrf" value="{{ user.csrf }}"><input type="hidden" name="action" value="supprimer"><button class="small danger">Supprimer</button></form>
+</td>{% endif %}</tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

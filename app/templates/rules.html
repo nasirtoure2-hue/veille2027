@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% from "_macros.html" import crit %}
+{% block title %}Règles de surveillance{% endblock %}
+{% block content %}
+<h1>Règles de surveillance</h1>
+<p class="sub">Chaque nouvelle publication est comparée aux règles actives ; une correspondance crée une alerte du niveau choisi.<br>
+Syntaxe : <code>mot1 mot2</code> = les deux ; <code>a | b</code> = l'un ou l'autre ; <code>"expression exacte"</code> ; <code>-mot</code> = exclusion. Insensible aux accents et à la casse.</p>
+<form class="card" method="post"><input type="hidden" name="csrf" value="{{ user.csrf }}"><input type="hidden" name="action" value="creer">
+<div class="grid g4"><div><label>Nom</label><input name="name" required placeholder="Deepfakes de candidats"></div>
+<div style="grid-column:span 2"><label>Requête</label><input name="query" required placeholder='deepfake candidat | "vidéo truquée" présidentielle'></div>
+<div><label>Niveau d'alerte</label><select name="level">{% for k, v in CRIT.items() %}<option value="{{ k }}" {{ 'selected' if k == 2 }}>{{ v }}</option>{% endfor %}</select></div></div>
+<p><button>Ajouter la règle</button></p></form>
+<div class="card" style="margin-top:14px"><table class="tbl"><thead><tr><th>Nom</th><th>Requête</th><th>Niveau</th><th>État</th><th>Créée par</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.name }}</td><td><code>{{ r.query }}</code></td><td>{{ crit(r.level) }}</td><td>{{ 'active' if r.enabled else 'suspendue' }}</td><td class="meta">{{ r.created_by }} · {{ r.created_at|dt }}</td>
+<td class="row"><form method="post"><input type="hidden" name="csrf" value="{{ user.csrf }}"><input type="hidden" name="rid" value="{{ r.id }}"><input type="hidden" name="action" value="basculer"><button class="small sec">{{ 'Suspendre' if r.enabled else 'Activer' }}</button></form>
+<form method="post" data-confirm="Supprimer cette règle ?"><input type="hidden" name="csrf" value="{{ user.csrf }}"><input type="hidden" name="rid" value="{{ r.id }}"><input type="hidden" name="action" value="supprimer"><button class="small danger">Supprimer</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="meta">Aucune règle.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

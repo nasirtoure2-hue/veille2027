@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% from "_macros.html" import item, pager %}
+{% block title %}Fil de veille{% endblock %}
+{% block content %}
+<div class="row"><h1>Fil de veille</h1><span class="spacer"></span><a class="btn sec small" href="/export.csv?{{ qs }}">Exporter (CSV)</a></div>
+<p class="sub">{{ total }} publication(s){% if p %} correspondant aux filtres{% endif %} — les plus récentes en premier, nouvelles publications signalées en direct.</p>
+<form class="card filters" method="get" action="/fil">
+  <div class="wide"><label>Recherche plein texte</label><input name="q" value="{{ p.q or '' }}" placeholder='ex. ingérence russe, "faux sites", -sport'></div>
+  <div><label>Thématique</label><select name="theme"><option value="">Toutes</option>{% for c, t in tx.themes.items() %}<option value="{{ c }}" {{ 'selected' if p.theme == c }}>{{ c }} · {{ t.label }}</option>{% endfor %}</select></div>
+  <div><label>Type de risque</label><select name="risk"><option value="">Tous</option>{% for c, t in tx.themes.items() %}<optgroup label="{{ t.label }}">{% for rc, r in t.risks.items() %}<option value="{{ rc }}" {{ 'selected' if p.risk == rc }}>{{ rc }} {{ r.label }}</option>{% endfor %}</optgroup>{% endfor %}</select></div>
+  <div><label>Criticité minimale</label><select name="crit"><option value="">Toutes</option>{% for k, v in CRIT.items() %}<option value="{{ k }}" {{ 'selected' if p.crit == k|string }}>{{ v }}</option>{% endfor %}</select></div>
+  <div><label>Source</label><select name="source"><option value="">Toutes</option>{% for s in sources %}<option value="{{ s.id }}" {{ 'selected' if p.source == s.id|string }}>{{ s.name }}</option>{% endfor %}</select></div>
+  <div><label>Publié du</label><input type="date" name="pub_from" value="{{ p.pub_from or '' }}"></div>
+  <div><label>au</label><input type="date" name="pub_to" value="{{ p.pub_to or '' }}"></div>
+  <div><label>Collecté du</label><input type="date" name="col_from" value="{{ p.col_from or '' }}"></div>
+  <div><label>au</label><input type="date" name="col_to" value="{{ p.col_to or '' }}"></div>
+  <div><label>Mot-clé</label><input name="kw" value="{{ p.kw or '' }}"></div>
+  <div><label>Acteur</label><input name="actor" value="{{ p.actor or '' }}" placeholder="ex. VIGINUM, Russie"></div>
+  <div><label>Type de source</label><select name="category"><option value="">Toutes</option>{% for k, v in CATEGORIES.items() %}<option value="{{ k }}" {{ 'selected' if p.category == k }}>{{ v }}</option>{% endfor %}</select></div>
+  <div><label>Type de document</label><select name="doc_type"><option value="">Tous</option>{% for k, v in DOC_TYPES.items() %}<option value="{{ k }}" {{ 'selected' if p.doc_type == k }}>{{ v }}</option>{% endfor %}</select></div>
+  <div><label>Tri</label><select name="sort"><option value="date_col">Date de collecte</option><option value="date_pub" {{ 'selected' if p.sort=='date_pub' }}>Date de publication</option><option value="criticite" {{ 'selected' if p.sort=='criticite' }}>Criticité</option><option value="pertinence" {{ 'selected' if p.sort=='pertinence' }}>Pertinence</option></select></div>
+  <div><label><input type="checkbox" name="weak" value="1" {{ 'checked' if p.weak }} style="width:auto"> Signaux faibles</label></div>
+  <div class="row"><button>Filtrer</button><a class="btn sec" href="/fil">Réinitialiser</a></div>
+</form>
+<div style="margin-top:14px">
+{% for a in rows %}{{ item(a, tx) }}{% else %}<div class="card meta">Aucune publication ne correspond.</div>{% endfor %}
+</div>
+{{ pager(page, pages, '/fil?' ~ (qs ~ '&' if qs else '')) }}
+{% endblock %}

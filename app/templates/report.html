@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Synthèse{% endblock %}
+{% block content %}
+<p><a href="/syntheses">← Synthèses</a></p>
+<h1>Synthèse {{ 'quotidienne' if r.period == 'daily' else 'hebdomadaire' }} du {{ r.created_at|dt }}</h1>
+<p class="sub">Méthode : {{ r.method }}. Les références [#id] renvoient aux publications sources. Appréciations analytiques, non des certitudes.</p>
+<div class="card md">{{ r.content_md|md }}</div>
+{% endblock %}

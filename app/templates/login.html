@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connexion — Veille 2027</title><link rel="stylesheet" href="/static/app.css"></head>
+<body><div class="login">
+<h1>Veille 2027</h1><p class="sub">Plateforme de veille stratégique — risques liés à l'élection présidentielle. Accès réservé.</p>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+{% if no_users %}<div class="banner warn">Aucun compte n'existe encore. Créez un administrateur sur le serveur :<br><code>python -m app.cli create-user admin --role admin</code></div>{% endif %}
+<form method="post" action="/login">
+<input type="hidden" name="next" value="{{ next }}">
+<div><label for="u">Identifiant</label><input id="u" name="username" autocomplete="username" required autofocus></div>
+<div><label for="p">Mot de passe</label><input id="p" type="password" name="password" autocomplete="current-password" required></div>
+<button>Se connecter</button></form></div></body></html>

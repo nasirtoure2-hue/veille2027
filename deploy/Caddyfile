@@ -1,0 +1,14 @@
+{$DOMAIN} {
+	encode gzip
+	# Flux temps réel (SSE) : pas de mise en tampon
+	reverse_proxy /api/stream web:8000 {
+		flush_interval -1
+	}
+	reverse_proxy web:8000
+	log {
+		output file /data/access.log {
+			roll_size 20mb
+			roll_keep 10
+		}
+	}
+}

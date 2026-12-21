@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>[TEST] Agrégateur fictif</title>
+<item><title>[TEST] VIGINUM signale une campagne de désinformation visant la présidentielle 2027 - Autre Journal</title>
+<link>https://agg.example.org/redirect/1</link><source url="https://autre.example.org">Autre Journal</source>
+<description>[TEST] VIGINUM signale une campagne de désinformation visant la présidentielle 2027</description>
+<pubDate>Mon, 21 Dec 2026 08:10:00 +0000</pubDate></item>
+<item><title>[TEST] Faux sites et désinformation : VIGINUM détaille la campagne Storm-1516 contre la présidentielle - Troisième Quotidien</title>
+<link>https://agg.example.org/redirect/2</link><source url="https://trois.example.org">Troisième Quotidien</source>
+<pubDate>Mon, 21 Dec 2026 11:10:00 +0000</pubDate></item>
+</channel></rss>

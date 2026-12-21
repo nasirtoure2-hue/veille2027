@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Synthèses{% endblock %}
+{% block content %}
+<div class="row"><h1>Synthèses périodiques</h1><span class="spacer"></span>
+{% if user.role in ('analyst','admin') %}<form method="post" action="/syntheses/generer" class="row"><input type="hidden" name="csrf" value="{{ user.csrf }}">
+<select name="period" style="width:auto"><option value="daily">Quotidienne (24 h)</option><option value="weekly">Hebdomadaire (7 j)</option></select><button>Générer maintenant</button></form>{% endif %}</div>
+<p class="sub">Synthèse quotidienne générée automatiquement chaque jour à 06:30, hebdomadaire le lundi à 06:45.</p>
+<div class="card"><table class="tbl"><thead><tr><th>Créée le</th><th>Type</th><th>Période</th><th>Méthode</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="/syntheses/{{ r.id }}">{{ r.created_at|dt }}</a></td><td>{{ 'Quotidienne' if r.period == 'daily' else 'Hebdomadaire' }}</td><td>{{ r.period_start|dt }} → {{ r.period_end|dt }}</td><td class="meta">{{ r.method }}</td></tr>
+{% else %}<tr><td colspan="4" class="meta">Aucune synthèse pour l'instant.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

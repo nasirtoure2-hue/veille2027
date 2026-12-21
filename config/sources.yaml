@@ -1,0 +1,241 @@
+# =====================================================================
+# Cartographie des sources — Veille présidentielle 2027
+# ---------------------------------------------------------------------
+# Ce fichier sert à l'import initial (python -m app.cli import-sources).
+# Ensuite, les sources se gèrent depuis l'interface (page « Sources »).
+#
+# IMPORTANT — VÉRIFICATION : les URL ci-dessous correspondent aux points
+# d'accès publics connus (flux RSS, API ouvertes). Elles n'ont PAS pu être
+# testées depuis l'environnement de développement (réseau restreint).
+# La plateforme vérifie chaque source à chaque passage et affiche son état
+# (OK / en erreur / jamais collectée) sur la page « Sources ». Une source
+# en échec répété déclenche une alerte « Interruption de collecte ».
+#
+# Champs :
+#   key        identifiant unique          category  institution|media|specialise|agregateur|academique
+#   type       rss | html | gdelt | hal | openalex
+#   interval   secondes entre deux vérifications (sources critiques : 120–300 s)
+#   critical   source prioritaire          keep_all  conserver toutes les publications (pas de filtre hors-sujet)
+#   reliability A (officielle/primaire) B (média reconnu) C (agrégateur / à recouper)
+#   allow_download  téléchargement des PDF autorisé (documents publics, Licence Ouverte)
+#   params     options propres au type (voir docs/ADMINISTRATION.md)
+#   enabled    false = source documentée mais non collectée (raison dans notes)
+# =====================================================================
+
+sources:
+  # ------------------------------------------------------------------
+  # 1. SOURCES INSTITUTIONNELLES ET OFFICIELLES
+  # ------------------------------------------------------------------
+  - { key: certfr-alertes, name: "CERT-FR (ANSSI) — Alertes", category: institution, type: rss, url: "https://www.cert.ssi.gouv.fr/alerte/feed/", interval: 180, critical: true, keep_all: true, reliability: A, allow_download: true }
+  - { key: certfr-menaces, name: "CERT-FR (ANSSI) — Menaces et incidents", category: institution, type: rss, url: "https://www.cert.ssi.gouv.fr/cti/feed/", interval: 300, critical: true, keep_all: true, reliability: A, allow_download: true }
+  - { key: certfr-actu, name: "CERT-FR (ANSSI) — Actualités", category: institution, type: rss, url: "https://www.cert.ssi.gouv.fr/actualite/feed/", interval: 900, keep_all: true, reliability: A, allow_download: true }
+  - key: anssi-actu
+    name: "ANSSI — Actualités (cyber.gouv.fr)"
+    category: institution
+    type: html
+    url: "https://cyber.gouv.fr/actualites"
+    interval: 300
+    critical: true
+    reliability: A
+    allow_download: true
+    params: { link_selector: "a[href*='/actualites/']", include: "/actualites/[^/?#]+" }
+  - key: sgdsn-publications
+    name: "SGDSN / VIGINUM — Publications"
+    category: institution
+    type: html
+    url: "https://www.sgdsn.gouv.fr/publications"
+    interval: 300
+    critical: true
+    keep_all: true
+    reliability: A
+    allow_download: true
+    params: { link_selector: "a[href*='/publications/']", include: "/publications/[^/?#]+" }
+    notes: "VIGINUM publie ses rapports techniques via le site du SGDSN."
+  - key: interieur-communiques
+    name: "Ministère de l'Intérieur — Communiqués"
+    category: institution
+    type: html
+    url: "https://www.interieur.gouv.fr/actualites/communiques-de-presse"
+    interval: 300
+    critical: true
+    reliability: A
+    allow_download: true
+    params: { link_selector: "a[href*='/actualites/']", include: "/actualites/communiques" }
+  - key: elections-interieur
+    name: "Ministère de l'Intérieur — Élections"
+    category: institution
+    type: html
+    url: "https://www.interieur.gouv.fr/actualites/elections"
+    interval: 300
+    critical: true
+    keep_all: true
+    reliability: A
+    allow_download: true
+    params: { link_selector: "a[href*='/actualites/']", include: "/actualites/" }
+  - key: gouvernement-actu
+    name: "Gouvernement / SIG — info.gouv.fr"
+    category: institution
+    type: html
+    url: "https://www.info.gouv.fr/actualite"
+    interval: 600
+    reliability: A
+    params: { link_selector: "a[href*='/actualite/']", include: "/actualite/[^/?#]+" }
+  - key: elysee-actu
+    name: "Élysée — Toutes les actualités"
+    category: institution
+    type: html
+    url: "https://www.elysee.fr/toutes-les-actualites"
+    interval: 600
+    reliability: A
+    params: { link_selector: "a[href*='/emmanuel-macron/']", include: "/emmanuel-macron/20" }
+  - { key: vie-publique, name: "Vie-publique.fr (DILA) — Actualités", category: institution, type: rss, url: "https://www.vie-publique.fr/rss", interval: 900, reliability: A, allow_download: true }
+  - key: assemblee-actu
+    name: "Assemblée nationale — Actualités"
+    category: institution
+    type: html
+    url: "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub"
+    interval: 900
+    reliability: A
+    allow_download: true
+    params: { link_selector: "a[href*='/dyn/']", include: "/dyn/(actualites|17/rapports|17/textes|17/organes)" }
+  - { key: senat-presse, name: "Sénat — Communiqués de presse", category: institution, type: rss, url: "https://www.senat.fr/rss/presse.rss", interval: 900, reliability: A, allow_download: true }
+  - { key: senat-rapports, name: "Sénat — Rapports", category: institution, type: rss, url: "https://www.senat.fr/rss/rapports.rss", interval: 3600, reliability: A, allow_download: true }
+  - key: conseil-constit
+    name: "Conseil constitutionnel — Actualités"
+    category: institution
+    type: html
+    url: "https://www.conseil-constitutionnel.fr/actualites"
+    interval: 300
+    critical: true
+    keep_all: true
+    reliability: A
+    allow_download: true
+    params: { link_selector: "a[href*='/actualites/']", include: "/actualites/[^/?#]+" }
+  - key: cnccfp
+    name: "CNCCFP — Actualités"
+    category: institution
+    type: html
+    url: "https://www.cnccfp.fr/"
+    interval: 3600
+    keep_all: true
+    reliability: A
+    allow_download: true
+    params: { link_selector: "a[href]", include: "cnccfp\\.fr/(actualite|actualites|communique|decision|publications)" }
+  - key: arcom
+    name: "ARCOM — Espace presse"
+    category: institution
+    type: html
+    url: "https://www.arcom.fr/presse"
+    interval: 1800
+    reliability: A
+    allow_download: true
+    params: { link_selector: "a[href*='/presse/']", include: "/presse/[^/?#]+" }
+  - key: ec-presscorner
+    name: "Commission européenne — Salle de presse"
+    category: institution
+    type: rss
+    url: "https://ec.europa.eu/commission/presscorner/api/rss?language=fr"
+    interval: 1800
+    reliability: A
+    notes: "Flux RSS de la salle de presse ; filtre thématique appliqué par la plateforme."
+  - { key: ep-press, name: "Parlement européen — Communiqués", category: institution, type: rss, url: "https://www.europarl.europa.eu/rss/doc/press-releases/fr.xml", interval: 1800, reliability: A }
+  - { key: nato-news, name: "OTAN — Actualités", category: institution, type: rss, url: "https://www.nato.int/cps/rss/en/natohq/rssFeed.xsl/rssFeed.xml", interval: 1800, reliability: A }
+  - { key: euvsdisinfo, name: "EUvsDisinfo (SEAE East StratCom)", category: institution, type: rss, url: "https://euvsdisinfo.eu/feed/", interval: 1800, keep_all: true, reliability: A, lang: en }
+
+  # ------------------------------------------------------------------
+  # 2. SOURCES MÉDIATIQUES (flux RSS publics des éditeurs)
+  # ------------------------------------------------------------------
+  - { key: lemonde-politique, name: "Le Monde — Politique", category: media, type: rss, url: "https://www.lemonde.fr/politique/rss_full.xml", interval: 300, critical: true, reliability: B }
+  - { key: lemonde-une, name: "Le Monde — À la une", category: media, type: rss, url: "https://www.lemonde.fr/rss/une.xml", interval: 300, reliability: B }
+  - { key: lemonde-pixels, name: "Le Monde — Pixels (numérique)", category: media, type: rss, url: "https://www.lemonde.fr/pixels/rss_full.xml", interval: 600, reliability: B }
+  - { key: lemonde-international, name: "Le Monde — International", category: media, type: rss, url: "https://www.lemonde.fr/international/rss_full.xml", interval: 600, reliability: B }
+  - { key: figaro-politique, name: "Le Figaro — Politique", category: media, type: rss, url: "https://www.lefigaro.fr/rss/figaro_politique.xml", interval: 300, critical: true, reliability: B }
+  - { key: figaro-actu, name: "Le Figaro — Actualité France", category: media, type: rss, url: "https://www.lefigaro.fr/rss/figaro_actualite-france.xml", interval: 600, reliability: B }
+  - { key: liberation-politique, name: "Libération — Politique", category: media, type: rss, url: "https://www.liberation.fr/arc/outboundfeeds/rss-all/category/politique/?outputType=xml", interval: 300, reliability: B }
+  - { key: lesechos-politique, name: "Les Échos — Politique & Société", category: media, type: rss, url: "https://syndication.lesechos.fr/rss/rss_politique.xml", interval: 600, reliability: B }
+  - { key: franceinfo-politique, name: "Franceinfo — Politique", category: media, type: rss, url: "https://www.francetvinfo.fr/politique.rss", interval: 300, critical: true, reliability: B }
+  - { key: franceinfo-titres, name: "Franceinfo — Les titres", category: media, type: rss, url: "https://www.francetvinfo.fr/titres.rss", interval: 300, reliability: B }
+  - { key: france24-france, name: "France 24 — France", category: media, type: rss, url: "https://www.france24.com/fr/france/rss", interval: 600, reliability: B }
+  - { key: france24-europe, name: "France 24 — Europe", category: media, type: rss, url: "https://www.france24.com/fr/europe/rss", interval: 900, reliability: B }
+  - { key: bfmtv-politique, name: "BFMTV — Politique", category: media, type: rss, url: "https://www.bfmtv.com/rss/politique/", interval: 300, reliability: B }
+  - { key: bfmtv-police, name: "BFMTV — Police-Justice", category: media, type: rss, url: "https://www.bfmtv.com/rss/police-justice/", interval: 600, reliability: B }
+  - { key: tf1info-une, name: "TF1 Info / LCI — À la une", category: media, type: rss, url: "https://www.tf1info.fr/feeds/rss-une.xml", interval: 600, reliability: B }
+  - { key: 20minutes-politique, name: "20 Minutes — Politique", category: media, type: rss, url: "https://www.20minutes.fr/feeds/rss-politique.xml", interval: 600, reliability: B }
+  - { key: ouestfrance-une, name: "Ouest-France — À la une (régional)", category: media, type: rss, url: "https://www.ouest-france.fr/rss/une", interval: 900, reliability: B }
+  - { key: politico-eu, name: "Politico Europe", category: media, type: rss, url: "https://www.politico.eu/feed/", interval: 600, reliability: B, lang: en }
+  - { key: euractiv-fr, name: "Euractiv France", category: media, type: rss, url: "https://www.euractiv.fr/feed/", interval: 900, reliability: B }
+  - { key: euractiv-en, name: "Euractiv (EN)", category: media, type: rss, url: "https://www.euractiv.com/feed/", interval: 900, reliability: B, lang: en }
+  - { key: afp-factuel, name: "AFP Factuel (fact-checking)", category: media, type: rss, url: "https://factuel.afp.com/rss.xml", interval: 900, keep_all: true, reliability: B }
+  # Agences sans flux public gratuit : documentées, désactivées (licence nécessaire).
+  - { key: afp-api, name: "AFP — Fil d'agence (API AFP)", category: media, type: rss, url: "https://www.afp.com/fr/produits/api", enabled: false, reliability: A, notes: "Pas de flux public. Accès direct via l'API AFP sous licence commerciale. En attendant, les dépêches reprises par les éditeurs sont captées via Google News / GDELT." }
+  - { key: reuters-api, name: "Reuters — Reuters Connect", category: media, type: rss, url: "https://www.reutersconnect.com/", enabled: false, reliability: A, notes: "Flux RSS publics arrêtés par Reuters. Accès via Reuters Connect (licence). Couverture partielle via agrégateurs." }
+  - { key: ap-api, name: "Associated Press — AP Media API", category: media, type: rss, url: "https://developer.ap.org/", enabled: false, reliability: A, notes: "Pas de RSS officiel. Accès via AP Media API (licence). Couverture partielle via agrégateurs." }
+
+  # ------------------------------------------------------------------
+  # 3. AGRÉGATEURS (détection large, à recouper — fiabilité C)
+  # ------------------------------------------------------------------
+  - { key: gnews-ingerence, name: "Google News — ingérence / élection", category: agregateur, type: rss, url: "https://news.google.com/rss/search?q=ing%C3%A9rence+%C3%A9lection+pr%C3%A9sidentielle+when:7d&hl=fr&gl=FR&ceid=FR:fr", interval: 300, critical: true, reliability: C }
+  - { key: gnews-desinfo, name: "Google News — désinformation présidentielle", category: agregateur, type: rss, url: "https://news.google.com/rss/search?q=(d%C3%A9sinformation+OR+deepfake+OR+VIGINUM)+pr%C3%A9sidentielle&hl=fr&gl=FR&ceid=FR:fr", interval: 300, critical: true, reliability: C }
+  - { key: gnews-menaces, name: "Google News — menaces candidats / élus", category: agregateur, type: rss, url: "https://news.google.com/rss/search?q=(menaces+OR+agression)+(candidat+OR+%C3%A9lu)+pr%C3%A9sidentielle+2027&hl=fr&gl=FR&ceid=FR:fr", interval: 600, reliability: C }
+  - { key: gnews-cyber, name: "Google News — cyberattaque France institutions", category: agregateur, type: rss, url: "https://news.google.com/rss/search?q=cyberattaque+(minist%C3%A8re+OR+institution+OR+parti)+France+when:7d&hl=fr&gl=FR&ceid=FR:fr", interval: 600, reliability: C }
+  - { key: gnews-afp-2027, name: "Google News — dépêches AFP présidentielle 2027", category: agregateur, type: rss, url: "https://news.google.com/rss/search?q=AFP+pr%C3%A9sidentielle+2027&hl=fr&gl=FR&ceid=FR:fr", interval: 300, reliability: C }
+  - { key: gnews-en-france-election, name: "Google News (EN) — France 2027 election interference", category: agregateur, type: rss, url: "https://news.google.com/rss/search?q=France+2027+election+(interference+OR+disinformation+OR+threat)&hl=en-US&gl=US&ceid=US:en", interval: 900, reliability: C, lang: en }
+  - key: gdelt-fr-election
+    name: "GDELT — Couverture mondiale élection France"
+    category: agregateur
+    type: gdelt
+    url: "https://api.gdeltproject.org/api/v2/doc/doc"
+    interval: 900
+    reliability: C
+    params: { query: "(\"présidentielle 2027\" OR \"French presidential election\" OR \"élection présidentielle\") (ingérence OR désinformation OR interference OR disinformation OR menace OR cyberattaque)", timespan: "1d", maxrecords: 75 }
+  - key: gdelt-fr-influence
+    name: "GDELT — Opérations d'influence visant la France"
+    category: agregateur
+    type: gdelt
+    url: "https://api.gdeltproject.org/api/v2/doc/doc"
+    interval: 1800
+    reliability: C
+    params: { query: "France (Doppelganger OR \"Storm-1516\" OR VIGINUM OR \"influence operation\" OR \"opération d'influence\")", timespan: "2d", maxrecords: 75 }
+
+  # ------------------------------------------------------------------
+  # 4. SOURCES SPÉCIALISÉES (think tanks, recherche, cybersécurité)
+  # ------------------------------------------------------------------
+  - { key: iris, name: "IRIS — Institut de relations internationales et stratégiques", category: specialise, type: rss, url: "https://www.iris-france.org/feed/", interval: 3600, reliability: B }
+  - { key: ifri, name: "IFRI — Institut français des relations internationales", category: specialise, type: rss, url: "https://www.ifri.org/fr/rss.xml", interval: 3600, reliability: B, allow_download: true }
+  - { key: jean-jaures, name: "Fondation Jean-Jaurès", category: specialise, type: rss, url: "https://www.jean-jaures.org/feed/", interval: 3600, reliability: B }
+  - { key: fondapol, name: "Fondapol", category: specialise, type: rss, url: "https://www.fondapol.org/feed/", interval: 3600, reliability: B, allow_download: true }
+  - { key: montaigne, name: "Institut Montaigne", category: specialise, type: rss, url: "https://www.institutmontaigne.org/rss.xml", interval: 3600, reliability: B }
+  - { key: conspiracywatch, name: "Conspiracy Watch", category: specialise, type: rss, url: "https://www.conspiracywatch.info/feed", interval: 1800, reliability: B }
+  - { key: disinfolab, name: "EU DisinfoLab", category: specialise, type: rss, url: "https://www.disinfo.eu/feed/", interval: 1800, keep_all: true, reliability: B, lang: en, allow_download: true }
+  - { key: dfrlab, name: "DFRLab (Atlantic Council)", category: specialise, type: rss, url: "https://dfrlab.org/feed/", interval: 1800, reliability: B, lang: en }
+  - { key: isd, name: "Institute for Strategic Dialogue (ISD)", category: specialise, type: rss, url: "https://www.isdglobal.org/feed/", interval: 1800, reliability: B, lang: en }
+  - { key: ms-security, name: "Microsoft Security Blog (Threat Intelligence / MTAC)", category: specialise, type: rss, url: "https://www.microsoft.com/en-us/security/blog/feed/", interval: 1800, reliability: B, lang: en }
+  - { key: google-tag, name: "Google Threat Analysis Group", category: specialise, type: rss, url: "https://blog.google/threat-analysis-group/rss/", interval: 3600, reliability: B, lang: en }
+  - { key: therecord, name: "The Record (Recorded Future News)", category: specialise, type: rss, url: "https://therecord.media/feed", interval: 900, reliability: B, lang: en }
+  - { key: bleepingcomputer, name: "BleepingComputer", category: specialise, type: rss, url: "https://www.bleepingcomputer.com/feed/", interval: 900, reliability: B, lang: en }
+  - { key: zataz, name: "ZATAZ (cybersécurité FR)", category: specialise, type: rss, url: "https://www.zataz.com/feed/", interval: 1800, reliability: B }
+  - { key: next-ink, name: "Next (ex-Next INpact)", category: specialise, type: rss, url: "https://next.ink/feed/", interval: 1800, reliability: B }
+
+  # ------------------------------------------------------------------
+  # 5. PUBLICATIONS ACADÉMIQUES (API ouvertes)
+  # ------------------------------------------------------------------
+  - key: hal-ingerence
+    name: "HAL — Archives ouvertes (ingérence, désinformation, élections)"
+    category: academique
+    type: hal
+    url: "https://api.archives-ouvertes.fr/search/"
+    interval: 21600
+    keep_all: true
+    reliability: B
+    allow_download: true
+    params: { query: "(désinformation OR ingérence OR \"manipulation de l'information\" OR disinformation) AND (élection* OR election* OR France)" }
+  - key: openalex-election
+    name: "OpenAlex — Recherche (désinformation électorale, France)"
+    category: academique
+    type: openalex
+    url: "https://api.openalex.org/works"
+    interval: 21600
+    keep_all: true
+    reliability: B
+    params: { search: "disinformation election France", from_days: 60 }
+  - { key: arxiv-disinfo, name: "arXiv — Désinformation & élections", category: academique, type: rss, url: "https://export.arxiv.org/api/query?search_query=abs:(disinformation+AND+election)&sortBy=submittedDate&sortOrder=descending&max_results=25", interval: 21600, keep_all: true, reliability: B, lang: en, allow_download: true }
