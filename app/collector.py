@@ -429,9 +429,12 @@ class RunStats:
 
 
 def _too_old(published_at: str | None) -> bool:
-    """Publication parue avant la fenêtre de veille (VEILLE_MAX_AGE_HOURS). Sans date : acceptée."""
-    if not published_at or settings.max_age_hours <= 0:
+    """Publication parue avant la fenêtre de veille (VEILLE_MAX_AGE_HOURS).
+    Sans date : écartée si VEILLE_REQUIRE_DATE (fraîcheur invérifiable), acceptée sinon."""
+    if settings.max_age_hours <= 0:
         return False
+    if not published_at:
+        return settings.require_date
     try:
         d = datetime.fromisoformat(published_at.replace("Z", "+00:00"))
     except ValueError:

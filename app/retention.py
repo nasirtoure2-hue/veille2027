@@ -80,8 +80,10 @@ def refilter() -> dict:
     if not settings.presidential_only:
         return {"skipped": True}
     def stale(r) -> bool:  # déjà ancienne au moment de sa collecte (fenêtre VEILLE_MAX_AGE_HOURS)
-        if not r["published_at"] or settings.max_age_hours <= 0:
+        if settings.max_age_hours <= 0:
             return False
+        if not r["published_at"]:
+            return settings.require_date
         try:
             pub = datetime.fromisoformat(r["published_at"].replace("Z", "+00:00"))
             col = datetime.fromisoformat(r["collected_at"])

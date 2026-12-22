@@ -87,7 +87,11 @@ def test_fraicheur_et_tri(fresh_db, monkeypatch):
     items = [RawItem(url="https://media.example.org/recent", title=t.format("il y a 10 minutes"), published_at=(now - timedelta(minutes=10)).isoformat()),
              RawItem(url="https://media.example.org/vieux", title=t.format("novembre"), published_at=(now - timedelta(days=30)).isoformat()),
              RawItem(url="https://media.example.org/sansdate", title=t.format("sans date"))]
+    monkeypatch.setattr(settings, "require_date", False)
     st = collector.ingest(src, items)
     assert (st.new, st.too_old) == (2, 1)
+    monkeypatch.setattr(settings, "require_date", True)
+    sans_date = RawItem(url="https://media.example.org/sansdate2", title=t.format("autre sans date"))
+    assert collector.ingest(src, [sans_date]).too_old == 1
     fresh_db.ex("DELETE FROM articles")  # comme après la purge de rétention
     assert collector.ingest(src, items[:1]).duplicates == 1
