@@ -45,8 +45,9 @@
   {% if not worker_ok and not static %}<div class="banner err"><strong>Collecte interrompue ou non démarrée.</strong> Le processus de collecte n'a pas donné signe de vie {{ worker_hb|ago if worker_hb else 'depuis son installation' }}. Les nouvelles publications n'arrivent plus tant qu'il n'est pas relancé (voir docs/MAINTENANCE.md).</div>{% endif %}
   <div id="live" class="banner info"></div>
   {% if static %}<div id="stale" class="banner err" style="display:none"></div>{% endif %}
+  {% set _photo %}{% block photo %}{% endblock %}{% endset %}{% if _photo|trim %}<div class="photoband ph-{{ _photo|trim }}" aria-hidden="true"></div>{% endif %}
   {% block content %}{% endblock %}
-  <p class="disclaimer">Les niveaux de criticité, résumés et détections sont des appréciations automatiques indicatives, à valider par un analyste. Chaque information renvoie à sa source d'origine. Veille 2027 v{{ version }}.</p>
+  <p class="disclaimer">Les niveaux de criticité, résumés et détections sont des appréciations automatiques indicatives, à valider par un analyste. Chaque information renvoie à sa source d'origine. Veille 2027 v{{ version }}.<br>Visuels : bannière composée avec Canva ; photos Unsplash de <a href="https://unsplash.com/@ajaegers" target="_blank" rel="noopener noreferrer">Arnaud Jaegers</a>, <a href="https://unsplash.com/@florianwehde" target="_blank" rel="noopener noreferrer">Florian Wehde</a>, <a href="https://unsplash.com/@tony_cm__" target="_blank" rel="noopener noreferrer">Anthony Choren</a>, <a href="https://unsplash.com/@reskp" target="_blank" rel="noopener noreferrer">Jametlene Reskp</a> et <a href="https://unsplash.com/@howardbouchevereau" target="_blank" rel="noopener noreferrer">Howard Bouchevereau</a> (licence Unsplash). Illustrations d'ambiance, sans lien avec les publications citées.</p>
 </main>
 </div>
 <script src="/static/chart.umd.min.js"></script>

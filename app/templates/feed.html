@@ -1,5 +1,6 @@
 {% extends "base.html" %}{% from "_macros.html" import item, pager %}
 {% block title %}Fil de veille{% endblock %}
+{% block photo %}devise{% endblock %}
 {% block content %}
 <div class="row"><h1>Fil de veille</h1><span class="spacer"></span><a class="btn sec small" href="/export.csv?{{ qs }}">Exporter (CSV)</a></div>
 <p class="sub">{% if static %}<span id="count">{{ total }}</span> publication(s) — classées par heure de publication, la plus récente en haut.{% else %}{{ total }} publication(s){% if p %} correspondant aux filtres{% endif %} — les plus récentes en premier, nouvelles publications signalées en direct.{% endif %}</p>

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Sources{% endblock %}
+{% block photo %}foule{% endblock %}
 {% block content %}
 <div class="row"><h1>Sources surveillées</h1><span class="spacer"></span>{% if user.role == 'admin' %}<a class="btn" href="/sources/nouvelle">Ajouter une source</a>{% endif %}</div>
 <p class="sub">État de la collecte en temps réel. Une source est vérifiée à son intervalle propre ; en cas d'échec, l'intervalle double automatiquement (jusqu'à 1 h) et une alerte est émise après 3 échecs consécutifs.</p>

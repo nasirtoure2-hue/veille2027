@@ -1,8 +1,12 @@
 {% extends "base.html" %}{% from "_macros.html" import crit, theme %}
 {% block title %}Tableau de bord{% endblock %}{% block autorefresh %}1{% endblock %}
 {% block content %}
-<div class="eyebrow">Situation · {{ now.isoformat()|dt }}</div>
-<h1>Risques autour de la présidentielle 2027</h1>
+<section class="hero" aria-labelledby="hero-t">
+  <img class="hero-img" src="/static/img/banniere-canva.webp" width="1920" height="640" alt="Élections présidentielles 2027 — une main glisse une enveloppe dans une urne.">
+  <span class="hero-scan" aria-hidden="true"></span><span class="hero-sweep" aria-hidden="true"></span>
+  <span class="hero-stamp"><span class="dot"></span>Situation · {{ now.isoformat()|dt }}</span>
+  <h1 id="hero-t" class="sr">Élections présidentielles 2027</h1>
+</section>
 <p class="sub">Veille en sources ouvertes, mise à jour en continu. Les niveaux sont des appréciations indicatives, à valider par un analyste.
 {% if not ai_on %}<br><span class="status-wait">Analyse IA inactive</span> — classification par mots-clés et résumés extraits des sources.{% endif %}</p>
 
