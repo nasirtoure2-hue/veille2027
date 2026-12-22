@@ -58,7 +58,7 @@ themes:
     color: "#7c3aed"
     risks:
       D1: { label: "Deepfakes et clonage de voix", keywords: ["deepfake*^3", "deep fake*^3", "hypertrucage*^3", "vidéo truquée^3", "vidéos truquées^3", "clonage de voix^3", "voix clonée^3", "voice cloning^3", "généré* par l'ia^3", "générée* par ia^3", "intelligence artificielle^2", "ia générative^2"] }
-      D2: { label: "Rumeurs sur la santé et faux sondages", keywords: ["rumeur*^2", "état de santé^2", "santé du candidat^3", "santé de la candidate^3", "faux sondage*^3", "sondage* bidon*^3", "sondage* truqué*^3", "commission des sondages^3"] }
+      D2: { label: "Rumeurs sur la santé et faux sondages", keywords: ["rumeur*^1", "état de santé^2", "santé du candidat^3", "santé de la candidate^3", "faux sondage*^3", "sondage* bidon*^3", "sondage* truqué*^3", "commission des sondages^3"] }
       D3: { label: "Bots, algorithmes et microciblage", keywords: ["bots^3", "bot^2", "réseau* de bots^3", "algorithme*^2", "algorithm*^2", "microciblage^3", "micro-ciblage^3", "ciblage politique^3", "ciblage publicitaire^2", "comportement inauthentique^3", "inauthentic*^3"] }
       D4: { label: "Influenceurs et silence électoral", keywords: ["influenceu*^2", "silence électoral^3", "période de réserve^3", "réserve électorale^3"] }
       D5: { label: "Désinformation (général)", keywords: ["désinformation^3", "disinformation^3", "infox^3", "fake news^3", "fausse* information*^3", "manipulation de l'information^3", "propagande^2"] }
@@ -69,15 +69,15 @@ themes:
     risks:
       E1: { label: "Accusations de fraude et sincérité du scrutin", keywords: ["fraude*^3", "frauduleu*^3", "truqué*^2", "élection volée^3", "stolen election^3", "sincérité du scrutin^3", "sincérité de l'élection^3", "intégrité du scrutin^3"] }
       E2: { label: "Recours et annulation", keywords: ["recours électoral^3", "recours devant le conseil constitutionnel^3", "recours contre l'élection^3", "contentieux électoral^3", "annulation de l'élection^3", "annuler l'élection^3", "annulation du scrutin^3", "contestation des résultats^3", "contester les résultats^3", "contester le résultat^3"] }
-      E3: { label: "Complotisme, scénario roumain et défiance", keywords: ["complotis*^3", "conspiration*^2", "scénario roumain^3", "scenario roumain^3", "roumanie^2", "romania^2", "défiance^2", "crise de confiance^3"] }
-      E4: { label: "Dates du scrutin", keywords: ["dates du scrutin^3", "date du scrutin^3", "date de la présidentielle^3", "présidentielle anticipée^3", "élection anticipée^3", "report de l'élection^3", "report du scrutin^3", "avancer la présidentielle^3"] }
+      E3: { label: "Complotisme, scénario roumain et défiance", keywords: ["complotis*^3", "conspiration*^2", "scénario roumain^3", "scenario roumain^3", "roumanie^2", "romania^2", "défiance^1", "crise de confiance^3"] }
+      E4: { label: "Dates du scrutin", keywords: ["dates du scrutin^3", "date du scrutin^3", "dates de l'élection^3", "date de l'élection^3", "élection* avancée*^3", "scrutin avancé^3", "date de la présidentielle^3", "présidentielle anticipée^3", "élection anticipée^3", "report de l'élection^3", "report du scrutin^3", "avancer la présidentielle^3"] }
   F:
     label: "Troubles à l'ordre public"
     level: 2
     color: "#a16207"
     risks:
-      F1: { label: "Émeutes et affrontements", keywords: ["émeute*^3", "riot*^2", "affrontement*^3", "heurts^3", "violences urbaines^3", "black bloc*^3", "maintien de l'ordre^2", "ordre public^2"] }
-      F2: { label: "Manifestations, 1er-Mai et blocages", keywords: ["manifestation*^2", "manifestant*^2", "1er-mai^3", "1er mai^3", "premier mai^3", "blocage*^2", "bloquons tout^3", "grève*^1"] }
+      F1: { label: "Émeutes et affrontements", keywords: ["émeute*^3", "riot*^2", "affrontement* entre militants^3", "affrontement* violent*^3", "heurts^3", "violences urbaines^3", "black bloc*^3", "maintien de l'ordre^2", "ordre public^2"] }
+      F2: { label: "Manifestations, 1er-Mai et blocages", keywords: ["manifestation*^1", "manifestant*^1", "1er-mai^3", "1er mai^3", "premier mai^3", "blocage*^2", "bloquons tout^3", "grève*^1"] }
       F3: { label: "Soirée électorale", keywords: ["soirée électorale^3", "soir du second tour^3", "soir du premier tour^3", "soir de l'élection^3"] }
   G:
     label: "Menaces hybrides"

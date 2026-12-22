@@ -61,13 +61,13 @@ Combinaison de la présence de termes de risque (thèmes A-J, pondérés, titre 
 | E1 | Accusations de fraude et sincérité du scrutin | fraude, frauduleu, truqué, élection volée, stolen election, sincérité du scrutin, sincérité de l'élection, intégrité du scrutin |
 | E2 | Recours et annulation | recours électoral, recours devant le conseil constitutionnel, recours contre l'élection, contentieux électoral, annulation de l'élection, annuler l'élection, annulation du scrutin, contestation des résultats |
 | E3 | Complotisme, scénario roumain et défiance | complotis, conspiration, scénario roumain, scenario roumain, roumanie, romania, défiance, crise de confiance |
-| E4 | Dates du scrutin | dates du scrutin, date du scrutin, date de la présidentielle, présidentielle anticipée, élection anticipée, report de l'élection, report du scrutin, avancer la présidentielle |
+| E4 | Dates du scrutin | dates du scrutin, date du scrutin, dates de l'élection, date de l'élection, élection* avancée, scrutin avancé, date de la présidentielle, présidentielle anticipée |
 
 ## F. Troubles à l'ordre public — niveau estimé : élevé
 
 | Code | Risque | Exemples de mots-clés |
 |---|---|---|
-| F1 | Émeutes et affrontements | émeute, riot, affrontement, heurts, violences urbaines, black bloc, maintien de l'ordre, ordre public |
+| F1 | Émeutes et affrontements | émeute, riot, affrontement* entre militants, affrontement* violent, heurts, violences urbaines, black bloc, maintien de l'ordre |
 | F2 | Manifestations, 1er-Mai et blocages | manifestation, manifestant, 1er-mai, 1er mai, premier mai, blocage, bloquons tout, grève |
 | F3 | Soirée électorale | soirée électorale, soir du second tour, soir du premier tour, soir de l'élection |
 

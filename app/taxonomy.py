@@ -180,7 +180,9 @@ def classify(title: str, body: str, source_category: str = "media", tx: Taxonomy
     kw: list[str] = []
     for rcode, terms in tx.risk_terms.items():
         s, found = _hits(terms, text)
-        if s:
+        # Un risque n'est retenu qu'avec un signal suffisant (score ≥ 2) : un mot faible isolé
+        # dans le corps du texte (« défiance », « manifestation »…) ne suffit pas.
+        if s >= 2:
             risk_scores[rcode] = s
             kw.extend(found)
     theme_scores: dict[str, int] = {}
