@@ -220,7 +220,7 @@ def build_filters(p: dict) -> tuple[str, list]:
     return (" WHERE " + " AND ".join(where)) if where else "", args
 
 
-SORTS = {"date_pub": "COALESCE(a.published_at, a.collected_at) DESC", "date_col": "a.collected_at DESC, a.id DESC",
+SORTS = {"date_pub": "COALESCE(a.published_at, a.collected_at) DESC, a.id DESC", "date_col": "a.collected_at DESC, a.id DESC",
          "criticite": "a.criticity DESC, a.id DESC", "pertinence": "a.relevance DESC, a.id DESC"}
 
 FILTER_KEYS = ("q", "theme", "risk", "source", "category", "crit", "rel", "kw", "actor", "doc_type", "weak", "cluster",
@@ -229,7 +229,7 @@ FILTER_KEYS = ("q", "theme", "risk", "source", "category", "crit", "rel", "kw", 
 
 def search_articles(p: dict, limit: int = 50, offset: int = 0):
     where, args = build_filters(p)
-    order = SORTS.get(p.get("sort") or "date_col", SORTS["date_col"])
+    order = SORTS.get(p.get("sort") or "date_pub", SORTS["date_pub"])
     base = f"FROM articles a JOIN sources s ON s.id=a.source_id{where}"
     total = db.q1(f"SELECT COUNT(*) n {base}", args)["n"]
     rows = db.q(f"SELECT a.*, s.name s_name, s.category s_category, s.reliability s_rel {base} ORDER BY {order} LIMIT ? OFFSET ?", args + [limit, offset])
@@ -256,7 +256,7 @@ def dashboard(request: Request, user=Depends(user_dep)):
         "ai_pending": db.q1("SELECT COUNT(*) n FROM articles WHERE ai_status='pending'")["n"],
     }
     by_theme = db.q("SELECT theme, COUNT(*) n FROM articles WHERE collected_at >= ? GROUP BY theme ORDER BY n DESC", (signals._utc(days=30),))
-    latest = db.q("SELECT a.*, s.name s_name FROM articles a JOIN sources s ON s.id=a.source_id ORDER BY a.collected_at DESC, a.id DESC LIMIT 12")
+    latest = db.q("SELECT a.*, s.name s_name FROM articles a JOIN sources s ON s.id=a.source_id ORDER BY COALESCE(a.published_at, a.collected_at) DESC, a.id DESC LIMIT 12")
     top_sources = db.q(
         "SELECT COALESCE(a.publisher, s.name) name, COUNT(*) n FROM articles a JOIN sources s ON s.id=a.source_id WHERE a.collected_at >= ? GROUP BY 1 ORDER BY n DESC LIMIT 8",
         (signals._utc(days=7),))

@@ -423,8 +423,26 @@ class RunStats:
     fetched: int = 0
     new: int = 0
     off_topic: int = 0
+    too_old: int = 0
     duplicates: int = 0
     new_ids: list[int] = field(default_factory=list)
+
+
+def _too_old(published_at: str | None) -> bool:
+    """Publication parue avant la fenêtre de veille (VEILLE_MAX_AGE_HOURS). Sans date : acceptée."""
+    if not published_at or settings.max_age_hours <= 0:
+        return False
+    try:
+        d = datetime.fromisoformat(published_at.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
+    return d < datetime.now(timezone.utc) - timedelta(hours=settings.max_age_hours)
+
+
+def _url_hash(canon: str) -> str:
+    return hashlib.sha1(canon.encode("utf-8")).hexdigest()
 
 
 def ingest(source, items: list[RawItem], client: httpx.Client | None = None) -> RunStats:
@@ -432,8 +450,11 @@ def ingest(source, items: list[RawItem], client: httpx.Client | None = None) -> 
     week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
     for it in items:
         canon = canonical_url(it.url)
-        if db.q1("SELECT 1 FROM articles WHERE canonical_url=?", (canon,)):
+        if db.q1("SELECT 1 FROM articles WHERE canonical_url=?", (canon,)) or db.q1("SELECT 1 FROM seen_urls WHERE h=?", (_url_hash(canon),)):
             st.duplicates += 1
+            continue
+        if _too_old(it.published_at):
+            st.too_old += 1
             continue
         th = title_fingerprint(it.title)
         if db.q1("SELECT 1 FROM articles WHERE title_hash=? AND collected_at>=?", (th, week_ago)):
@@ -455,6 +476,7 @@ def ingest(source, items: list[RawItem], client: httpx.Client | None = None) -> 
             local_file = download_pdf(client, it.pdf_url)
         ai_status = "pending" if c.relevance >= settings.ai_min_relevance else "skipped"
         now = db.now_iso()
+        db.ex("INSERT OR IGNORE INTO seen_urls(h, seen_at) VALUES (?, ?)", (_url_hash(canon), now))
         try:
             cur = db.ex(
                 """INSERT INTO articles(source_id,url,canonical_url,title,title_hash,publisher,published_at,collected_at,
@@ -530,8 +552,8 @@ def collect_source(source_id: int) -> RunStats | None:
         fails = source["consecutive_failures"] + 1
         if fails >= 3:
             alerts.collection_interrupted(source, err or "erreur", fails)
-    log.info("source=%s status=%s fetched=%s new=%s off_topic=%s dup=%s %sms %s",
-             source["key"], status, st.fetched, st.new, st.off_topic, st.duplicates, dur, err or "")
+    log.info("source=%s status=%s fetched=%s new=%s off_topic=%s too_old=%s dup=%s %sms %s",
+             source["key"], status, st.fetched, st.new, st.off_topic, st.too_old, st.duplicates, dur, err or "")
     return st
 
 

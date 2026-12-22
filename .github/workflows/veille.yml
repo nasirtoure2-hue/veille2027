@@ -1,10 +1,10 @@
 # Collecte automatique et publication du site public (GitHub Pages).
-# Toutes les 15 minutes (GitHub peut retarder les exécutions planifiées de plusieurs minutes).
+# Toutes les 5 minutes, le minimum permis par GitHub (qui peut retarder les exécutions planifiées).
 name: Collecte et publication
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
   push:
     branches: [main]

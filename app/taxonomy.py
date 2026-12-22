@@ -114,7 +114,7 @@ _PRES_EN = re.compile(r"\bpresidential (election|race|campaign|candidate|bid|vot
 _Y2027 = re.compile(r"\b2027\b")
 _ELEC = re.compile(r"\b(elections?|electora\w*|candidat\w*|campagne|scrutin|primaires?|sondages?|premier tour|second tour|elysee)\b")
 _FRANCE = re.compile(
-    r"\b(france|francais\w*|french|elysee|hexagone|matignon|beauvau|viginum|arcom|cnccfp|insoumis\w*|lfi|rassemblement national|"
+    r"\b(france|francais\w*|french|elysee|hexagone|rn|ps|ump|matignon|beauvau|viginum|arcom|cnccfp|insoumis\w*|lfi|rassemblement national|"
     r"renaissance|republicains|ecologistes|parti socialiste|reconquete|horizons|macron|le pen|bardella|melenchon|retailleau|"
     r"edouard philippe|attal|glucksmann|lisnard|tondelier|ruffin|roussel|zemmour|wauquiez|knafo|darmanin|villepin|nunez)\b")
 _FOREIGN = re.compile(
@@ -132,21 +132,30 @@ _FOREIGN = re.compile(
 
 
 def is_presidential(title: str, body: str = "") -> bool:
-    """Vrai si la publication se rattache à l'élection présidentielle FRANÇAISE.
+    """Vrai si la publication porte sur l'élection présidentielle FRANÇAISE (et seulement la France).
 
-    - « présidentielle », « course à l'Élysée »… : retenu, sauf si le texte ne parle que d'un autre pays ;
-    - « presidential election » (anglais) : retenu seulement avec une mention de la France ;
-    - « 2027 » + terme électoral : retenu avec une mention de la France, ou en français sans autre pays."""
-    text = f"{norm(title)} {norm(body)}"
+    1. Il faut un lien explicite avec la présidentielle : « présidentielle », course à l'Élysée,
+       « presidential election », ou « 2027 » avec un terme électoral.
+    2. Le titre décide d'abord : un titre qui nomme un autre pays sans nommer la France est écarté ;
+       un titre qui nomme la France (ou ses acteurs) est retenu.
+    3. Titre neutre : le texte doit parler de la France et d'aucun autre pays."""
+    t, b = norm(title), norm(body)
+    text = f"{t} {b}"
     fr_pres = bool(_PRES_FR.search(text))
     en_pres = bool(_PRES_EN.search(text))
     y2027 = bool(_Y2027.search(text) and _ELEC.search(text))
     if not (fr_pres or en_pres or y2027):
         return False
-    if _FRANCE.search(text):
-        return True
-    if _FOREIGN.search(text):
+    t_france, t_foreign = bool(_FRANCE.search(t)), bool(_FOREIGN.search(t))
+    if t_foreign and not t_france:
         return False
+    if t_france:
+        return True
+    if _FOREIGN.search(b):
+        return False
+    if _FRANCE.search(b) or _PRES_FR.search(t):
+        return True
+    # Français, sans autre pays : « présidentielle » ou « 2027 » + terme électoral
     return fr_pres or (y2027 and not en_pres and bool(re.search(r"\b(le|la|les|des|du|une)\b", text)))
 
 

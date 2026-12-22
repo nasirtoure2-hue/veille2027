@@ -56,6 +56,8 @@ def purge(days: int | None = None, now: datetime | None = None) -> dict:
         n_cl = conn.execute("DELETE FROM clusters WHERE id NOT IN (SELECT DISTINCT cluster_id FROM articles WHERE cluster_id IS NOT NULL)").rowcount
         conn.execute("DELETE FROM collection_runs WHERE started_at < ?", (limit,))
         conn.execute("DELETE FROM kv WHERE key LIKE 'ai_calls:%' AND key < ?", ("ai_calls:" + limit[:10],))
+        seen_limit = ((now or datetime.now(timezone.utc)).astimezone(timezone.utc) - timedelta(days=30)).isoformat()
+        conn.execute("DELETE FROM seen_urls WHERE seen_at < ?", (seen_limit,))
     for f in files:
         try:
             (settings.data_dir / "documents" / f).unlink(missing_ok=True)
@@ -77,7 +79,19 @@ def refilter() -> dict:
 
     if not settings.presidential_only:
         return {"skipped": True}
-    ids = [r["id"] for r in db.q("SELECT id, title, excerpt FROM articles") if not is_presidential(r["title"], r["excerpt"] or "")]
+    def stale(r) -> bool:  # déjà ancienne au moment de sa collecte (fenêtre VEILLE_MAX_AGE_HOURS)
+        if not r["published_at"] or settings.max_age_hours <= 0:
+            return False
+        try:
+            pub = datetime.fromisoformat(r["published_at"].replace("Z", "+00:00"))
+            col = datetime.fromisoformat(r["collected_at"])
+        except ValueError:
+            return False
+        pub = pub if pub.tzinfo else pub.replace(tzinfo=timezone.utc)
+        return pub < col - timedelta(hours=settings.max_age_hours)
+
+    ids = [r["id"] for r in db.q("SELECT id, title, excerpt, published_at, collected_at FROM articles")
+           if stale(r) or not is_presidential(r["title"], r["excerpt"] or "")]
     if not ids:
         return {"articles": 0}
     with db.tx() as conn:

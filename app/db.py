@@ -191,6 +191,9 @@ CREATE TABLE IF NOT EXISTS audit_log (
 
 CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT);
 
+-- Adresses déjà intégrées (conservées 30 jours) : une publication supprimée par la rétention n'est pas recollectée
+CREATE TABLE IF NOT EXISTS seen_urls (h TEXT PRIMARY KEY, seen_at TEXT NOT NULL);
+
 -- Compteurs quotidiens conservés après la suppression des publications (graphiques, détection des pics)
 CREATE TABLE IF NOT EXISTS daily_stats (
     day TEXT NOT NULL,

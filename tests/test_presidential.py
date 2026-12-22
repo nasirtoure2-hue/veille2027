@@ -68,3 +68,26 @@ def test_refilter_supprime_hors_sujet(fresh_db, monkeypatch):
 ])
 def test_autres_pays_exclus(title, body):
     assert not is_presidential(title, body)
+
+
+def test_fraicheur_et_tri(fresh_db, monkeypatch):
+    """Seules les publications parues depuis moins de 24 h sont collectées ; une adresse déjà vue n'est pas réintégrée."""
+    from datetime import datetime, timedelta, timezone
+
+    from app import collector
+    from app.collector import RawItem
+    from app.config import settings
+    from conftest import add_source
+
+    monkeypatch.setattr(settings, "presidential_only", True)
+    monkeypatch.setattr(settings, "max_age_hours", 24)
+    now = datetime.now(timezone.utc)
+    src = fresh_db.q1("SELECT * FROM sources WHERE id=?", (add_source(fresh_db, keep_all=1),))
+    t = "[TEST] Présidentielle 2027 : {}"
+    items = [RawItem(url="https://media.example.org/recent", title=t.format("il y a 10 minutes"), published_at=(now - timedelta(minutes=10)).isoformat()),
+             RawItem(url="https://media.example.org/vieux", title=t.format("novembre"), published_at=(now - timedelta(days=30)).isoformat()),
+             RawItem(url="https://media.example.org/sansdate", title=t.format("sans date"))]
+    st = collector.ingest(src, items)
+    assert (st.new, st.too_old) == (2, 1)
+    fresh_db.ex("DELETE FROM articles")  # comme après la purge de rétention
+    assert collector.ingest(src, items[:1]).duplicates == 1

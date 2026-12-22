@@ -82,6 +82,17 @@
     }
   }
 
+  // « il y a 12 min » sur chaque publication, recalculé chaque minute
+  var agoEls = document.querySelectorAll(".ago[data-t]");
+  var tickAgo = function () {
+    agoEls.forEach(function (el) {
+      var t = new Date(el.dataset.t); if (isNaN(t)) return;
+      var m = Math.max(0, Math.round((Date.now() - t.getTime()) / 60000));
+      el.textContent = "(" + (m < 1 ? "à l'instant" : m < 60 ? "il y a " + m + " min" : m < 1440 ? "il y a " + Math.floor(m / 60) + " h " + (m % 60 ? (m % 60) + " min" : "") : "il y a " + Math.floor(m / 1440) + " j") + ")";
+    });
+  };
+  if (agoEls.length) { tickAgo(); setInterval(tickAgo, 60000); }
+
   var sf = document.getElementById("sfilter");
   if (sf) {
     var norm = function (t) { return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
@@ -116,8 +127,8 @@
       var sort = val("sort"), key = { criticite: "crit", pertinence: "rel" }[sort];
       var ordered = items.slice().sort(function (a, b) {
         if (key) return (+b.dataset[key] - +a.dataset[key]) || (a._i - b._i);
-        if (sort === "date_pub") return (b.dataset.pub || "").localeCompare(a.dataset.pub || "") || (a._i - b._i);
-        return a._i - b._i;
+        if (sort === "date_col") return (b.dataset.cts || "").localeCompare(a.dataset.cts || "") || (a._i - b._i);
+        return a._i - b._i;  // ordre du serveur : date de publication, plus récentes en haut
       });
       ordered.forEach(function (el) { box.insertBefore(el, none || null); });
       if (count) count.textContent = n;
