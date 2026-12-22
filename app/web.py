@@ -52,6 +52,8 @@ CATEGORIES = {"institution": "Institutionnelle", "media": "Média", "specialise"
 KINDS = {"menace": "Nouvelle menace", "sensible": "Publication sensible", "evolution": "Évolution d'un sujet", "pic": "Pic de publications",
          "signal_faible": "Signal faible", "regle": "Règle de surveillance", "collecte": "Interruption de collecte"}
 templates.env.globals.update(DOC_TYPES=DOC_TYPES, CATEGORIES=CATEGORIES, KINDS=KINDS)
+from . import photos as _photos  # noqa: E402
+templates.env.globals.update(photos_for=_photos.photos_for, photo_credits=_photos.credits)
 
 
 # ------------------------------------------------------------------ sécurité

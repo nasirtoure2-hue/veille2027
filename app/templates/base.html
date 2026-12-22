@@ -46,7 +46,7 @@
   <div class="wrap">
     <div class="name">Veille 2027</div>
     <p>Les niveaux de criticité, résumés et détections sont des appréciations automatiques indicatives, à valider par un analyste. Chaque information renvoie à sa source d'origine ; Veille 2027 n'est pas un média et ne publie aucun article.</p>
-    <p>Illustration de la une : photo de <a href="https://unsplash.com/@ajaegers" target="_blank" rel="noopener noreferrer">Arnaud Jaegers</a> (licence Unsplash), sans lien avec les publications citées. Veille 2027 v{{ version }}.</p>
+    <p>Illustrations de la une (licence Unsplash), sans lien avec les publications citées : {% for c in photo_credits() %}<a href="{{ c.url }}" target="_blank" rel="noopener noreferrer">{{ c.author }}</a>{{ ", " if not loop.last }}{% endfor %}. Veille 2027 v{{ version }}.</p>
   </div>
 </footer>
 <script src="/static/chart.umd.min.js"></script>

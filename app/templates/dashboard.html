@@ -2,7 +2,7 @@
 {% block title %}À la une{% endblock %}{% block autorefresh %}1{% endblock %}
 {% block content %}
 {% set ranked = latest|sort(attribute='criticity', reverse=True) %}
-{% set lead = ranked|first %}
+{% set lead = ranked|first %}{% set pics = photos_for(ranked[:4]) %}
 
 {% if latest %}<div class="flash" aria-label="Dernières publications"><span class="lbl">En continu</span>
   <div class="track" style="--dur:{{ [40, latest|length * 9]|max }}s">{% for rep in range(2) %}{% for a in latest %}<a href="{{ a.url }}" target="_blank" rel="noopener noreferrer"{% if rep %} aria-hidden="true" tabindex="-1"{% endif %}><time>{{ ((a.published_at or '')|dt)[-5:] }}</time>{{ a.title }}</a>{% endfor %}{% endfor %}</div></div>{% endif %}
@@ -14,8 +14,8 @@
     {% if lead %}
     <article class="lead">
       <figure class="lead-fig">
-        <img src="/static/img/urne.webp" width="1400" height="933" alt="Une enveloppe glissée dans une urne transparente, dans un bureau de vote.">
-        <figcaption>Illustration · Arnaud Jaegers / Unsplash</figcaption>
+        <img src="{{ pics[0].src }}" width="1200" height="600" alt="{{ pics[0].alt }}">
+        <figcaption>Illustration · {{ pics[0].author }} / Unsplash</figcaption>
       </figure>
       <div class="kicker" style="--c:{{ tx.themes[lead.theme].color if lead.theme in tx.themes else '#163860' }}">{{ tx.theme_label(lead.theme) if lead.theme else 'Présidentielle 2027' }}</div>
       <h2 class="lead-t"><a href="{{ lead.url }}" target="_blank" rel="noopener noreferrer">{{ lead.title }}</a></h2>
@@ -25,6 +25,8 @@
     <div class="seconds">
       {% for a in ranked[1:4] %}
       <article class="second">
+        {% set p = pics[loop.index] %}
+        <figure class="second-fig"><img src="{{ p.src }}" width="1200" height="600" loading="lazy" alt="{{ p.alt }}"><figcaption>{{ p.author }} / Unsplash</figcaption></figure>
         <div class="kicker" style="--c:{{ tx.themes[a.theme].color if a.theme in tx.themes else '#163860' }}">{{ tx.theme_label(a.theme) if a.theme else 'Présidentielle 2027' }}</div>
         <h3><a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a></h3>
         <p class="byline"><strong>{{ a.publisher or a.s_name }}</strong> · {{ a.published_at|dt }}</p>
