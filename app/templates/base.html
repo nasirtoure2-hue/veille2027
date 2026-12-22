@@ -14,7 +14,6 @@
     {% macro nav(href, label, extra='') %}<a href="{{ href }}" class="{{ 'on' if (path == href or (href != '/' and path.startswith(href))) else '' }}">{{ label }}{{ extra|safe }}</a>{% endmacro %}
     {{ nav('/', 'Tableau de bord') }}
     {{ nav('/fil', 'Fil de veille') }}
-    {{ nav('/alertes', 'Alertes', '<span id="alert-badge" class="badge crit-' ~ (open_alerts.m or 0) ~ '"' ~ ('' if open_alerts.n else ' style="display:none"') ~ '>' ~ open_alerts.n ~ '</span>') }}
     {{ nav('/signaux', 'Signaux faibles & tendances') }}
     {{ nav('/syntheses', 'Synthèses') }}
     {{ nav('/documents', 'Documents') }}

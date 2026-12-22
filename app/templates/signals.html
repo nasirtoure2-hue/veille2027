@@ -26,6 +26,6 @@
   {% else %}<li class="meta">Aucune divergence identifiée{% if not ai_on %} (nécessite l'analyse IA){% endif %}.</li>{% endfor %}</ul></div>
 </div>
 <div class="card" style="margin-top:16px"><h2>Publications qualifiées de signal faible</h2><ul class="list">
-{% for a in weak %}<li><a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a> <span class="meta">— {{ a.publisher or a.s_name }} · {{ a.collected_at|ago }}</span><br><span class="meta">{{ a.weak_signal_reason or '' }}</span></li>
+{% for a in weak %}<li><a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a> <span class="meta">— {{ a.publisher or a.s_name }} · publié {{ a.published_at|dt }}</span><br><span class="meta">{{ a.weak_signal_reason or '' }}</span></li>
 {% else %}<li class="meta">Aucune{% if not ai_on %} (qualification individuelle par l'analyse IA){% endif %}.</li>{% endfor %}</ul></div>
 {% endblock %}

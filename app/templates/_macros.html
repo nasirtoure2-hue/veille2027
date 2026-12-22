@@ -6,7 +6,6 @@
   <div class="meta">
     <span><strong>{{ a.publisher or a.s_name }}</strong>{% if a.publisher %} (via {{ a.s_name }}){% endif %}</span>
     <span>publié : {{ a.published_at|dt }} <span class="ago" data-t="{{ a.published_at or a.collected_at }}"></span></span>
-    <span class="hide-sm">collecté : {{ a.collected_at|dt }}</span>
     <span><a href="/article/{{ a.id }}">fiche d'analyse</a></span>
   </div>
   {% if show_summary and a.summary %}<p class="summary">{{ a.summary }} <span class="method">[{{ 'résumé IA' if a.summary_method == 'ia' else 'extrait de la source' }}]</span></p>{% endif %}

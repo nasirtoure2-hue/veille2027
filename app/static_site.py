@@ -48,7 +48,7 @@ def build(out: Path, base: str) -> dict:
         shutil.rmtree(out)
     out.mkdir(parents=True)
 
-    routes = ["/", "/fil", "/alertes", "/signaux", "/syntheses", "/documents", "/sources"]
+    routes = ["/", "/fil", "/signaux", "/syntheses", "/documents", "/sources"]
     routes += [f"/article/{r['id']}" for r in db.q("SELECT id FROM articles ORDER BY id")]
     routes += [f"/sujet/{r['c']}" for r in db.q("SELECT DISTINCT cluster_id c FROM articles WHERE cluster_id IS NOT NULL")]
     routes += [f"/syntheses/{r['id']}" for r in db.q("SELECT id FROM reports")]

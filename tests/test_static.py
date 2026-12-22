@@ -28,7 +28,7 @@ def test_build_site(fresh_db, tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "static_base", "")
     out = tmp_path / "site"
     res = static_site.build(out, "/veille2027")
-    assert res["pages"] >= 8
+    assert res["pages"] >= 7
     for f in ("index.html", "fil/index.html", "article/1/index.html", "api/timeseries.json", "export.csv", "404.html", "static/app.js"):
         assert (out / f).exists(), f
     feed = (out / "fil" / "index.html").read_text()

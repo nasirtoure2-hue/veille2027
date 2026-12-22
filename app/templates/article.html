@@ -5,7 +5,7 @@
 <h1>{{ a.title }}</h1>
 <div class="meta" style="margin-bottom:12px">
   <span><strong>{{ a.publisher or a.s_name }}</strong>{% if a.publisher %} (via {{ a.s_name }}){% endif %} · fiabilité source : {{ a.s_rel }}</span>
-  <span>publié : {{ a.published_at|dt }}</span><span>collecté : {{ a.collected_at|dt }}</span><span>{{ DOC_TYPES.get(a.doc_type, a.doc_type) }}</span>
+  <span>publié : {{ a.published_at|dt }}</span><span>{{ DOC_TYPES.get(a.doc_type, a.doc_type) }}</span>
 </div>
 <div class="row" style="margin-bottom:14px">
   <a class="btn" href="{{ a.url }}" target="_blank" rel="noopener noreferrer">Consulter la publication originale ↗</a>
@@ -42,7 +42,7 @@
     </tbody></table></div>
   <div class="card" style="margin-top:14px"><h2>Acteurs mentionnés</h2>
     {% for ac in a.actors|jl %}<div><a class="tag a" href="/fil?actor={{ ac.name|urlencode }}">{{ ac.name }}</a> <span class="meta">{{ ac.type }}{% if ac.role %} — {{ ac.role }}{% endif %}{% if ac.method == 'heuristique' %} (détection automatique){% endif %}</span></div>{% else %}<p class="meta">Aucun acteur identifié.</p>{% endfor %}</div>
-  {% if alerts %}<div class="card" style="margin-top:14px"><h2>Alertes liées</h2><ul class="list">{% for al in alerts %}<li>{{ crit(al.level) }} {{ KINDS.get(al.kind) }}<br><span class="meta">{{ al.description }}</span></li>{% endfor %}</ul></div>{% endif %}
+
 </div>
 </div>
 {% endblock %}

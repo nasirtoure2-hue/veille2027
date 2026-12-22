@@ -7,7 +7,7 @@
 <div class="grid g4">
   <div class="card kpi"><div class="l">Publications collectées</div><div class="v">{{ "{:,}".format(kpi.total).replace(",", " ") }}</div><div class="d">{% if retention %}{{ "aujourd'hui et hier conservés" if retention == 2 else retention ~ " derniers jours conservés" }} — suppression chaque nuit{% else %}historique complet conservé{% endif %}</div></div>
   <div class="card kpi"><div class="l">Reçues aujourd'hui</div><div class="v">{{ kpi.today }}</div><div class="d"><a href="/fil?crit=2">{{ kpi.h24_high }} de criticité élevée+ (24 h)</a></div></div>
-  <div class="card kpi"><div class="l">Alertes ouvertes</div><div class="v">{{ open_alerts.n }}</div><div class="d"><a href="/alertes">{{ kpi.weak }} signaux faibles (7 j)</a></div></div>
+  <div class="card kpi"><div class="l">Dernière publication</div><div class="v">{% if latest %}{{ latest[0].published_at|dt }}{% else %}—{% endif %}</div><div class="d">{% if latest %}<span class="ago" data-t="{{ latest[0].published_at }}"></span> · {{ latest[0].publisher or latest[0].s_name }}{% endif %}</div></div>
   <div class="card kpi"><div class="l">Sources actives</div><div class="v">{{ kpi.sources_on }}</div>
     <div class="d">{% if kpi.sources_ko %}<a class="status-ko" href="/sources">{{ kpi.sources_ko }} en échec</a>{% else %}<span class="status-ok">aucune en échec</span>{% endif %}{% if kpi.sources_never %} · {{ kpi.sources_never }} jamais collectée(s){% endif %}{% if ai_on and kpi.ai_pending %} · {{ kpi.ai_pending }} en attente d'analyse IA{% endif %}</div></div>
 </div>
@@ -15,12 +15,8 @@
   <div class="card"><h2>Volume quotidien par thème (30 jours)</h2><div class="chartbox"><canvas id="chart-volume"></canvas></div></div>
   <div class="card"><h2>Répartition par thème (30 jours)</h2><div class="chartbox"><canvas id="chart-themes"></canvas></div></div>
 </div>
-<div class="grid g3" style="margin-top:16px">
-  <div class="card"><h2>Alertes importantes</h2>
-    <ul class="list">{% for al in recent_alerts %}<li><span class="meta">{{ al.created_at|ago }}</span><br>
-      {% if al.article_id and al.art_url %}<a href="{{ al.art_url }}" target="_blank" rel="noopener noreferrer">{{ al.title }}</a>{% elif al.cluster_id %}<a href="/sujet/{{ al.cluster_id }}">{{ al.title }}</a>{% else %}{{ al.title }}{% endif %}</li>
-    {% else %}<li class="meta">Aucune alerte ouverte.</li>{% endfor %}</ul></div>
-  <div class="card"><h2>Principaux risques (semaine en cours)</h2>
+<div class="grid g2" style="margin-top:16px">
+   <div class="card"><h2>Principaux risques (semaine en cours)</h2>
     <table class="tbl"><tbody>{% for r in risks %}<tr><td><a href="/fil?risk={{ r.code }}">{{ r.code }} {{ r.label }}</a></td><td>{{ r.last }}</td><td>{{ spark(r.counts, 70, 20) }}</td><td class="trend-{{ r.trend }}">{{ r.trend }}</td></tr>
     {% else %}<tr><td class="meta">Pas encore de données.</td></tr>{% endfor %}</tbody></table></div>
   <div class="card"><h2>Signaux faibles & sujets émergents</h2>
@@ -29,8 +25,8 @@
     {% if not emerging and not weak %}<li class="meta">Aucun signal détecté pour l'instant (la détection statistique nécessite quelques jours d'historique).</li>{% endif %}</ul></div>
 </div>
 <div class="grid g21" style="margin-top:16px">
-  <div class="card"><div class="row"><h2>Dernières publications intégrées</h2><span class="spacer"></span><a href="/fil">Tout le fil →</a></div>
-    <ul class="list">{% for a in latest %}<li>{{ crit(a.criticity) }} <a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a><br><span class="meta">{{ a.publisher or a.s_name }} · {{ theme(tx, a.theme) }} · collecté {{ a.collected_at|ago }}</span></li>
+  <div class="card"><div class="row"><h2>Dernières publications parues</h2><span class="spacer"></span><a href="/fil">Tout le fil →</a></div>
+    <ul class="list">{% for a in latest %}<li>{{ crit(a.criticity) }} <a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a><br><span class="meta">{{ a.publisher or a.s_name }} · {{ theme(tx, a.theme) }} · publié {{ a.published_at|dt }} <span class="ago" data-t="{{ a.published_at }}"></span></span></li>
     {% else %}<li class="meta">Aucune publication pour l'instant. Vérifiez que le collecteur est démarré et que les sources sont importées.</li>{% endfor %}</ul></div>
   <div class="card"><h2>Sources les plus actives (7 jours)</h2>
     <table class="tbl"><tbody>{% for s in top_sources %}<tr><td>{{ s.name }}</td><td style="text-align:right">{{ s.n }}</td></tr>{% else %}<tr><td class="meta">—</td></tr>{% endfor %}</tbody></table></div>
