@@ -1,0 +1,3830 @@
+[
+ {
+  "nom": "SGDSN / Viginum",
+  "categorie": "1",
+  "site": "https://www.sgdsn.gouv.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 1,
+   "newest": "2026-12-21T08:19:08+00:00"
+  }
+ },
+ {
+  "nom": "Vie-publique.fr",
+  "categorie": "1",
+  "site": "https://www.vie-publique.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 7,
+   "newest": "2026-12-22T10:48:21+00:00"
+  }
+ },
+ {
+  "nom": "Sénat",
+  "categorie": "1",
+  "site": "https://www.senat.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T11:00:21+00:00"
+  }
+ },
+ {
+  "nom": "Assemblée nationale",
+  "categorie": "1",
+  "site": "https://www.assemblee-nationale.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 429,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Haut-Commissariat à la stratégie et au plan",
+  "categorie": "1",
+  "site": "https://www.strategie-plan.gouv.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.strategie-plan.gouv.fr/rss.xml",
+    "title": "Haut-commissariat à la stratégie et au plan",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-11T09:09:43+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 1,
+   "newest": "2026-12-21T16:28:44+00:00"
+  }
+ },
+ {
+  "nom": "CNIL",
+  "categorie": "1",
+  "site": "https://www.cnil.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.cnil.fr/fr/rss.xml",
+    "title": "RSS - Actualités CNIL",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-21T12:00:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 4,
+   "newest": "2026-12-21T09:40:37+00:00"
+  }
+ },
+ {
+  "nom": "Arcom",
+  "categorie": "1",
+  "site": "https://www.arcom.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.arcom.fr/rss.xml",
+    "title": "Arcom",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-11-23T11:12:08+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Info.gouv.fr",
+  "categorie": "1",
+  "site": "https://www.info.gouv.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 7,
+   "newest": "2026-12-22T10:16:24+00:00"
+  }
+ },
+ {
+  "nom": "ANSSI",
+  "categorie": "1",
+  "site": "https://cyber.gouv.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://cyber.gouv.fr/actualites/rss/",
+    "title": "Les actualités",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-18T10:01:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 429,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "CERT-FR",
+  "categorie": "1",
+  "site": "https://www.cert.ssi.gouv.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://cert.cyber.gouv.fr/feed/",
+    "title": "CERT-FR",
+    "entries": 40,
+    "dated": 40,
+    "newest": "2026-12-21T00:00:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Cybermalveillance.gouv.fr",
+  "categorie": "1",
+  "site": "https://www.cybermalveillance.gouv.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.cybermalveillance.gouv.fr/feed/atom-flux-complet",
+    "title": "Flux RSS Complet",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-18T10:32:31+00:00"
+   },
+   {
+    "url": "https://www.cybermalveillance.gouv.fr/feed/atom-flux-fiches-reflexes",
+    "title": "Flux RSS des fiches réflexes",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-05-18T17:50:06+00:00"
+   },
+   {
+    "url": "https://www.cybermalveillance.gouv.fr/feed/atom-flux-bonnes-pratiques",
+    "title": "Flux RSS des bonnes pratiques",
+    "entries": 18,
+    "dated": 18,
+    "newest": "2026-10-16T15:52:49+00:00"
+   },
+   {
+    "url": "https://www.cybermalveillance.gouv.fr/feed/atom-flux-actualites",
+    "title": "Flux RSS des actualités",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-09T10:00:36+00:00"
+   },
+   {
+    "url": "https://www.cybermalveillance.gouv.fr/feed/atom-flux-alertes",
+    "title": "Flux RSS des alertes",
+    "entries": 2,
+    "dated": 2,
+    "newest": "2026-12-18T10:32:31+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "DGSI",
+  "categorie": "1",
+  "site": "https://www.dgsi.interieur.gouv.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Ministère de l'Intérieur",
+  "categorie": "1",
+  "site": "https://www.interieur.gouv.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T11:38:19+00:00"
+  }
+ },
+ {
+  "nom": "Ministère des Affaires étrangères",
+  "categorie": "1",
+  "site": "https://www.diplomatie.gouv.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 74,
+   "newest": "2026-12-22T11:13:16+00:00"
+  }
+ },
+ {
+  "nom": "Ministère des Armées",
+  "categorie": "1",
+  "site": "https://www.defense.gouv.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 47,
+   "newest": "2026-12-22T10:37:25+00:00"
+  }
+ },
+ {
+  "nom": "Ministère de la Justice",
+  "categorie": "1",
+  "site": "https://www.justice.gouv.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 8,
+   "newest": "2026-12-21T19:16:11+00:00"
+  }
+ },
+ {
+  "nom": "Conseil constitutionnel",
+  "categorie": "1",
+  "site": "https://www.conseil-constitutionnel.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.conseil-constitutionnel.fr/flux/rss.xml",
+    "title": "Flux RSS du Conseil constitutionnel",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-21T10:49:54+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 11,
+   "newest": "2026-12-21T22:37:56+00:00"
+  }
+ },
+ {
+  "nom": "Conseil d'État",
+  "categorie": "1",
+  "site": "https://www.conseil-etat.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": null,
+  "error": "ConnectTimeout: timed out",
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "CNCCEP",
+  "categorie": "1",
+  "site": "https://www.cnccep.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "CNCCFP",
+  "categorie": "1",
+  "site": "https://www.cnccfp.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://cnccfp.fr/feed/",
+    "title": "CNCCFP",
+    "entries": 8,
+    "dated": 8,
+    "newest": "2026-10-12T10:25:41+00:00"
+   },
+   {
+    "url": "https://cnccfp.fr/actualites/feed/",
+    "title": "Actualités – CNCCFP",
+    "entries": 8,
+    "dated": 8,
+    "newest": "2026-10-12T10:25:41+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Commission des sondages",
+  "categorie": "1",
+  "site": "https://www.commission-des-sondages.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 2,
+   "newest": "2026-12-21T10:19:41+00:00"
+  }
+ },
+ {
+  "nom": "HATVP",
+  "categorie": "1",
+  "site": "https://www.hatvp.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.hatvp.fr/feed/?post_type=presse",
+    "title": "Haute Autorité pour la transparence de la vie publique",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-19T08:30:30+00:00"
+   },
+   {
+    "url": "https://www.hatvp.fr/feed/?post_type=ri_actualites",
+    "title": "RI – Actualités & Analyses – Haute Autorité pour la transparence de la vie publique",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-07-16T08:44:30+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Cour des comptes",
+  "categorie": "1",
+  "site": "https://www.ccomptes.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.ccomptes.fr/fr/rss/general",
+    "title": "General",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-22T15:06:43+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 9,
+   "newest": "2026-12-21T13:27:20+00:00"
+  }
+ },
+ {
+  "nom": "PEReN",
+  "categorie": "1",
+  "site": "https://www.peren.gouv.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "CNCDH",
+  "categorie": "1",
+  "site": "https://www.cncdh.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.cncdh.fr/rss.xml",
+    "title": "CNCDH - Institution française de promotion <br>et de protection des droits de l’Homme",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2025-03-26T13:07:39+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Défenseur des droits",
+  "categorie": "1",
+  "site": "https://www.defenseurdesdroits.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.defenseurdesdroits.fr/rss/actualites",
+    "title": "Le Défenseur des droits - Actualité",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-08T14:38:18+00:00"
+   },
+   {
+    "url": "https://www.defenseurdesdroits.fr/rss/presse",
+    "title": "Le Défenseur des droits - Presse",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-15T11:30:00+00:00"
+   },
+   {
+    "url": "https://www.defenseurdesdroits.fr/rss.xml",
+    "title": "Défenseur des Droits - Défenseur des droits - République française",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-15T11:30:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 6,
+   "newest": "2026-12-21T15:20:45+00:00"
+  }
+ },
+ {
+  "nom": "Légifrance",
+  "categorie": "1",
+  "site": "https://www.legifrance.gouv.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T10:42:47+00:00"
+  }
+ },
+ {
+  "nom": "INSEE",
+  "categorie": "1",
+  "site": "https://www.insee.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-21T22:04:52+00:00"
+  }
+ },
+ {
+  "nom": "SEAE",
+  "categorie": "2",
+  "site": "https://www.eeas.europa.eu",
+  "zone": "UE",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 1,
+   "newest": "2026-12-21T00:01:14+00:00"
+  }
+ },
+ {
+  "nom": "EUvsDisinfo",
+  "categorie": "2",
+  "site": "https://euvsdisinfo.eu",
+  "zone": "UE",
+  "feeds": [
+   {
+    "url": "https://euvsdisinfo.eu/feed/",
+    "title": "EUvsDisinfo",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-16T17:03:00+00:00"
+   }
+  ],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Commission européenne",
+  "categorie": "2",
+  "site": "https://commission.europa.eu",
+  "zone": "UE",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Parlement européen",
+  "categorie": "2",
+  "site": "https://www.europarl.europa.eu",
+  "zone": "UE",
+  "feeds": [],
+  "home_status": 202,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 5,
+   "newest": "2026-12-21T23:41:57+00:00"
+  }
+ },
+ {
+  "nom": "Conseil de l'UE",
+  "categorie": "2",
+  "site": "https://www.consilium.europa.eu",
+  "zone": "UE",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 11,
+   "newest": "2026-12-22T05:56:50+00:00"
+  }
+ },
+ {
+  "nom": "ENISA",
+  "categorie": "2",
+  "site": "https://www.enisa.europa.eu",
+  "zone": "UE",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Europol",
+  "categorie": "2",
+  "site": "https://www.europol.europa.eu",
+  "zone": "UE",
+  "feeds": [
+   {
+    "url": "https://www.europol.europa.eu/cms/api/rss/news",
+    "title": "News",
+    "entries": 10,
+    "dated": 0,
+    "newest": null
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Conseil de l'Europe / Commission de Venise",
+  "categorie": "2",
+  "site": "https://www.venice.coe.int",
+  "zone": "Europe",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "OSCE / BIDDH",
+  "categorie": "2",
+  "site": "https://www.osce.org/odihr",
+  "zone": "Europe",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "OCDE",
+  "categorie": "2",
+  "site": "https://www.oecd.org",
+  "zone": "International",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 11,
+   "newest": "2026-12-21T23:25:09+00:00"
+  }
+ },
+ {
+  "nom": "ONU",
+  "categorie": "2",
+  "site": "https://www.un.org",
+  "zone": "International",
+  "feeds": [
+   {
+    "url": "https://www.un.org/rss.xml",
+    "title": "United Nations",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2023-10-24T16:36:20+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:45:20+00:00"
+  }
+ },
+ {
+  "nom": "UNESCO",
+  "categorie": "2",
+  "site": "https://www.unesco.org",
+  "zone": "International",
+  "feeds": [],
+  "home_status": null,
+  "error": "ReadError: [Errno 104] Connection reset by peer",
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T10:51:08+00:00"
+  }
+ },
+ {
+  "nom": "International IDEA",
+  "categorie": "2",
+  "site": "https://www.idea.int",
+  "zone": "International",
+  "feeds": [
+   {
+    "url": "https://www.idea.int/rss.xml",
+    "title": "International IDEA - Supporting democracy worldwide",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-21T22:08:53+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 2,
+   "newest": "2026-12-21T13:24:51+00:00"
+  }
+ },
+ {
+  "nom": "OTAN",
+  "categorie": "2",
+  "site": "https://www.nato.int",
+  "zone": "International",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 1,
+   "newest": "2026-12-21T14:55:40+00:00"
+  }
+ },
+ {
+  "nom": "NATO StratCom COE",
+  "categorie": "2",
+  "site": "https://stratcomcoe.org",
+  "zone": "International",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Hybrid CoE",
+  "categorie": "2",
+  "site": "https://www.hybridcoe.fi",
+  "zone": "International",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "BSI",
+  "categorie": "2",
+  "site": "https://www.bsi.bund.de",
+  "zone": "Allemagne",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "NCSC",
+  "categorie": "2",
+  "site": "https://www.ncsc.gov.uk",
+  "zone": "Royaume-Uni",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Agence suédoise de défense psychologique",
+  "categorie": "2",
+  "site": "https://www.mpf.se",
+  "zone": "Suède",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "CISA",
+  "categorie": "2",
+  "site": "https://www.cisa.gov",
+  "zone": "États-Unis",
+  "feeds": [
+   {
+    "url": "https://www.cisa.gov/rss.xml",
+    "title": "Cybersecurity and Infrastructure Security Agency CISA",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-18T20:00:07+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "LCP",
+  "categorie": "3",
+  "site": "https://lcp.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://lcp.fr/rss-actualites.xml",
+    "title": "LCP - Assemblée Nationale - Toutes les actualités",
+    "entries": 100,
+    "dated": 100,
+    "newest": "2026-12-22T11:07:05+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 429,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Public Sénat",
+  "categorie": "3",
+  "site": "https://www.publicsenat.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.publicsenat.fr/feed",
+    "title": "Public Sénat",
+    "entries": 60,
+    "dated": 60,
+    "newest": "2026-12-22T07:00:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 10,
+   "newest": "2026-12-22T11:03:37+00:00"
+  }
+ },
+ {
+  "nom": "France 24",
+  "categorie": "3",
+  "site": "https://www.france24.com",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.france24.com/fr/rss",
+    "title": "France 24 - Infos, news & actualités - L'information internationale en direct",
+    "entries": 24,
+    "dated": 24,
+    "newest": "2026-12-22T12:51:11+00:00"
+   },
+   {
+    "url": "https://www.france24.com/en/rss",
+    "title": "France 24 - International breaking news, top stories and headlines",
+    "entries": 24,
+    "dated": 24,
+    "newest": "2026-12-22T13:18:12+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:45:23+00:00"
+  }
+ },
+ {
+  "nom": "Europe 1",
+  "categorie": "3",
+  "site": "https://www.europe1.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.europe1.fr/rss.xml",
+    "title": "Flux RSS global",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-22T13:18:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:48:50+00:00"
+  }
+ },
+ {
+  "nom": "Sud Radio",
+  "categorie": "3",
+  "site": "https://www.sudradio.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.sudradio.fr/feed",
+    "title": "Sud Radio",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T12:22:24+00:00"
+   },
+   {
+    "url": "https://www.sudradio.fr/actualites/feed",
+    "title": "Toutes les infos et actualités en direct",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T12:22:24+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:17:00+00:00"
+  }
+ },
+ {
+  "nom": "Franceinfo",
+  "categorie": "3",
+  "site": "https://www.franceinfo.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:03:55+00:00"
+  }
+ },
+ {
+  "nom": "France Télévisions",
+  "categorie": "3",
+  "site": "https://www.france.tv",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:53:00+00:00"
+  }
+ },
+ {
+  "nom": "Radio France / France Inter / France Culture",
+  "categorie": "3",
+  "site": "https://www.radiofrance.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:00:00+00:00"
+  }
+ },
+ {
+  "nom": "RFI",
+  "categorie": "3",
+  "site": "https://www.rfi.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.rfi.fr/fr/rss",
+    "title": "RFI - Actualités, info, news en direct - Radio France Internationale",
+    "entries": 23,
+    "dated": 23,
+    "newest": "2026-12-22T12:41:02+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:23:26+00:00"
+  }
+ },
+ {
+  "nom": "TV5Monde",
+  "categorie": "3",
+  "site": "https://www.tv5monde.com",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:26:00+00:00"
+  }
+ },
+ {
+  "nom": "Arte",
+  "categorie": "3",
+  "site": "https://www.arte.tv",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:32:32+00:00"
+  }
+ },
+ {
+  "nom": "TF1 Info / LCI",
+  "categorie": "3",
+  "site": "https://www.tf1info.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.tf1info.fr/feeds/rss-une.xml",
+    "title": "TF1 INFO - L'info pour tous et pour chacun",
+    "entries": 100,
+    "dated": 100,
+    "newest": "2026-12-22T13:25:03+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T11:26:09+00:00"
+  }
+ },
+ {
+  "nom": "M6 Info",
+  "categorie": "3",
+  "site": "https://www.m6.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T11:38:12+00:00"
+  }
+ },
+ {
+  "nom": "BFMTV",
+  "categorie": "3",
+  "site": "https://www.bfmtv.com",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:31:19+00:00"
+  }
+ },
+ {
+  "nom": "CNews",
+  "categorie": "3",
+  "site": "https://www.cnews.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.cnews.fr/rss.xml",
+    "title": "CNEWS",
+    "entries": 100,
+    "dated": 100,
+    "newest": "2026-12-22T12:54:57+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:06:54+00:00"
+  }
+ },
+ {
+  "nom": "RMC",
+  "categorie": "3",
+  "site": "https://rmc.bfmtv.com",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:13:00+00:00"
+  }
+ },
+ {
+  "nom": "RTL",
+  "categorie": "3",
+  "site": "https://www.rtl.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:13:54+00:00"
+  }
+ },
+ {
+  "nom": "AFP",
+  "categorie": "4",
+  "site": "https://www.afp.com",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T11:31:00+00:00"
+  }
+ },
+ {
+  "nom": "Le Monde",
+  "categorie": "4",
+  "site": "https://www.lemonde.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.lemonde.fr/rss/une.xml",
+    "title": "Le Monde.fr - Actualités et Infos en France et dans le monde",
+    "entries": 16,
+    "dated": 16,
+    "newest": "2026-12-22T12:59:24+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:45:08+00:00"
+  }
+ },
+ {
+  "nom": "Le Figaro",
+  "categorie": "4",
+  "site": "https://www.lefigaro.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T11:42:41+00:00"
+  }
+ },
+ {
+  "nom": "Libération",
+  "categorie": "4",
+  "site": "https://www.liberation.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:29:01+00:00"
+  }
+ },
+ {
+  "nom": "Le Parisien",
+  "categorie": "4",
+  "site": "https://www.leparisien.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:05:38+00:00"
+  }
+ },
+ {
+  "nom": "La Croix",
+  "categorie": "4",
+  "site": "https://www.la-croix.com",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.la-croix.com/feeds/rss/site.xml",
+    "title": "La Croix.com - Les derniers articles : La Croix",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-22T12:49:29+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 95,
+   "newest": "2026-12-22T12:49:29+00:00"
+  }
+ },
+ {
+  "nom": "L'Humanité",
+  "categorie": "4",
+  "site": "https://www.humanite.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.humanite.fr/feed",
+    "title": "L'Humanité",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T12:25:50+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:29:14+00:00"
+  }
+ },
+ {
+  "nom": "L'Opinion",
+  "categorie": "4",
+  "site": "https://www.lopinion.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.lopinion.fr/index.rss",
+    "title": "Actualité économique, politique et internationale",
+    "entries": 250,
+    "dated": 250,
+    "newest": "2026-12-22T13:26:41+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 67,
+   "newest": "2026-12-22T13:00:00+00:00"
+  }
+ },
+ {
+  "nom": "Les Echos",
+  "categorie": "4",
+  "site": "https://www.lesechos.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T10:45:09+00:00"
+  }
+ },
+ {
+  "nom": "La Tribune",
+  "categorie": "4",
+  "site": "https://www.latribune.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 60,
+   "newest": "2026-12-22T13:00:01+00:00"
+  }
+ },
+ {
+  "nom": "20 Minutes",
+  "categorie": "4",
+  "site": "https://www.20minutes.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.20minutes.fr/feeds/rss-une.xml",
+    "title": "20Minutes - Une",
+    "entries": 30,
+    "dated": 30,
+    "newest": "2026-12-22T12:47:12+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T11:36:00+00:00"
+  }
+ },
+ {
+  "nom": "Le JDD",
+  "categorie": "4",
+  "site": "https://www.lejdd.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.lejdd.fr/rss.xml",
+    "title": "Toute l'actualité du Journal du dimanche",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-22T12:56:02+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 39,
+   "newest": "2026-12-22T12:56:02+00:00"
+  }
+ },
+ {
+  "nom": "L'Express",
+  "categorie": "4",
+  "site": "https://www.lexpress.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.lexpress.fr/arc/outboundfeeds/rss/alaune.xml",
+    "title": "L'Express.fr",
+    "entries": 100,
+    "dated": 100,
+    "newest": "2026-12-22T11:00:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 30,
+   "newest": "2026-12-22T13:30:24+00:00"
+  }
+ },
+ {
+  "nom": "Le Point",
+  "categorie": "4",
+  "site": "https://www.lepoint.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 91,
+   "newest": "2026-12-22T13:10:37+00:00"
+  }
+ },
+ {
+  "nom": "Le Nouvel Obs",
+  "categorie": "4",
+  "site": "https://www.nouvelobs.com",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T09:57:40+00:00"
+  }
+ },
+ {
+  "nom": "Marianne",
+  "categorie": "4",
+  "site": "https://www.marianne.net",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.marianne.net/rss.xml",
+    "title": "Flux d'actualité Marianne.net",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T13:00:08+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 27,
+   "newest": "2026-12-22T13:00:08+00:00"
+  }
+ },
+ {
+  "nom": "Valeurs actuelles",
+  "categorie": "4",
+  "site": "https://www.valeursactuelles.com",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.valeursactuelles.com/feed",
+    "title": "Valeurs actuelles",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-22T13:01:00+00:00"
+   },
+   {
+    "url": "https://www.valeursactuelles.com/feed/",
+    "title": "Valeurs actuelles",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-22T13:01:00+00:00"
+   },
+   {
+    "url": "https://www.valeursactuelles.com/rss",
+    "title": "Valeurs actuelles",
+    "entries": 10,
+    "dated": 0,
+    "newest": null
+   },
+   {
+    "url": "https://www.valeursactuelles.com/rss/",
+    "title": "Valeurs actuelles",
+    "entries": 10,
+    "dated": 0,
+    "newest": null
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 73,
+   "newest": "2026-12-22T13:01:00+00:00"
+  }
+ },
+ {
+  "nom": "Challenges",
+  "categorie": "4",
+  "site": "https://www.challenges.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.challenges.fr/rss.xml",
+    "title": "Challenges en temps réel : accueil",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-22T12:00:00+00:00"
+   },
+   {
+    "url": "https://www.challenges.fr/atom.xml",
+    "title": "Challenges en temps réel : accueil",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-22T12:00:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 65,
+   "newest": "2026-12-22T12:00:00+00:00"
+  }
+ },
+ {
+  "nom": "Courrier international",
+  "categorie": "4",
+  "site": "https://www.courrierinternational.com",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.courrierinternational.com/feed/all/rss.xml",
+    "title": "Courrier international - Actualités France et Monde, vidéos, infographies",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T11:55:09+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:10:00+00:00"
+  }
+ },
+ {
+  "nom": "Le Monde diplomatique",
+  "categorie": "4",
+  "site": "https://www.monde-diplomatique.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.monde-diplomatique.fr/rss/",
+    "title": "Le Monde diplomatique",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-16T18:37:06+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 23,
+   "newest": "2026-12-22T03:17:51+00:00"
+  }
+ },
+ {
+  "nom": "Alternatives économiques",
+  "categorie": "4",
+  "site": "https://www.alternatives-economiques.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.alternatives-economiques.fr/rss.xml",
+    "title": "Alternatives économiques",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-22T10:54:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 16,
+   "newest": "2026-12-22T10:54:00+00:00"
+  }
+ },
+ {
+  "nom": "HuffPost France",
+  "categorie": "4",
+  "site": "https://www.huffingtonpost.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.huffingtonpost.fr/rss/all_headline.xml",
+    "title": "Le HuffPost : actualités et infos décalées en continu, en France et dans le monde",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T13:10:58+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 59,
+   "newest": "2026-12-22T13:31:47+00:00"
+  }
+ },
+ {
+  "nom": "Slate.fr",
+  "categorie": "4",
+  "site": "https://www.slate.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.slate.fr/rss.xml",
+    "title": "Slate.fr - RSS",
+    "entries": 22,
+    "dated": 22,
+    "newest": "2026-12-22T08:55:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 21,
+   "newest": "2026-12-22T08:55:00+00:00"
+  }
+ },
+ {
+  "nom": "The Conversation France",
+  "categorie": "4",
+  "site": "https://theconversation.com/fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 1,
+   "newest": "2026-12-21T14:14:23+00:00"
+  }
+ },
+ {
+  "nom": "Economie Matin",
+  "categorie": "4",
+  "site": "https://www.economiematin.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.economiematin.fr/feed",
+    "title": "Economie Matin",
+    "entries": 24,
+    "dated": 24,
+    "newest": "2026-12-22T13:03:00+00:00"
+   },
+   {
+    "url": "https://www.economiematin.fr/comments/feed",
+    "title": "Commentaires pour Economie Matin",
+    "entries": 24,
+    "dated": 24,
+    "newest": "2026-12-21T15:06:41+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:30:00+00:00"
+  }
+ },
+ {
+  "nom": "Mediapart",
+  "categorie": "5",
+  "site": "https://www.mediapart.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:02:51+00:00"
+  }
+ },
+ {
+  "nom": "Le Canard enchaîné",
+  "categorie": "5",
+  "site": "https://www.lecanardenchaine.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.lecanardenchaine.fr/rss/index.xml",
+    "title": "Le Canard enchaîné : Journal satirique paraissant le mercredi",
+    "entries": 75,
+    "dated": 75,
+    "newest": "2026-12-22T09:30:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 8,
+   "newest": "2026-12-22T09:30:00+00:00"
+  }
+ },
+ {
+  "nom": "Disclose",
+  "categorie": "5",
+  "site": "https://disclose.ngo",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://disclose.ngo/feed/",
+    "title": "Disclose.ngo",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-16T22:24:25+00:00"
+   },
+   {
+    "url": "https://disclose.ngo/feed",
+    "title": "Disclose.ngo",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-16T22:24:25+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "StreetPress",
+  "categorie": "5",
+  "site": "https://www.streetpress.com",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.streetpress.com/rss.xml",
+    "title": "StreetPress | Le magazine urbain",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-21T13:45:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 5,
+   "newest": "2026-12-21T14:17:58+00:00"
+  }
+ },
+ {
+  "nom": "Blast",
+  "categorie": "5",
+  "site": "https://www.blast-info.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://api.blast-info.fr/rss.xml",
+    "title": "Blast - Le souffle de l’info",
+    "entries": 100,
+    "dated": 100,
+    "newest": "2026-12-22T13:00:00+00:00"
+   },
+   {
+    "url": "https://api.blast-info.fr/rss_emissions.xml",
+    "title": "Blast - Le souffle de l’info",
+    "entries": 100,
+    "dated": 100,
+    "newest": "2026-12-17T20:36:24+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 5,
+   "newest": "2026-12-22T13:07:28+00:00"
+  }
+ },
+ {
+  "nom": "Les Jours",
+  "categorie": "5",
+  "site": "https://lesjours.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://lesjours.fr/rss.xml",
+    "title": "Les Jours",
+    "entries": 7,
+    "dated": 7,
+    "newest": "2026-12-21T15:59:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 21,
+   "newest": "2026-12-22T09:15:54+00:00"
+  }
+ },
+ {
+  "nom": "Arrêt sur images",
+  "categorie": "5",
+  "site": "https://www.arretsurimages.net",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://api.arretsurimages.net/api/public/rss/all-content",
+    "title": "Arrêt sur Images - Le flux RSS",
+    "entries": 30,
+    "dated": 30,
+    "newest": "2026-12-21T15:58:18+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 5,
+   "newest": "2026-12-21T17:24:29+00:00"
+  }
+ },
+ {
+  "nom": "La Revue des médias (INA)",
+  "categorie": "5",
+  "site": "https://larevuedesmedias.ina.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://larevuedesmedias.ina.fr/rss/all",
+    "title": "La Revue Des Médias - INA",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-18T06:00:08+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Intelligence Online",
+  "categorie": "5",
+  "site": "https://www.intelligenceonline.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 11,
+   "newest": "2026-12-22T04:00:00+00:00"
+  }
+ },
+ {
+  "nom": "La Lettre",
+  "categorie": "5",
+  "site": "https://www.lalettre.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 20,
+   "newest": "2026-12-22T05:20:00+00:00"
+  }
+ },
+ {
+  "nom": "Contexte",
+  "categorie": "5",
+  "site": "https://www.contexte.com",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.contexte.com/articles/rss",
+    "title": "Contexte - European Political News and Policy Insights",
+    "entries": 30,
+    "dated": 30,
+    "newest": "2026-12-22T07:00:00+00:00"
+   },
+   {
+    "url": "https://www.contexte.com/news/rss",
+    "title": "Contexte - Brèves",
+    "entries": 200,
+    "dated": 0,
+    "newest": null
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 97,
+   "newest": "2026-12-22T11:28:32+00:00"
+  }
+ },
+ {
+  "nom": "Next",
+  "categorie": "5",
+  "site": "https://next.ink",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://next.ink/feed/",
+    "title": "Next - Flux Complet",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-22T12:37:00+00:00"
+   },
+   {
+    "url": "https://next.ink/feed/mp3/",
+    "title": "Entre la chaise et le clavier",
+    "entries": 36,
+    "dated": 36,
+    "newest": "2026-11-04T16:02:31+00:00"
+   },
+   {
+    "url": "https://next.ink/feed/free",
+    "title": "Next - Articles gratuits",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-22T12:37:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 28,
+   "newest": "2026-12-22T12:37:00+00:00"
+  }
+ },
+ {
+  "nom": "Journal du Net",
+  "categorie": "5",
+  "site": "https://www.journaldunet.com",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.journaldunet.com/rss/",
+    "title": "JDN : Derniers contenus",
+    "entries": 60,
+    "dated": 60,
+    "newest": "2026-12-22T09:52:30+00:00"
+   },
+   {
+    "url": "https://www.journaldunet.com/actualites/rss/",
+    "title": "Actualités : Derniers contenus",
+    "entries": 30,
+    "dated": 30,
+    "newest": "2026-12-22T06:05:02+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 67,
+   "newest": "2026-12-22T09:52:30+00:00"
+  }
+ },
+ {
+  "nom": "Numerama",
+  "categorie": "5",
+  "site": "https://www.numerama.com",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.numerama.com/feed/",
+    "title": "Numerama",
+    "entries": 15,
+    "dated": 15,
+    "newest": "2026-12-22T12:20:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 85,
+   "newest": "2026-12-22T13:29:35+00:00"
+  }
+ },
+ {
+  "nom": "L'Usine Digitale",
+  "categorie": "5",
+  "site": "https://www.usine-digitale.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 16,
+   "newest": "2026-12-22T12:30:00+00:00"
+  }
+ },
+ {
+  "nom": "LeMagIT",
+  "categorie": "5",
+  "site": "https://www.lemagit.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 6,
+   "newest": "2026-12-22T00:20:57+00:00"
+  }
+ },
+ {
+  "nom": "AFP Factuel",
+  "categorie": "6",
+  "site": "https://factuel.afp.com",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 5,
+   "newest": "2026-12-22T11:31:00+00:00"
+  }
+ },
+ {
+  "nom": "Les Décodeurs (Le Monde)",
+  "categorie": "6",
+  "site": "https://www.lemonde.fr/les-decodeurs/",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.lemonde.fr/rss/une.xml",
+    "title": "Le Monde.fr - Actualités et Infos en France et dans le monde",
+    "entries": 16,
+    "dated": 16,
+    "newest": "2026-12-22T12:59:24+00:00"
+   }
+  ],
+  "home_status": 402,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 1,
+   "newest": "2026-12-20T17:05:11+00:00"
+  }
+ },
+ {
+  "nom": "CheckNews (Libération)",
+  "categorie": "6",
+  "site": "https://www.liberation.fr/checknews/",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 2,
+   "newest": "2026-12-21T14:34:57+00:00"
+  }
+ },
+ {
+  "nom": "Les Observateurs (France 24)",
+  "categorie": "6",
+  "site": "https://observers.france24.com",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://observers.france24.com/fr/rss",
+    "title": "Les Observateurs de France 24. Filmer, vérifier, témoigner.",
+    "entries": 26,
+    "dated": 26,
+    "newest": "2025-08-26T15:55:06+00:00"
+   },
+   {
+    "url": "https://observers.france24.com/en/rss",
+    "title": "The France 24 Observers - Breaking the news thanks to amateur images - Film, verify, share.",
+    "entries": 22,
+    "dated": 22,
+    "newest": "2025-09-04T11:13:13+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "DE FACTO",
+  "categorie": "6",
+  "site": "https://defacto-observatoire.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://defacto-observatoire.fr/get/XWiki/DeFacto/Rss?outputSyntax=plain",
+    "title": "DE FACTO",
+    "entries": 18,
+    "dated": 18,
+    "newest": "2026-12-18T10:20:09+00:00"
+   },
+   {
+    "url": "https://defacto-observatoire.fr/get/XWiki/DeFacto/FactCheck/Rss?outputSyntax=plain",
+    "title": "DE FACTO",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-18T17:37:51+00:00"
+   },
+   {
+    "url": "https://defacto-observatoire.fr/get/XWiki/DeFacto/Rss",
+    "title": "DE FACTO",
+    "entries": 18,
+    "dated": 18,
+    "newest": "2026-12-18T10:20:09+00:00"
+   },
+   {
+    "url": "https://defacto-observatoire.fr/XWiki/DeFacto/FactCheck/Rss?xpage=plain&outputSyntax=plain",
+    "title": "DE FACTO",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-18T17:37:51+00:00"
+   },
+   {
+    "url": "https://defacto-observatoire.fr/get/XWiki/DeFacto/Explorer/Rss",
+    "title": "DE FACTO",
+    "entries": 7,
+    "dated": 7,
+    "newest": "2026-09-30T11:06:25+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Conspiracy Watch",
+  "categorie": "6",
+  "site": "https://www.conspiracywatch.info",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.conspiracywatch.info/feed",
+    "title": "Conspiracy Watch",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-21T13:47:25+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 3,
+   "newest": "2026-12-21T13:51:32+00:00"
+  }
+ },
+ {
+  "nom": "Maire-info",
+  "categorie": "7",
+  "site": "https://www.maire-info.com",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.maire-info.com/rss/",
+    "title": "Maire-info",
+    "entries": 6,
+    "dated": 6,
+    "newest": "2026-12-18T00:00:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 2,
+   "newest": "2026-12-20T20:02:51+00:00"
+  }
+ },
+ {
+  "nom": "Banque des Territoires / Localtis",
+  "categorie": "7",
+  "site": "https://www.banquedesterritoires.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 29,
+   "newest": "2026-12-22T08:06:59+00:00"
+  }
+ },
+ {
+  "nom": "La Gazette des communes",
+  "categorie": "7",
+  "site": "https://www.lagazettedescommunes.com",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 38,
+   "newest": "2026-12-22T11:56:12+00:00"
+  }
+ },
+ {
+  "nom": "Ouest-France",
+  "categorie": "7",
+  "site": "https://www.ouest-france.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.ouest-france.fr/rss/france",
+    "title": "Ouest France.fr - L'actualité en direct, en continu et en images",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-22T11:32:38+00:00"
+   },
+   {
+    "url": "https://www.ouest-france.fr/rss/une.xml",
+    "title": "Ouest France.fr - L'actualité en direct, en continu et en images",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-22T13:26:20+00:00"
+   }
+  ],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T11:50:30+00:00"
+  }
+ },
+ {
+  "nom": "Sud Ouest",
+  "categorie": "7",
+  "site": "https://www.sudouest.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.sudouest.fr/rss.xml",
+    "title": "Sud Ouest : actualités du jour et info locale en continu",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T12:52:15+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:38:39+00:00"
+  }
+ },
+ {
+  "nom": "La Voix du Nord",
+  "categorie": "7",
+  "site": "https://www.lavoixdunord.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:30:00+00:00"
+  }
+ },
+ {
+  "nom": "Le Télégramme",
+  "categorie": "7",
+  "site": "https://www.letelegramme.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T10:04:46+00:00"
+  }
+ },
+ {
+  "nom": "La Dépêche du Midi",
+  "categorie": "7",
+  "site": "https://www.ladepeche.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.ladepeche.fr/rss.xml",
+    "title": "La Dépêche du Midi : actualités et info en direct de la région Occitanie et des environs - ladepeche.fr",
+    "entries": 100,
+    "dated": 100,
+    "newest": "2026-12-22T13:18:12+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:18:27+00:00"
+  }
+ },
+ {
+  "nom": "Midi Libre",
+  "categorie": "7",
+  "site": "https://www.midilibre.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.midilibre.fr/rss.xml",
+    "title": "Actualités et infos de Montpellier et sa région - À la une",
+    "entries": 100,
+    "dated": 100,
+    "newest": "2026-12-22T13:09:22+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:37:00+00:00"
+  }
+ },
+ {
+  "nom": "La Provence",
+  "categorie": "7",
+  "site": "https://www.laprovence.com",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:32:34+00:00"
+  }
+ },
+ {
+  "nom": "Nice-Matin",
+  "categorie": "7",
+  "site": "https://www.nicematin.com",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.nicematin.com/rss",
+    "title": "Derniers articles",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-22T13:18:09+00:00"
+   }
+  ],
+  "home_status": 406,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:28:00+00:00"
+  }
+ },
+ {
+  "nom": "Le Progrès",
+  "categorie": "7",
+  "site": "https://www.leprogres.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.leprogres.fr/rss",
+    "title": "Le Progrès : info et actu nationale et régionale - Rhône, Loire, Ain, Haute-Loire et Jura | Le Progrès",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T13:25:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T11:56:49+00:00"
+  }
+ },
+ {
+  "nom": "Le Dauphiné libéré",
+  "categorie": "7",
+  "site": "https://www.ledauphine.com",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.ledauphine.com/rss",
+    "title": "Le Dauphiné Libéré : info et actu nationale et régionale - Isère, Haute-Savoie, Savoie, Drôme, Ardèche, Hautes-Alpes et ",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T13:25:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T11:29:41+00:00"
+  }
+ },
+ {
+  "nom": "La Montagne",
+  "categorie": "7",
+  "site": "https://www.lamontagne.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:23:00+00:00"
+  }
+ },
+ {
+  "nom": "L'Est républicain",
+  "categorie": "7",
+  "site": "https://www.estrepublicain.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.estrepublicain.fr/rss",
+    "title": "L'Est Républicain - L'info en direct et en continu, en Franche-Comté et en Lorraine, en France et dans le monde | L'Est ",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T13:25:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T11:38:11+00:00"
+  }
+ },
+ {
+  "nom": "DNA",
+  "categorie": "7",
+  "site": "https://www.dna.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.dna.fr/rss",
+    "title": "DNA - Les Dernières Nouvelles d'Alsace : actualité en direct et info en continu à Strasbourg, en Alsace, en France et da",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T13:02:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:31:14+00:00"
+  }
+ },
+ {
+  "nom": "Corse-Matin",
+  "categorie": "7",
+  "site": "https://www.corsematin.com",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:10:51+00:00"
+  }
+ },
+ {
+  "nom": "Outre-mer La 1ère",
+  "categorie": "7",
+  "site": "https://la1ere.franceinfo.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T11:26:24+00:00"
+  }
+ },
+ {
+  "nom": "Euronews",
+  "categorie": "8",
+  "site": "https://fr.euronews.com",
+  "zone": "Europe",
+  "feeds": [
+   {
+    "url": "https://fr.euronews.com/rss",
+    "title": "Dernière Infos D'Euronews | Flux RSS Euronews",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-22T13:17:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:02:32+00:00"
+  }
+ },
+ {
+  "nom": "EUobserver",
+  "categorie": "8",
+  "site": "https://euobserver.com",
+  "zone": "Europe",
+  "feeds": [
+   {
+    "url": "https://euobserver.com/feed/",
+    "title": "EUobserver",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T13:22:24+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Politico Europe",
+  "categorie": "8",
+  "site": "https://www.politico.eu",
+  "zone": "Europe",
+  "feeds": [
+   {
+    "url": "https://www.politico.eu/feed/",
+    "title": "POLITICO",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-22T13:03:41+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 4,
+   "newest": "2026-12-22T06:00:00+00:00"
+  }
+ },
+ {
+  "nom": "Euractiv",
+  "categorie": "8",
+  "site": "https://www.euractiv.com",
+  "zone": "Europe",
+  "feeds": [
+   {
+    "url": "https://www.rapporteur.com/feed/",
+    "title": "Rapporteur",
+    "entries": 100,
+    "dated": 100,
+    "newest": "2026-12-22T12:29:36+00:00"
+   },
+   {
+    "url": "https://www.rapporteur.com/fr/feed/",
+    "title": "Rapporteur FR",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-22T09:36:40+00:00"
+   }
+  ],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Le Temps",
+  "categorie": "8",
+  "site": "https://www.letemps.ch",
+  "zone": "Suisse",
+  "feeds": [
+   {
+    "url": "https://www.letemps.ch/articles.rss",
+    "title": "Le Temps",
+    "entries": 21,
+    "dated": 21,
+    "newest": "2026-12-22T12:17:30+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:28:05+00:00"
+  }
+ },
+ {
+  "nom": "RTS",
+  "categorie": "8",
+  "site": "https://www.rts.ch",
+  "zone": "Suisse",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:29:08+00:00"
+  }
+ },
+ {
+  "nom": "RTBF",
+  "categorie": "8",
+  "site": "https://www.rtbf.be",
+  "zone": "Belgique",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:22:24+00:00"
+  }
+ },
+ {
+  "nom": "Le Soir",
+  "categorie": "8",
+  "site": "https://www.lesoir.be",
+  "zone": "Belgique",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T12:02:00+00:00"
+  }
+ },
+ {
+  "nom": "Radio-Canada",
+  "categorie": "8",
+  "site": "https://ici.radio-canada.ca",
+  "zone": "Canada",
+  "feeds": [
+   {
+    "url": "https://ici.radio-canada.ca/info/rss/dernieres-nouvelles",
+    "title": "Radio-Canada | Dernières nouvelles",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-22T13:20:35+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 100,
+   "newest": "2026-12-22T13:28:21+00:00"
+  }
+ },
+ {
+  "nom": "Il Foglio",
+  "categorie": "8",
+  "site": "https://www.ilfoglio.it",
+  "zone": "Italie",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Corriere della Sera",
+  "categorie": "8",
+  "site": "https://www.corriere.it",
+  "zone": "Italie",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 3,
+   "newest": "2026-12-21T11:31:06+00:00"
+  }
+ },
+ {
+  "nom": "El País",
+  "categorie": "8",
+  "site": "https://elpais.com",
+  "zone": "Espagne",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 1,
+   "newest": "2020-02-29T09:25:29+00:00"
+  }
+ },
+ {
+  "nom": "Der Spiegel",
+  "categorie": "8",
+  "site": "https://www.spiegel.de",
+  "zone": "Allemagne",
+  "feeds": [
+   {
+    "url": "https://www.spiegel.de/schlagzeilen/index.rss",
+    "title": "DER SPIEGEL - Schlagzeilen",
+    "entries": 30,
+    "dated": 30,
+    "newest": "2026-12-22T13:08:00+00:00"
+   },
+   {
+    "url": "https://www.spiegel.de/index.rss",
+    "title": "DER SPIEGEL - Nachrichten",
+    "entries": 34,
+    "dated": 34,
+    "newest": "2026-12-22T13:08:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Deutsche Welle",
+  "categorie": "8",
+  "site": "https://www.dw.com",
+  "zone": "Allemagne",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 88,
+   "newest": "2026-12-22T12:47:24+00:00"
+  }
+ },
+ {
+  "nom": "Kyiv Post",
+  "categorie": "8",
+  "site": "https://www.kyivpost.com",
+  "zone": "Ukraine",
+  "feeds": [
+   {
+    "url": "https://www.kyivpost.com/feed",
+    "title": "Kyiv Post",
+    "entries": 100,
+    "dated": 100,
+    "newest": "2026-12-22T10:36:02+00:00"
+   },
+   {
+    "url": "https://www.kyivpost.com/index.xml",
+    "title": "Get the Latest Ukraine News Today - Kyiv Post",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2022-12-02T10:09:45+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Ukrinform",
+  "categorie": "8",
+  "site": "https://www.ukrinform.net",
+  "zone": "Ukraine",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Politis",
+  "categorie": "8",
+  "site": "https://en.politis.com.cy",
+  "zone": "Chypre",
+  "feeds": [
+   {
+    "url": "https://en.politis.com.cy/feed/",
+    "title": "POLITIS EN",
+    "entries": 15,
+    "dated": 15,
+    "newest": "2026-12-22T13:00:00+00:00"
+   },
+   {
+    "url": "https://en.politis.com.cy/feed",
+    "title": "POLITIS EN",
+    "entries": 15,
+    "dated": 15,
+    "newest": "2026-12-22T13:00:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Middle East Eye",
+  "categorie": "8",
+  "site": "https://www.middleeasteye.net",
+  "zone": "Royaume-Uni",
+  "feeds": [
+   {
+    "url": "https://www.middleeasteye.net/rss",
+    "title": "Section Feed",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T13:23:46+00:00"
+   },
+   {
+    "url": "https://www.middleeasteye.net/rss.xml",
+    "title": "Middle East Eye - Latest news, opinion, video and analysis with a focus on the Middle East and wider region.",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2019-01-21T13:46:00+00:00"
+   },
+   {
+    "url": "https://www.middleeasteye.net/fr/rss",
+    "title": "Section Feed",
+    "entries": 20,
+    "dated": 0,
+    "newest": null
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 1,
+   "newest": "2026-12-21T10:58:00+00:00"
+  }
+ },
+ {
+  "nom": "BBC / BBC Verify",
+  "categorie": "8",
+  "site": "https://www.bbc.com",
+  "zone": "Royaume-Uni",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 51,
+   "newest": "2026-12-22T12:22:30+00:00"
+  }
+ },
+ {
+  "nom": "The Guardian",
+  "categorie": "8",
+  "site": "https://www.theguardian.com",
+  "zone": "Royaume-Uni",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 3,
+   "newest": "2026-12-22T07:59:59+00:00"
+  }
+ },
+ {
+  "nom": "Financial Times",
+  "categorie": "8",
+  "site": "https://www.ft.com",
+  "zone": "Royaume-Uni",
+  "feeds": [
+   {
+    "url": "https://www.ft.com/rss/home/international",
+    "title": "International homepage",
+    "entries": 11,
+    "dated": 11,
+    "newest": "2026-12-22T12:34:06+00:00"
+   }
+  ],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 3,
+   "newest": "2026-12-22T05:00:00+00:00"
+  }
+ },
+ {
+  "nom": "The Economist",
+  "categorie": "8",
+  "site": "https://www.economist.com",
+  "zone": "Royaume-Uni",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Reuters",
+  "categorie": "8",
+  "site": "https://www.reuters.com",
+  "zone": "International",
+  "feeds": [],
+  "home_status": 401,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 2,
+   "newest": "2026-12-22T10:35:38+00:00"
+  }
+ },
+ {
+  "nom": "Associated Press",
+  "categorie": "8",
+  "site": "https://apnews.com",
+  "zone": "États-Unis",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 1,
+   "newest": "2026-12-21T23:56:00+00:00"
+  }
+ },
+ {
+  "nom": "Bloomberg",
+  "categorie": "8",
+  "site": "https://www.bloomberg.com",
+  "zone": "États-Unis",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 3,
+   "newest": "2026-12-22T02:00:37+00:00"
+  }
+ },
+ {
+  "nom": "The New York Times",
+  "categorie": "8",
+  "site": "https://www.nytimes.com",
+  "zone": "États-Unis",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 1,
+   "newest": "2024-05-13T18:54:33+00:00"
+  }
+ },
+ {
+  "nom": "The Washington Post",
+  "categorie": "8",
+  "site": "https://www.washingtonpost.com",
+  "zone": "États-Unis",
+  "feeds": [],
+  "home_status": null,
+  "error": "ReadTimeout: The read operation timed out",
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "The Wall Street Journal",
+  "categorie": "8",
+  "site": "https://www.wsj.com",
+  "zone": "États-Unis",
+  "feeds": [],
+  "home_status": 401,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "CNN",
+  "categorie": "8",
+  "site": "https://www.cnn.com",
+  "zone": "États-Unis",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Wired",
+  "categorie": "8",
+  "site": "https://www.wired.com",
+  "zone": "États-Unis",
+  "feeds": [
+   {
+    "url": "https://www.wired.com/feed/rss",
+    "title": "WIRED",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-22T12:30:00+00:00"
+   },
+   {
+    "url": "https://www.wired.com/feed/",
+    "title": "Feed: All Latest",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T12:30:00+00:00"
+   },
+   {
+    "url": "https://www.wired.com/feed",
+    "title": "Feed: All Latest",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-22T12:30:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Al Jazeera",
+  "categorie": "8",
+  "site": "https://www.aljazeera.com",
+  "zone": "Qatar",
+  "feeds": [
+   {
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "title": "Al Jazeera – Breaking News, World News and Video from Al Jazeera",
+    "entries": 25,
+    "dated": 25,
+    "newest": "2026-12-22T13:05:01+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Bellingcat",
+  "categorie": "8",
+  "site": "https://www.bellingcat.com",
+  "zone": "International",
+  "feeds": [
+   {
+    "url": "https://www.bellingcat.com/feed/",
+    "title": "bellingcat",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-16T15:53:20+00:00"
+   },
+   {
+    "url": "https://www.bellingcat.com/feed",
+    "title": "bellingcat",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-16T15:53:20+00:00"
+   },
+   {
+    "url": "https://www.bellingcat.com/rss",
+    "title": "bellingcat",
+    "entries": 10,
+    "dated": 0,
+    "newest": null
+   },
+   {
+    "url": "https://www.bellingcat.com/rss/",
+    "title": "bellingcat",
+    "entries": 10,
+    "dated": 0,
+    "newest": null
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "OCCRP",
+  "categorie": "8",
+  "site": "https://www.occrp.org",
+  "zone": "International",
+  "feeds": [
+   {
+    "url": "https://www.occrp.org/en/feed",
+    "title": "OCCRP",
+    "entries": 60,
+    "dated": 60,
+    "newest": "2026-12-21T14:48:00+00:00"
+   },
+   {
+    "url": "https://www.occrp.org/en/investigations/feed",
+    "title": "OCCRP Stories About Investigations",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-18T12:46:00+00:00"
+   },
+   {
+    "url": "https://www.occrp.org/en/news/feed",
+    "title": "OCCRP Stories About News",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-21T14:48:00+00:00"
+   },
+   {
+    "url": "https://www.occrp.org/en/scoops/feed",
+    "title": "OCCRP Stories About Scoops",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-17T09:15:00+00:00"
+   },
+   {
+    "url": "https://www.occrp.org/en/projects/feed",
+    "title": "OCCRP Stories About Projects",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-05-10T22:00:00+00:00"
+   },
+   {
+    "url": "https://www.occrp.org/en/features/feed",
+    "title": "OCCRP Stories About Features",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-16T16:10:00+00:00"
+   },
+   {
+    "url": "https://www.occrp.org/en/announcements/feed",
+    "title": "OCCRP Stories About Announcements",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-09T08:39:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Institut Montaigne",
+  "categorie": "9",
+  "site": "https://www.institutmontaigne.org",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.institutmontaigne.org/rss.xml",
+    "title": "Institut Montaigne",
+    "entries": 30,
+    "dated": 30,
+    "newest": "2026-12-22T10:53:15+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "IFRI",
+  "categorie": "9",
+  "site": "https://www.ifri.org",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 403,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 5,
+   "newest": "2026-12-22T12:00:00+00:00"
+  }
+ },
+ {
+  "nom": "IRIS",
+  "categorie": "9",
+  "site": "https://www.iris-france.org",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.iris-france.org/feed/",
+    "title": "IRIS",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-21T16:10:22+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 5,
+   "newest": "2026-12-22T11:04:41+00:00"
+  }
+ },
+ {
+  "nom": "IRSEM",
+  "categorie": "9",
+  "site": "https://www.irsem.fr",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "FRS",
+  "categorie": "9",
+  "site": "https://www.frstrategie.org",
+  "zone": "France",
+  "feeds": [],
+  "home_status": null,
+  "error": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1035)",
+  "gnews": {
+   "status": 200,
+   "entries": 2,
+   "newest": "2026-12-21T14:55:05+00:00"
+  }
+ },
+ {
+  "nom": "Cevipof",
+  "categorie": "9",
+  "site": "https://www.sciencespo.fr/cevipof/",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Fondation Jean-Jaurès",
+  "categorie": "9",
+  "site": "https://www.jean-jaures.org",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.jean-jaures.org/feed/",
+    "title": "Fondation Jean-Jaurès",
+    "entries": 12,
+    "dated": 12,
+    "newest": "2024-09-12T21:53:54+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 6,
+   "newest": "2026-12-22T11:09:52+00:00"
+  }
+ },
+ {
+  "nom": "Fondapol",
+  "categorie": "9",
+  "site": "https://www.fondapol.org",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 1,
+   "newest": "2026-12-14T21:51:30+00:00"
+  }
+ },
+ {
+  "nom": "Terra Nova",
+  "categorie": "9",
+  "site": "https://tnova.fr",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://tnova.fr/rss/",
+    "title": "Flux RSS de Terra Nova",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-17T04:00:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "IFRAP",
+  "categorie": "9",
+  "site": "https://www.ifrap.org",
+  "zone": "France",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 1,
+   "newest": "2026-12-21T13:01:37+00:00"
+  }
+ },
+ {
+  "nom": "CEPA",
+  "categorie": "9",
+  "site": "https://cepa.org",
+  "zone": "États-Unis",
+  "feeds": [
+   {
+    "url": "https://cepa.org/feed/",
+    "title": "CEPA",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-21T21:28:35+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "BISI",
+  "categorie": "9",
+  "site": "https://bisi.org.uk",
+  "zone": "Royaume-Uni",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "ECFR",
+  "categorie": "9",
+  "site": "https://ecfr.eu",
+  "zone": "Europe",
+  "feeds": [
+   {
+    "url": "https://ecfr.eu/feed/",
+    "title": "European Council on Foreign Relations",
+    "entries": 25,
+    "dated": 25,
+    "newest": "2026-12-21T14:49:42+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Carnegie Endowment",
+  "categorie": "9",
+  "site": "https://carnegieendowment.org",
+  "zone": "International",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "DFRLab",
+  "categorie": "9",
+  "site": "https://dfrlab.org",
+  "zone": "États-Unis",
+  "feeds": [
+   {
+    "url": "https://dfrlab.org/feed/",
+    "title": "DFRLab",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-21T11:05:40+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "EDMO",
+  "categorie": "10",
+  "site": "https://edmo.eu",
+  "zone": "UE",
+  "feeds": [],
+  "home_status": null,
+  "error": "RemoteProtocolError: Server disconnected without sending a response.",
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "EU DisinfoLab",
+  "categorie": "10",
+  "site": "https://www.disinfo.eu",
+  "zone": "UE",
+  "feeds": [
+   {
+    "url": "https://www.disinfo.eu/feed/",
+    "title": "EU DisinfoLab",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-17T08:35:38+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "ISD",
+  "categorie": "10",
+  "site": "https://www.isdglobal.org",
+  "zone": "International",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 429,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "AI Forensics",
+  "categorie": "10",
+  "site": "https://aiforensics.org",
+  "zone": "Europe",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "CheckFirst",
+  "categorie": "10",
+  "site": "https://checkfirst.network",
+  "zone": "Europe",
+  "feeds": [
+   {
+    "url": "https://checkfirst.network/feed/",
+    "title": "CheckFirst",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-11-26T10:00:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Reporters sans frontières",
+  "categorie": "10",
+  "site": "https://rsf.org",
+  "zone": "International",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 4,
+   "newest": "2026-12-21T23:00:00+00:00"
+  }
+ },
+ {
+  "nom": "Transparency International France",
+  "categorie": "10",
+  "site": "https://transparency-france.org",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://transparency-france.org/feed/",
+    "title": "Transparency International France",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-04T11:34:41+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Anticor",
+  "categorie": "10",
+  "site": "https://www.anticor.org",
+  "zone": "France",
+  "feeds": [],
+  "home_status": null,
+  "error": "RemoteProtocolError: Server disconnected without sending a response.",
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "La Quadrature du Net",
+  "categorie": "10",
+  "site": "https://www.laquadrature.net",
+  "zone": "France",
+  "feeds": [
+   {
+    "url": "https://www.laquadrature.net/feed/",
+    "title": "La Quadrature du Net",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-18T11:45:18+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 1,
+   "newest": "2026-12-21T11:25:14+00:00"
+  }
+ },
+ {
+  "nom": "Amnesty International France",
+  "categorie": "10",
+  "site": "https://www.amnesty.fr",
+  "zone": "International",
+  "feeds": [
+   {
+    "url": "https://www.amnesty.fr/feed/",
+    "title": "AMNESTY FR",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-18T10:30:25+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 13,
+   "newest": "2026-12-22T13:30:55+00:00"
+  }
+ },
+ {
+  "nom": "Google Threat Intelligence",
+  "categorie": "11",
+  "site": "https://cloud.google.com/blog/topics/threat-intelligence",
+  "zone": "International",
+  "feeds": [
+   {
+    "url": "https://feeds.feedburner.com/threatintelligence/pvexyqv7v0v",
+    "title": "Threat Intelligence",
+    "entries": 20,
+    "dated": 20,
+    "newest": "2026-12-10T10:00:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Microsoft On the Issues",
+  "categorie": "11",
+  "site": "https://blogs.microsoft.com/on-the-issues/",
+  "zone": "International",
+  "feeds": [
+   {
+    "url": "https://blogs.microsoft.com/on-the-issues/feed/",
+    "title": "Microsoft On the Issues",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-17T15:59:13+00:00"
+   },
+   {
+    "url": "https://blogs.microsoft.com/feed/",
+    "title": "The Official Microsoft Blog",
+    "entries": 10,
+    "dated": 10,
+    "newest": "2026-12-08T12:00:02+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Meta Transparency Center",
+  "categorie": "11",
+  "site": "https://transparency.meta.com",
+  "zone": "International",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "OpenAI",
+  "categorie": "11",
+  "site": "https://openai.com",
+  "zone": "International",
+  "feeds": [
+   {
+    "url": "https://openai.com/news/rss.xml",
+    "title": "OpenAI News",
+    "entries": 1487,
+    "dated": 1487,
+    "newest": "2026-12-21T14:00:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 52,
+   "newest": "2026-12-22T11:30:40+00:00"
+  }
+ },
+ {
+  "nom": "Recorded Future",
+  "categorie": "11",
+  "site": "https://www.recordedfuture.com",
+  "zone": "International",
+  "feeds": [
+   {
+    "url": "https://www.recordedfuture.com/feed",
+    "title": "Recorded Future",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-18T00:00:00+00:00"
+   },
+   {
+    "url": "https://www.recordedfuture.com/fr/feed",
+    "title": "Recorded Future",
+    "entries": 50,
+    "dated": 50,
+    "newest": "2026-12-18T00:00:00+00:00"
+   }
+  ],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "Graphika",
+  "categorie": "11",
+  "site": "https://graphika.com",
+  "zone": "International",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ },
+ {
+  "nom": "NewsGuard",
+  "categorie": "11",
+  "site": "https://www.newsguardtech.com",
+  "zone": "International",
+  "feeds": [],
+  "home_status": 200,
+  "error": null,
+  "gnews": {
+   "status": 200,
+   "entries": 0,
+   "newest": null
+  }
+ }
+]
