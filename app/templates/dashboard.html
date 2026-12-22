@@ -1,34 +1,52 @@
 {% extends "base.html" %}{% from "_macros.html" import crit, theme %}
 {% block title %}Tableau de bord{% endblock %}{% block autorefresh %}1{% endblock %}
 {% block content %}
-<h1>Tableau de bord</h1>
-<p class="sub">Situation au {{ now.isoformat()|dt }} — mise à jour automatique à l'arrivée de nouvelles publications.
-{% if not ai_on %}<br><span class="status-wait">Analyse IA inactive</span> (clé API non configurée) : classification par règles et résumés extractifs.{% endif %}</p>
+<div class="eyebrow">Situation · {{ now.isoformat()|dt }}</div>
+<h1>Risques autour de la présidentielle 2027</h1>
+<p class="sub">Veille en sources ouvertes, mise à jour en continu. Les niveaux sont des appréciations indicatives, à valider par un analyste.
+{% if not ai_on %}<br><span class="status-wait">Analyse IA inactive</span> — classification par mots-clés et résumés extraits des sources.{% endif %}</p>
+
+{% if latest %}<div class="ticker rv" aria-label="Dernières publications"><span class="lbl"><span class="dot"></span>Dernières parutions</span>
+  <div class="track" style="--dur:{{ [40, latest|length * 9]|max }}s">{% for rep in range(2) %}{% for a in latest %}<a href="{{ a.url }}" target="_blank" rel="noopener noreferrer"{% if rep %} aria-hidden="true" tabindex="-1"{% endif %}><time>{{ (a.published_at or '')|dt }}</time>{{ a.title }}</a>{% endfor %}{% endfor %}</div></div>{% endif %}
+
 <div class="grid g4">
-  <div class="card kpi"><div class="l">Publications collectées</div><div class="v">{{ "{:,}".format(kpi.total).replace(",", " ") }}</div><div class="d">{% if retention %}{{ "aujourd'hui et hier conservés" if retention == 2 else retention ~ " derniers jours conservés" }} — suppression chaque nuit{% else %}historique complet conservé{% endif %}</div></div>
-  <div class="card kpi"><div class="l">Reçues aujourd'hui</div><div class="v">{{ kpi.today }}</div><div class="d"><a href="/fil?crit=2">{{ kpi.h24_high }} de criticité élevée+ (24 h)</a></div></div>
-  <div class="card kpi"><div class="l">Dernière publication</div><div class="v">{% if latest %}{{ latest[0].published_at|dt }}{% else %}—{% endif %}</div><div class="d">{% if latest %}<span class="ago" data-t="{{ latest[0].published_at }}"></span> · {{ latest[0].publisher or latest[0].s_name }}{% endif %}</div></div>
-  <div class="card kpi"><div class="l">Sources actives</div><div class="v">{{ kpi.sources_on }}</div>
-    <div class="d">{% if kpi.sources_ko %}<a class="status-ko" href="/sources">{{ kpi.sources_ko }} en échec</a>{% else %}<span class="status-ok">aucune en échec</span>{% endif %}{% if kpi.sources_never %} · {{ kpi.sources_never }} jamais collectée(s){% endif %}{% if ai_on and kpi.ai_pending %} · {{ kpi.ai_pending }} en attente d'analyse IA{% endif %}</div></div>
+  <div class="card kpi rv" style="--i:0"><div class="l">Publications en veille</div><div class="v" data-count="{{ kpi.total }}">{{ kpi.total }}</div><div class="d">{% if retention %}{{ "aujourd'hui et hier" if retention == 2 else retention ~ " derniers jours" }} · purge chaque nuit{% else %}historique complet{% endif %}</div></div>
+  <div class="card kpi rv" style="--i:1"><div class="l">Criticité élevée ou critique · 24 h</div><div class="v" data-count="{{ kpi.h24_high }}">{{ kpi.h24_high }}</div><div class="d"><a href="/fil?crit=2">Voir dans le fil →</a></div></div>
+  <div class="card kpi rv" style="--i:2"><div class="l">Dernière parution</div><div class="v sm">{% if latest %}{{ latest[0].published_at|dt }}{% else %}—{% endif %}</div><div class="d">{% if latest %}<span class="ago" data-t="{{ latest[0].published_at }}"></span> · {{ latest[0].publisher or latest[0].s_name }}{% endif %}</div></div>
+  <div class="card kpi rv" style="--i:3"><div class="l">Sources surveillées</div><div class="v" data-count="{{ kpi.sources_on }}">{{ kpi.sources_on }}</div>
+    <div class="d">{% if kpi.sources_ko %}<a class="status-ko" href="/sources">{{ kpi.sources_ko }} en échec</a>{% else %}<span class="status-ok">toutes opérationnelles</span>{% endif %}{% if ai_on and kpi.ai_pending %} · {{ kpi.ai_pending }} en attente d'analyse IA{% endif %}</div></div>
 </div>
+
+<div class="card rv" style="margin-top:16px"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Carte des risques · 24 dernières heures</h2><span class="spacer"></span><span class="meta">Niveaux estimés : <span class="fam-legend lvl-3" style="padding:1px 7px;border-radius:99px;font-size:.62rem">critique</span> <span class="lvl-2" style="padding:1px 7px;border-radius:99px;font-size:.62rem">élevé</span> <span class="lvl-1" style="padding:1px 7px;border-radius:99px;font-size:.62rem">modéré</span></span></div>
+  <div class="riskmap">{% for f in families %}
+    <a class="fam rv l{{ f.level }}{{ ' hot' if f.n and f.level == 3 }}" style="--c:{{ f.color }};--i:{{ loop.index0 }}" href="/fil?theme={{ f.code }}" title="Voir les publications « {{ f.label }} »">
+      <span class="top"><span class="code">{{ f.code }}</span><span class="lvl lvl-{{ f.level }}">{{ {3: 'Critique', 2: 'Élevé', 1: 'Modéré'}.get(f.level, '') }}</span></span>
+      <span class="name">{{ f.label }}</span>
+      <span class="n" data-count="{{ f.n }}">{{ f.n }}<small>publication{{ 's' if f.n != 1 }}</small></span>
+      <span class="bar"><i data-w="{{ (f.n / fam_max * 100)|round|int }}"></i></span>
+      <span class="last">{% if f.last %}{{ f.last.title }}{% else %}Aucune publication récente.{% endif %}</span>
+    </a>{% endfor %}</div>
+</div>
+
 <div class="grid g21" style="margin-top:16px">
-  <div class="card"><h2>Volume quotidien par thème (30 jours)</h2><div class="chartbox"><canvas id="chart-volume"></canvas></div></div>
-  <div class="card"><h2>Répartition par thème (30 jours)</h2><div class="chartbox"><canvas id="chart-themes"></canvas></div></div>
+  <div class="card rv"><h2>Volume quotidien par famille de risque</h2><div class="chartbox"><canvas id="chart-volume"></canvas></div></div>
+  <div class="card rv" style="--i:1"><h2>Répartition</h2><div class="chartbox"><canvas id="chart-themes"></canvas></div></div>
 </div>
-<div class="grid g2" style="margin-top:16px">
-   <div class="card"><h2>Principaux risques (semaine en cours)</h2>
-    <table class="tbl"><tbody>{% for r in risks %}<tr><td><a href="/fil?risk={{ r.code }}">{{ r.code }} {{ r.label }}</a></td><td>{{ r.last }}</td><td>{{ spark(r.counts, 70, 20) }}</td><td class="trend-{{ r.trend }}">{{ r.trend }}</td></tr>
-    {% else %}<tr><td class="meta">Pas encore de données.</td></tr>{% endfor %}</tbody></table></div>
-  <div class="card"><h2>Signaux faibles & sujets émergents</h2>
-    <ul class="list">{% for t in emerging %}<li>« <a href="/fil?q={{ t.term|urlencode }}">{{ t.term }}</a> » <span class="meta">{{ t.recent }} publications · {{ t.sources }} sources{% if t.is_new %} · nouveau{% endif %}</span></li>{% endfor %}
-    {% for a in weak %}<li><span class="tag w">signal faible</span> <a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a></li>{% endfor %}
-    {% if not emerging and not weak %}<li class="meta">Aucun signal détecté pour l'instant (la détection statistique nécessite quelques jours d'historique).</li>{% endif %}</ul></div>
-</div>
+
 <div class="grid g21" style="margin-top:16px">
-  <div class="card"><div class="row"><h2>Dernières publications parues</h2><span class="spacer"></span><a href="/fil">Tout le fil →</a></div>
-    <ul class="list">{% for a in latest %}<li>{{ crit(a.criticity) }} <a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a><br><span class="meta">{{ a.publisher or a.s_name }} · {{ theme(tx, a.theme) }} · publié {{ a.published_at|dt }} <span class="ago" data-t="{{ a.published_at }}"></span></span></li>
-    {% else %}<li class="meta">Aucune publication pour l'instant. Vérifiez que le collecteur est démarré et que les sources sont importées.</li>{% endfor %}</ul></div>
-  <div class="card"><h2>Sources les plus actives (7 jours)</h2>
-    <table class="tbl"><tbody>{% for s in top_sources %}<tr><td>{{ s.name }}</td><td style="text-align:right">{{ s.n }}</td></tr>{% else %}<tr><td class="meta">—</td></tr>{% endfor %}</tbody></table></div>
+  <div class="card rv"><div class="row"><h2>Dernières publications parues</h2><span class="spacer"></span><a href="/fil">Tout le fil →</a></div>
+    <ul class="list">{% for a in latest %}<li class="rv" style="--i:{{ loop.index0 }}">{{ crit(a.criticity) }} <a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a><br><span class="meta"><span><strong>{{ a.publisher or a.s_name }}</strong></span><span>{{ theme(tx, a.theme) }}</span><span>{{ a.published_at|dt }} <span class="ago" data-t="{{ a.published_at }}"></span></span></span></li>
+    {% else %}<li class="meta">Aucune publication pour l'instant.</li>{% endfor %}</ul></div>
+  <div class="grid" style="align-content:start">
+    <div class="card rv"><h2>Risques en mouvement</h2>
+      <table class="tbl"><tbody>{% for r in risks %}<tr><td><a href="/fil?risk={{ r.code }}">{{ r.code }} · {{ r.label }}</a></td><td style="text-align:right">{{ r.last }}</td><td>{{ spark(r.counts, 64, 20) }}</td><td class="trend-{{ r.trend }}">{{ r.trend }}</td></tr>
+      {% else %}<tr><td class="meta">Pas encore de données.</td></tr>{% endfor %}</tbody></table></div>
+    <div class="card rv" style="--i:1"><h2>Sujets émergents</h2>
+      <ul class="list">{% for t in emerging %}<li>« <a href="/fil?q={{ t.term|urlencode }}">{{ t.term }}</a> » <span class="meta">{{ t.recent }} publications · {{ t.sources }} sources{% if t.is_new %} · nouveau{% endif %}</span></li>{% endfor %}
+      {% for a in weak %}<li><span class="tag w">signal faible</span> <a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a></li>{% endfor %}
+      {% if not emerging and not weak %}<li class="meta">Aucun signal détecté pour l'instant.</li>{% endif %}</ul></div>
+    <div class="card rv" style="--i:2"><h2>Sources les plus actives</h2>
+      <table class="tbl"><tbody>{% for s in top_sources %}<tr><td>{{ s.name }}</td><td style="text-align:right" class="mono">{{ s.n }}</td></tr>{% else %}<tr><td class="meta">—</td></tr>{% endfor %}</tbody></table></div>
+  </div>
 </div>
 {% endblock %}

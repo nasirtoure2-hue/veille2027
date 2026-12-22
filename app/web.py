@@ -264,8 +264,22 @@ def dashboard(request: Request, user=Depends(user_dep)):
     weak = db.q("SELECT a.*, s.name s_name FROM articles a JOIN sources s ON s.id=a.source_id WHERE weak_signal=1 ORDER BY a.id DESC LIMIT 5")
     risks = signals.risk_trends(weeks=8)[:8]
     emerging = signals.emerging_terms()[:8]
+    # Carte des risques : les 10 familles, volume sur 24 h et dernière publication de chacune.
+    tx = load()
+    since = signals._utc(hours=24)
+    families = []
+    for code, th in tx.themes.items():
+        like = f'%"{code}"%'
+        n = db.q1("SELECT COUNT(*) n FROM articles WHERE (theme=? OR themes LIKE ?) AND COALESCE(published_at, collected_at) >= ?",
+                  (code, like, since))["n"]
+        last = db.q1("SELECT title, url, published_at FROM articles WHERE theme=? OR themes LIKE ? "
+                     "ORDER BY COALESCE(published_at, collected_at) DESC LIMIT 1", (code, like))
+        families.append({"code": code, "label": th["label"], "color": th.get("color", "#64748b"), "level": int(th.get("level", 0)),
+                         "n": n, "last": last})
+    fam_max = max([f["n"] for f in families] + [1])
     return render(request, "dashboard.html", user, kpi=kpi, by_theme=by_theme, latest=latest, top_sources=top_sources,
-                  recent_alerts=recent_alerts, weak=weak, risks=risks, emerging=emerging, now=now)
+                  recent_alerts=recent_alerts, weak=weak, risks=risks, emerging=emerging, now=now,
+                  families=families, fam_max=fam_max)
 
 
 @app.get("/fil", response_class=HTMLResponse)

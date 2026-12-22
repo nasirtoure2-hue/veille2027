@@ -47,24 +47,28 @@
   // Graphiques du tableau de bord
   if (window.Chart && document.getElementById("chart-volume")) {
     Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
-    Chart.defaults.color = "#5b6470";
+    Chart.defaults.color = "#94a3b8";
+    Chart.defaults.borderColor = "rgba(148,163,184,.12)";
+    Chart.defaults.animation.duration = 1100;
+    Chart.defaults.animation.easing = "easeOutQuart";
     fetch(document.body.dataset.ts || "/api/timeseries?days=30", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (ts) {
       var labels = ts.labels.map(function (d) { return d.slice(8, 10) + "/" + d.slice(5, 7); });
       new Chart(document.getElementById("chart-volume"), {
         type: "bar",
         data: { labels: labels, datasets: ts.themes.map(function (t) {
-          return { label: t.code + " · " + t.label, data: t.data, backgroundColor: t.color, borderWidth: 0, stack: "s" };
-        }).concat([{ type: "line", label: "Criticité élevée ou critique", data: ts.high, borderColor: "#111827", backgroundColor: "#111827",
+          return { label: t.code + " · " + t.label, data: t.data, backgroundColor: t.color, borderWidth: 0, borderRadius: 3, stack: "s" };
+        }).concat([{ type: "line", label: "Criticité élevée ou critique", data: ts.high, borderColor: "#22d3ee", backgroundColor: "#22d3ee",
                      borderWidth: 1.5, pointRadius: 0, tension: .25 }]) },
         options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+          animation: { delay: function (c) { return c.type === "data" ? c.dataIndex * 18 + c.datasetIndex * 40 : 0; } },
           scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } },
           plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } } } }
       });
       var sums = ts.themes.map(function (t) { return t.data.reduce(function (a, b) { return a + b; }, 0); });
       new Chart(document.getElementById("chart-themes"), {
         type: "doughnut",
-        data: { labels: ts.themes.map(function (t) { return t.label; }), datasets: [{ data: sums, backgroundColor: ts.themes.map(function (t) { return t.color; }), borderWidth: 2, borderColor: "#fff" }] },
-        options: { maintainAspectRatio: false, cutout: "62%", plugins: { legend: { position: "right", labels: { boxWidth: 10, font: { size: 11 } } } } }
+        data: { labels: ts.themes.map(function (t) { return t.label; }), datasets: [{ data: sums, backgroundColor: ts.themes.map(function (t) { return t.color; }), borderWidth: 2, borderColor: "#0b1120", hoverOffset: 8 }] },
+        options: { maintainAspectRatio: false, cutout: "68%", animation: { animateRotate: true, duration: 1400 }, plugins: { legend: { position: "right", labels: { boxWidth: 10, font: { size: 11 } } } } }
       });
     });
   }
@@ -74,6 +78,11 @@
     var age = Math.round((Date.now() - new Date(built).getTime()) / 60000);
     var ago = document.getElementById("built-ago");
     if (ago) ago.textContent = age < 60 ? "il y a " + Math.max(0, age) + " min" : "il y a " + Math.round(age / 60) + " h";
+    var pill = document.getElementById("livepill"), ptxt = document.getElementById("livetxt");
+    if (pill && ptxt) {
+      if (age > 20) { pill.classList.add("stale"); ptxt.textContent = "Mise à jour il y a " + (age < 120 ? age + " min" : Math.round(age / 60) + " h"); }
+      else ptxt.textContent = "En direct · maj il y a " + Math.max(0, age) + " min";
+    }
     var stale = document.getElementById("stale");
     if (stale && age > 90) {
       stale.style.display = "block";
@@ -148,5 +157,70 @@
     });
     sf.addEventListener("change", function () { apply(); });
     apply();
+  }
+
+  // ---- Motion design ----
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Horloge (heure de Paris)
+  var clock = document.getElementById("clock");
+  if (clock) {
+    var fmt = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    var tick = function () { clock.firstChild.nodeValue = fmt.format(new Date()); };
+    tick(); setInterval(tick, 1000);
+  }
+
+  // Compteurs animés
+  var countUp = function (el) {
+    var target = parseInt(el.dataset.count, 10); if (isNaN(target)) return;
+    var small = el.querySelector("small"), node = el.firstChild;
+    if (reduce || target === 0) return;
+    var t0 = null, dur = 1100 + Math.min(target, 400);
+    var step = function (ts) {
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      node.nodeValue = Math.round(target * e).toLocaleString("fr-FR");
+      if (k < 1) requestAnimationFrame(step);
+    };
+    node.nodeValue = "0"; requestAnimationFrame(step);
+  };
+
+  // Apparition au défilement (avec décalage) + barres de la carte des risques
+  var reveal = function (el) {
+    el.classList.add("in");
+    el.querySelectorAll("[data-count]").forEach(countUp);
+    if (el.matches("[data-count]")) countUp(el);
+    el.querySelectorAll(".bar i[data-w]").forEach(function (b) { b.style.width = Math.max(2, +b.dataset.w) + "%"; });
+  };
+  var rvs = document.querySelectorAll(".rv");
+  if (reduce || !("IntersectionObserver" in window)) {
+    rvs.forEach(function (el) { el.classList.add("in"); el.querySelectorAll(".bar i[data-w]").forEach(function (b) { b.style.width = Math.max(2, +b.dataset.w) + "%"; }); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { reveal(en.target); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+    var idx = 0;
+    rvs.forEach(function (el) {
+      if (el.classList.contains("item")) { el.style.setProperty("--i", Math.min(idx++ % 8, 7)); }
+      io.observe(el);
+    });
+  }
+
+  // Bandeau défilant : vitesse constante quelle que soit la longueur
+  var track = document.querySelector(".ticker .track");
+  if (track && !reduce) {
+    var w = track.scrollWidth / 2;
+    track.style.setProperty("--dur", Math.max(30, Math.round(w / 55)) + "s");
+  }
+
+  // Effet de lumière qui suit le curseur sur les cartes
+  if (!reduce && window.matchMedia("(pointer:fine)").matches) {
+    document.addEventListener("pointermove", function (e) {
+      var c = e.target.closest && e.target.closest(".card,.item,.fam");
+      if (!c) return;
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    }, { passive: true });
   }
 })();
