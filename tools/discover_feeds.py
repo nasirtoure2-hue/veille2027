@@ -29,8 +29,11 @@ def newest(fp) -> str | None:
     best = None
     for e in fp.entries:
         st = e.get("published_parsed") or e.get("updated_parsed")
-        if st:
-            d = datetime(*st[:6], tzinfo=timezone.utc)
+        try:
+            d = datetime(*st[:6], tzinfo=timezone.utc) if st else None
+        except (TypeError, ValueError):
+            d = None
+        if d:
             best = d if best is None or d > best else best
     return best.isoformat() if best else None
 
@@ -42,7 +45,10 @@ def check_feed(client: httpx.Client, url: str) -> dict | None:
         return None
     if r.status_code != 200 or not r.content:
         return None
-    fp = feedparser.parse(r.content)
+    try:
+        fp = feedparser.parse(r.content)
+    except Exception:
+        return None
     if not fp.entries or not fp.version:
         return None
     dated = sum(1 for e in fp.entries if e.get("published_parsed") or e.get("updated_parsed"))
@@ -50,6 +56,13 @@ def check_feed(client: httpx.Client, url: str) -> dict | None:
 
 
 def discover(row: dict) -> dict:
+    try:
+        return _discover(row)
+    except Exception as e:  # un site ne doit pas interrompre les autres
+        return {**row, "feeds": [], "home_status": None, "error": f"{type(e).__name__}: {str(e)[:120]}"}
+
+
+def _discover(row: dict) -> dict:
     site = row["site"]
     out = {**row, "feeds": [], "home_status": None, "error": None}
     with httpx.Client(timeout=15, follow_redirects=True, headers={"User-Agent": UA, "Accept-Language": "fr,en;q=0.8"}) as c:
