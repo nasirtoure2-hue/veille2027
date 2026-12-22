@@ -27,7 +27,7 @@
   {% if a.excerpt and a.summary_method == 'ia' %}<div class="card" style="margin-top:14px"><details><summary>Extrait d'origine fourni par la source</summary><p class="meta">{{ a.excerpt }}</p></details></div>{% endif %}
   {% if cluster %}<div class="card" style="margin-top:14px"><div class="row"><h2>Publications rapprochées ({{ cluster.article_count }} · {{ cluster.source_count }} sources)</h2><span class="spacer"></span><a href="/sujet/{{ cluster.id }}">Voir le sujet →</a></div>
     {% if cluster_ai.contradictions %}<div class="banner warn"><strong>Informations divergentes détectées :</strong><ul>{% for c in cluster_ai.contradictions %}<li>{{ c.description }} {% for i in c.article_ids %}<a href="/article/{{ i }}">#{{ i }}</a> {% endfor %}</li>{% endfor %}</ul></div>{% endif %}
-    <ul class="list">{% for r in related %}<li>{{ crit(r.criticity) }} <a href="/article/{{ r.id }}">{{ r.title }}</a><br><span class="meta">{{ r.publisher or r.s_name }} · {{ r.published_at|dt }}</span></li>{% endfor %}</ul></div>{% endif %}
+    <ul class="list">{% for r in related %}<li>{{ crit(r.criticity) }} <a href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.title }}</a><br><span class="meta">{{ r.publisher or r.s_name }} · {{ r.published_at|dt }}</span></li>{% endfor %}</ul></div>{% endif %}
 </div>
 <div>
   <div class="card"><h2>Qualification</h2>

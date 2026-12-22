@@ -45,6 +45,8 @@ class Settings:
     )
     http_timeout: float = float(os.environ.get("VEILLE_HTTP_TIMEOUT", "20"))
     max_workers: int = int(os.environ.get("VEILLE_COLLECT_WORKERS", "8"))
+    # Ne conserver que les publications liées à l'élection présidentielle (1 = oui)
+    presidential_only: bool = _bool("VEILLE_PRESIDENTIAL_ONLY", True)
     min_relevance: int = int(os.environ.get("VEILLE_MIN_RELEVANCE", "20"))
     heartbeat_max_s: int = int(os.environ.get("VEILLE_HEARTBEAT_MAX_S", "180"))
     scheduler_tick: int = int(os.environ.get("VEILLE_TICK_SECONDS", "20"))

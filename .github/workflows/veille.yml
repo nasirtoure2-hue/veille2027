@@ -60,6 +60,7 @@ jobs:
         run: |
           python -m app.cli init
           python -m app.cli import-sources
+          python -m app.cli refilter
 
       - name: Collecte, alertes, signaux, purge, synthèses
         run: python -m app.cli run-once

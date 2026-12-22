@@ -10,7 +10,7 @@
   <div><label>&nbsp;</label><button>Filtrer</button></div>
 </form>{% endif %}
 <div class="card" style="margin-top:14px"><div class="tablewrap"><table class="tbl"><thead><tr><th>Date</th><th>Document</th><th>Source</th><th>Type</th><th>Thème</th><th>Fichier</th></tr></thead><tbody>
-{% for a in rows %}<tr><td>{{ (a.published_at or a.collected_at)|dt(False) }}</td><td><a href="/article/{{ a.id }}">{{ a.title }}</a></td><td>{{ a.publisher or a.s_name }}</td><td>{{ DOC_TYPES.get(a.doc_type) }}</td><td>{{ theme(tx, a.theme) }}</td>
+{% for a in rows %}<tr><td>{{ (a.published_at or a.collected_at)|dt(False) }}</td><td><a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a></td><td>{{ a.publisher or a.s_name }}</td><td>{{ DOC_TYPES.get(a.doc_type) }}</td><td>{{ theme(tx, a.theme) }}</td>
 <td>{% if a.local_file %}<a class="btn small" href="/documents/{{ a.id }}/fichier">PDF</a>{% elif a.pdf_url %}<a class="btn sec small" href="{{ a.pdf_url }}" target="_blank" rel="noopener noreferrer">PDF ↗</a>{% else %}<a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">en ligne ↗</a>{% endif %}</td></tr>
 {% else %}<tr><td colspan="6" class="meta">Aucun document.</td></tr>{% endfor %}</tbody></table></div></div>
 {{ pager(page, pages, '/documents?' ~ (qs ~ '&' if qs else '')) }}

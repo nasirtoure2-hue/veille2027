@@ -108,6 +108,48 @@ def _hits(terms: list[Term], text: str) -> tuple[int, list[str]]:
     return score, found
 
 
+# ---- Lien avec l'élection présidentielle française (filtre strict de collecte) ----
+_PRES_FR = re.compile(r"\bpresidentielles?\b|\b(course|candidat\w*|candidature|briguer|conquete) (a |pour |de )?l'? ?elysee\b")
+_PRES_EN = re.compile(r"\bpresidential (election|race|campaign|candidate|bid|vote|ballot|poll|run)s?\b")
+_Y2027 = re.compile(r"\b2027\b")
+_ELEC = re.compile(r"\b(elections?|electora\w*|candidat\w*|campagne|scrutin|primaires?|sondages?|premier tour|second tour|elysee)\b")
+_FRANCE = re.compile(
+    r"\b(france|francais\w*|french|elysee|hexagone|matignon|beauvau|viginum|arcom|cnccfp|insoumis\w*|lfi|rassemblement national|"
+    r"renaissance|republicains|ecologistes|parti socialiste|reconquete|horizons|macron|le pen|bardella|melenchon|retailleau|"
+    r"edouard philippe|attal|glucksmann|lisnard|tondelier|ruffin|roussel|zemmour|wauquiez|knafo|darmanin|villepin|nunez)\b")
+_FOREIGN = re.compile(
+    r"\b(americaine?s?|etats-unis|u\.s\.|united states|american|trump|biden|harris|bresil\w*|brazil\w*|roumani\w*|romania\w*|"
+    r"pologne|poland|polish|portugal\w*|portugaise|colombi\w*|chili\w*|argentin\w*|coree|korea\w*|taiwan\w*|mexi\w*|perou|peru|"
+    r"senegal\w*|ivoirien\w*|cameroun\w*|gabon\w*|tunisi\w*|algeri\w*|venezuel\w*|japan\w*|japon\w*|philippin\w*|indonesi\w*|"
+    r"nigeria\w*|kenya\w*|ghana\w*|turquie|turkey|turkish|iran\w*|ukrain\w*|moldav\w*|georgi\w*|serbi\w*|croati\w*|slovaqu\w*|"
+    r"tcheque|czech|autrich\w*|austria\w*|finland\w*|irland\w*|ireland|islande|iceland|egypt\w*|benin|togo\w*|guinee|mali|niger|"
+    r"bolivi\w*|ecuador|equateur|uruguay|paraguay|costa rica|dominicain\w*|haiti\w*|madagas\w*|malgache\w*|comor\w*|congo\w*|rdc|"
+    r"tchad\w*|burkina\w*|centrafri\w*|rwanda\w*|burundi\w*|ouganda|uganda|zimbabwe\w*|mozambi\w*|angola\w*|liberia\w*|"
+    r"mauritani\w*|djibouti\w*|somali\w*|ethiopi\w*|soudan\w*|sudan\w*|libye|libya\w*|maroc\w*|morocc\w*|liban\w*|syri\w*|"
+    r"israel\w*|irak\w*|iraq\w*|afghan\w*|pakistan\w*|inde|india\w*|sri lanka\w*|bangladesh\w*|chine|china|chinese|chinois\w*|"
+    r"kazakh\w*|belarus\w*|bielorus\w*|lituani\w*|letton\w*|eston\w*|bulgar\w*|hongr\w*|hungar\w*|sloven\w*|grece|greece|greek|"
+    r"chypr\w*|cyprus|nicaragua\w*|honduras|guatemal\w*|salvador\w*|panama\w*|cuba\w*)\b")
+
+
+def is_presidential(title: str, body: str = "") -> bool:
+    """Vrai si la publication se rattache à l'élection présidentielle FRANÇAISE.
+
+    - « présidentielle », « course à l'Élysée »… : retenu, sauf si le texte ne parle que d'un autre pays ;
+    - « presidential election » (anglais) : retenu seulement avec une mention de la France ;
+    - « 2027 » + terme électoral : retenu avec une mention de la France, ou en français sans autre pays."""
+    text = f"{norm(title)} {norm(body)}"
+    fr_pres = bool(_PRES_FR.search(text))
+    en_pres = bool(_PRES_EN.search(text))
+    y2027 = bool(_Y2027.search(text) and _ELEC.search(text))
+    if not (fr_pres or en_pres or y2027):
+        return False
+    if _FRANCE.search(text):
+        return True
+    if _FOREIGN.search(text):
+        return False
+    return fr_pres or (y2027 and not en_pres and bool(re.search(r"\b(le|la|les|des|du|une)\b", text)))
+
+
 def classify(title: str, body: str, source_category: str = "media", tx: Taxonomy | None = None) -> Classification:
     tx = tx or load()
     # Le titre compte double.

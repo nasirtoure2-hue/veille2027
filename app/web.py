@@ -260,7 +260,7 @@ def dashboard(request: Request, user=Depends(user_dep)):
     top_sources = db.q(
         "SELECT COALESCE(a.publisher, s.name) name, COUNT(*) n FROM articles a JOIN sources s ON s.id=a.source_id WHERE a.collected_at >= ? GROUP BY 1 ORDER BY n DESC LIMIT 8",
         (signals._utc(days=7),))
-    recent_alerts = db.q("SELECT * FROM alerts WHERE acknowledged_at IS NULL ORDER BY level DESC, id DESC LIMIT 8")
+    recent_alerts = db.q("SELECT al.*, a.url art_url FROM alerts al LEFT JOIN articles a ON a.id=al.article_id WHERE al.acknowledged_at IS NULL ORDER BY al.level DESC, al.id DESC LIMIT 8")
     weak = db.q("SELECT a.*, s.name s_name FROM articles a JOIN sources s ON s.id=a.source_id WHERE weak_signal=1 ORDER BY a.id DESC LIMIT 5")
     risks = signals.risk_trends(weeks=8)[:8]
     emerging = signals.emerging_terms()[:8]
@@ -347,7 +347,7 @@ def alerts_page(request: Request, level: str = "", kind: str = "", etat: str = "
     w = (" WHERE " + " AND ".join(where)) if where else ""
     per = ALL if STATIC else 50
     total = db.q1(f"SELECT COUNT(*) n FROM alerts{w}", args)["n"]
-    rows = db.q(f"SELECT * FROM alerts{w} ORDER BY id DESC LIMIT ? OFFSET ?", args + [per, (max(1, page) - 1) * per])
+    rows = db.q(f"SELECT al.*, a.url art_url FROM alerts al LEFT JOIN articles a ON a.id=al.article_id{w.replace('level', 'al.level').replace('kind', 'al.kind').replace('acknowledged_at', 'al.acknowledged_at')} ORDER BY al.id DESC LIMIT ? OFFSET ?", args + [per, (max(1, page) - 1) * per])
     return render(request, "alerts.html", user, rows=rows, total=total, page=page, pages=max(1, (total + per - 1) // per),
                   level=level, kind=kind, etat=etat)
 

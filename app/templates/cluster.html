@@ -9,6 +9,6 @@
   {% if ai.evolution %}<h3>Évolution</h3><p>{{ ai.evolution }}</p>{% endif %}
   <p class="method">Analyse automatique ({{ ai.model }}, {{ ai.analyzed_at|dt }}) fondée uniquement sur les publications ci-dessous.</p></div>{% endif %}
 <div class="card" style="margin-top:14px"><h2>Chronologie</h2><table class="tbl"><thead><tr><th>Publié</th><th>Source</th><th>Titre</th><th>Criticité</th></tr></thead><tbody>
-{% for a in arts %}<tr><td>{{ a.published_at|dt }}</td><td>{{ a.publisher or a.s_name }}</td><td><a href="/article/{{ a.id }}">#{{ a.id }} {{ a.title }}</a></td><td>{{ crit(a.criticity) }}</td></tr>{% endfor %}
+{% for a in arts %}<tr><td>{{ a.published_at|dt }}</td><td>{{ a.publisher or a.s_name }}</td><td><a href="{{ a.url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a></td><td>{{ crit(a.criticity) }}</td></tr>{% endfor %}
 </tbody></table></div>
 {% endblock %}

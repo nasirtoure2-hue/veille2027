@@ -28,7 +28,7 @@ from bs4 import BeautifulSoup
 
 from . import alerts, clustering, db
 from .config import settings
-from .taxonomy import classify
+from .taxonomy import classify, is_presidential
 from .text import canonical_url, first_sentences, html_to_text, title_fingerprint
 
 log = logging.getLogger("veille.collector")
@@ -442,6 +442,9 @@ def ingest(source, items: list[RawItem], client: httpx.Client | None = None) -> 
         fulltext = it.extra.get("fulltext", "")
         body = " ".join(x for x in (it.excerpt, fulltext[:4000]) if x)
         c = classify(it.title, body, source["category"])
+        if settings.presidential_only and not is_presidential(it.title, body):
+            st.off_topic += 1
+            continue
         if not source["keep_all"] and c.relevance < settings.min_relevance:
             st.off_topic += 1
             continue

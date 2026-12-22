@@ -68,3 +68,25 @@ def purge(days: int | None = None, now: datetime | None = None) -> dict:
     db.kv_set("last_purge", db.now_iso())
     log.info("Purge : %s", res)
     return res
+
+
+def refilter() -> dict:
+    """Supprime les publications déjà collectées qui ne se rattachent pas à l'élection présidentielle
+    (après activation du filtre VEILLE_PRESIDENTIAL_ONLY), avec leurs alertes et les sujets devenus vides."""
+    from .taxonomy import is_presidential
+
+    if not settings.presidential_only:
+        return {"skipped": True}
+    ids = [r["id"] for r in db.q("SELECT id, title, excerpt FROM articles") if not is_presidential(r["title"], r["excerpt"] or "")]
+    if not ids:
+        return {"articles": 0}
+    with db.tx() as conn:
+        for i in range(0, len(ids), 500):
+            chunk = ids[i:i + 500]
+            marks = ",".join("?" * len(chunk))
+            conn.execute(f"DELETE FROM alerts WHERE article_id IN ({marks})", chunk)
+            conn.execute(f"DELETE FROM articles WHERE id IN ({marks})", chunk)
+        conn.execute("DELETE FROM alerts WHERE cluster_id IS NOT NULL AND cluster_id NOT IN (SELECT DISTINCT cluster_id FROM articles WHERE cluster_id IS NOT NULL)")
+        conn.execute("DELETE FROM clusters WHERE id NOT IN (SELECT DISTINCT cluster_id FROM articles WHERE cluster_id IS NOT NULL)")
+    log.info("Refiltrage présidentielle : %s publication(s) supprimée(s)", len(ids))
+    return {"articles": len(ids)}

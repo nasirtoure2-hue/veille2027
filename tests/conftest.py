@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 os.environ.pop("ANTHROPIC_API_KEY", None)
 os.environ["VEILLE_AI_ENABLED"] = "0"
+os.environ["VEILLE_PRESIDENTIAL_ONLY"] = "0"  # les tests historiques couvrent le filtre général ; voir test_presidential.py
 
 
 @pytest.fixture()
