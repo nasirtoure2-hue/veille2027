@@ -24,7 +24,7 @@ jobs:
     timeout-minutes: 25
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     env:
       VEILLE_DATA_DIR: ${{ github.workspace }}/data
       VEILLE_RETENTION_DAYS: "2"
@@ -87,5 +87,14 @@ jobs:
         with:
           path: _site
 
+      # GitHub renvoie parfois une erreur passagère (« Fetching artifact metadata failed ») : nouvel essai.
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
