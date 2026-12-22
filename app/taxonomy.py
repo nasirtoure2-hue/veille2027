@@ -131,6 +131,11 @@ _FOREIGN = re.compile(
     r"chypr\w*|cyprus|nicaragua\w*|honduras|guatemal\w*|salvador\w*|panama\w*|cuba\w*)\b")
 
 
+# Pages automatiques sans contenu (ex. « Nuku-Hiva : résultats de l'élection présidentielle 2027 »,
+# une page par commune, vide avant le scrutin) : écartées.
+_NOISE = re.compile(r"^[^:]{1,80}:\s*resultats (de l.?|des )?elections? presidentielles?\b")
+
+
 def is_presidential(title: str, body: str = "") -> bool:
     """Vrai si la publication porte sur l'élection présidentielle FRANÇAISE (et seulement la France).
 
@@ -140,6 +145,8 @@ def is_presidential(title: str, body: str = "") -> bool:
        un titre qui nomme la France (ou ses acteurs) est retenu.
     3. Titre neutre : le texte doit parler de la France et d'aucun autre pays."""
     t, b = norm(title), norm(body)
+    if _NOISE.search(t):
+        return False
     text = f"{t} {b}"
     fr_pres = bool(_PRES_FR.search(text))
     en_pres = bool(_PRES_EN.search(text))

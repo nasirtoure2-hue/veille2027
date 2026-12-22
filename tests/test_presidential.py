@@ -95,3 +95,9 @@ def test_fraicheur_et_tri(fresh_db, monkeypatch):
     assert collector.ingest(src, [sans_date]).too_old == 1
     fresh_db.ex("DELETE FROM articles")  # comme après la purge de rétention
     assert collector.ingest(src, items[:1]).duplicates == 1
+
+
+def test_pages_resultats_automatiques_ecartees():
+    from app.taxonomy import is_presidential
+    assert not is_presidential("Nuku-Hiva : résultats de l’élection présidentielle 2027 - RTL")
+    assert is_presidential("Présidentielle 2027 : Bruno Le Maire renonce à sa candidature")
