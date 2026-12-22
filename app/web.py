@@ -272,10 +272,11 @@ def dashboard(request: Request, user=Depends(user_dep)):
         like = f'%"{code}"%'
         n = db.q1("SELECT COUNT(*) n FROM articles WHERE (theme=? OR themes LIKE ?) AND COALESCE(published_at, collected_at) >= ?",
                   (code, like, since))["n"]
-        last = db.q1("SELECT title, url, published_at FROM articles WHERE theme=? OR themes LIKE ? "
-                     "ORDER BY COALESCE(published_at, collected_at) DESC LIMIT 1", (code, like))
+        items = db.q("SELECT a.id, a.title, a.url, a.published_at, a.criticity, COALESCE(a.publisher, s.name) pub "
+                     "FROM articles a JOIN sources s ON s.id=a.source_id WHERE a.theme=? OR a.themes LIKE ? "
+                     "ORDER BY COALESCE(a.published_at, a.collected_at) DESC LIMIT 3", (code, like))
         families.append({"code": code, "label": th["label"], "color": th.get("color", "#64748b"), "level": int(th.get("level", 0)),
-                         "n": n, "last": last})
+                         "n": n, "last": items[0] if items else None, "items": items})
     fam_max = max([f["n"] for f in families] + [1])
     return render(request, "dashboard.html", user, kpi=kpi, by_theme=by_theme, latest=latest, top_sources=top_sources,
                   recent_alerts=recent_alerts, weak=weak, risks=risks, emerging=emerging, now=now,

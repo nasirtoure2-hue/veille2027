@@ -2,54 +2,53 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{% if static %}<meta name="robots" content="noindex, nofollow">{% endif %}
-<title>{% block title %}Veille 2027{% endblock %} — Veille présidentielle 2027</title>
+<title>{% block title %}Veille 2027{% endblock %} — Élections présidentielles 2027</title>
 <link rel="stylesheet" href="/static/app.css?v={{ version }}">
 </head>
 <body data-live="{{ 0 if static else 1 }}" data-autorefresh="{% block autorefresh %}0{% endblock %}"{% if static %} data-built="{{ built_at }}" data-ts="{{ base }}/api/timeseries.json"{% endif %}>
-<div class="topbar"><button id="menu-toggle" aria-label="Menu">☰</button><span class="logo"><i></i></span><strong>Veille 2027</strong></div>
-<div class="layout">
-<aside class="side">
-  <div class="brand"><span class="logo"><i></i></span><span>Veille 2027<small>Risques · présidentielle française</small></span></div>
-  <nav>
-{% set ICONS = {
-  '/': '<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/>',
-  '/fil': '<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2"/>',
-  '/signaux': '<path d="M3 17l5-6 4 4 8-9"/><path d="M14 6h6v6"/>',
-  '/syntheses': '<path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9 13h8M9 17h6"/>',
-  '/documents': '<path d="M3 7h6l2 2h10v10H3z"/>',
-  '/sources': '<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/>',
-  '/admin/regles': '<path d="M4 6h16M4 12h10M4 18h6"/>',
-  '/admin/utilisateurs': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
-  '/admin/journal': '<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>',
-  '/compte': '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'} %}
-    {% macro nav(href, label, extra='') %}<a href="{{ href }}" class="{{ 'on' if (path == href or (href != '/' and path.startswith(href))) else '' }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ ICONS.get(href, '')|safe }}</svg><span>{{ label }}</span>{{ extra|safe }}</a>{% endmacro %}
-    {{ nav('/', 'Tableau de bord') }}
-    {{ nav('/fil', 'Fil de veille') }}
-    {{ nav('/signaux', 'Signaux faibles & tendances') }}
-    {{ nav('/syntheses', 'Synthèses') }}
-    {{ nav('/documents', 'Documents') }}
-    {{ nav('/sources', 'Sources') }}
-    {% if user.role in ('analyst','admin') %}<h4>Analyse</h4>{{ nav('/admin/regles', 'Règles de surveillance') }}{% endif %}
-    {% if user.role == 'admin' %}<h4>Administration</h4>{{ nav('/admin/utilisateurs', 'Utilisateurs') }}{{ nav('/admin/journal', 'Journal & supervision') }}{% endif %}
-    {% if not static %}<h4>Compte</h4>{{ nav('/compte', 'Mon compte') }}{% endif %}
+{% macro nav(href, label) %}<a href="{{ href }}" class="{{ 'on' if (path == href or (href != '/' and path.startswith(href))) else '' }}">{{ label }}</a>{% endmacro %}
+<header class="masthead">
+  <div class="strip wrap">
+    <span id="today" class="today">&nbsp;</span>
+    <span class="spacer"></span>
+    {% if static %}<span class="upd">Mis à jour {{ built_at|dt }} <span id="built-ago"></span></span>
+    {% else %}<span class="upd">{{ user.username }} · {{ ROLES[user.role] }}</span>
+      <form method="post" action="/logout" class="logout"><input type="hidden" name="csrf" value="{{ user.csrf }}"><button class="linkbtn">Se déconnecter</button></form>{% endif %}
+  </div>
+  <div class="title wrap">
+    <a class="name" href="/">Veille 2027</a>
+    <div class="tagline">Élections présidentielles 2027 · Veille des risques en sources ouvertes</div>
+  </div>
+  <nav class="rubriques" aria-label="Rubriques">
+    <div class="wrap navrow">
+      {{ nav('/', 'À la une') }}
+      {{ nav('/fil', 'Fil de veille') }}
+      {{ nav('/signaux', 'Signaux & tendances') }}
+      {{ nav('/syntheses', 'Synthèses') }}
+      {{ nav('/documents', 'Documents') }}
+      {{ nav('/sources', 'Sources') }}
+      {% if user.role in ('analyst','admin') %}{{ nav('/admin/regles', 'Règles') }}{% endif %}
+      {% if user.role == 'admin' %}{{ nav('/admin/utilisateurs', 'Utilisateurs') }}{{ nav('/admin/journal', 'Journal') }}{% endif %}
+      {% if not static %}{{ nav('/compte', 'Mon compte') }}{% endif %}
+      <span class="spacer"></span>
+      <span class="livepill" id="livepill"><span class="dot"></span><span id="livetxt">{{ 'En direct' if not static else 'En continu' }}</span></span>
+      <span class="clock" id="clock" title="Heure de Paris">--:--:--<small>Paris</small></span>
+    </div>
   </nav>
-  {% if static %}<div class="who"><b>Consultation publique</b><br>Mis à jour : {{ built_at|dt }}<br><span id="built-ago"></span></div>
-  {% else %}<div class="who">{{ user.username }} · {{ ROLES[user.role] }}
-    <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ user.csrf }}"><button class="small sec">Se déconnecter</button></form>
-  </div>{% endif %}
-</aside>
-<main class="main">
-  <div class="pagehead"><span class="crumbs">Veille 2027 / <b>{{ self.title() }}</b></span><span class="spacer"></span>
-    <span class="livepill" id="livepill"><span class="dot"></span><span id="livetxt">{{ 'En direct' if not static else 'Collecte en continu' }}</span></span>
-    <span class="clock" id="clock" title="Heure de Paris">--:--:--<small>Paris</small></span></div>
+</header>
+<main class="main wrap">
   {% if not worker_ok and not static %}<div class="banner err"><strong>Collecte interrompue ou non démarrée.</strong> Le processus de collecte n'a pas donné signe de vie {{ worker_hb|ago if worker_hb else 'depuis son installation' }}. Les nouvelles publications n'arrivent plus tant qu'il n'est pas relancé (voir docs/MAINTENANCE.md).</div>{% endif %}
   <div id="live" class="banner info"></div>
   {% if static %}<div id="stale" class="banner err" style="display:none"></div>{% endif %}
-  {% set _photo %}{% block photo %}{% endblock %}{% endset %}{% if _photo|trim %}<div class="photoband ph-{{ _photo|trim }}" aria-hidden="true"></div>{% endif %}
   {% block content %}{% endblock %}
-  <p class="disclaimer">Les niveaux de criticité, résumés et détections sont des appréciations automatiques indicatives, à valider par un analyste. Chaque information renvoie à sa source d'origine. Veille 2027 v{{ version }}.<br>Visuels : bannière composée avec Canva ; photos Unsplash de <a href="https://unsplash.com/@ajaegers" target="_blank" rel="noopener noreferrer">Arnaud Jaegers</a>, <a href="https://unsplash.com/@florianwehde" target="_blank" rel="noopener noreferrer">Florian Wehde</a>, <a href="https://unsplash.com/@tony_cm__" target="_blank" rel="noopener noreferrer">Anthony Choren</a>, <a href="https://unsplash.com/@reskp" target="_blank" rel="noopener noreferrer">Jametlene Reskp</a> et <a href="https://unsplash.com/@howardbouchevereau" target="_blank" rel="noopener noreferrer">Howard Bouchevereau</a> (licence Unsplash). Illustrations d'ambiance, sans lien avec les publications citées.</p>
 </main>
-</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="name">Veille 2027</div>
+    <p>Les niveaux de criticité, résumés et détections sont des appréciations automatiques indicatives, à valider par un analyste. Chaque information renvoie à sa source d'origine ; Veille 2027 n'est pas un média et ne publie aucun article.</p>
+    <p>Illustration de la une : photo de <a href="https://unsplash.com/@ajaegers" target="_blank" rel="noopener noreferrer">Arnaud Jaegers</a> (licence Unsplash), sans lien avec les publications citées. Veille 2027 v{{ version }}.</p>
+  </div>
+</footer>
 <script src="/static/chart.umd.min.js"></script>
 <script src="/static/app.js?v={{ version }}"></script>
 </body>

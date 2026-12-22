@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 {% block title %}Synthèses{% endblock %}
-{% block photo %}urne{% endblock %}
 {% block content %}
 <div class="row"><h1>Synthèses périodiques</h1><span class="spacer"></span>
 {% if user.role in ('analyst','admin') %}<form method="post" action="/syntheses/generer" class="row"><input type="hidden" name="csrf" value="{{ user.csrf }}">

@@ -47,8 +47,8 @@
   // Graphiques du tableau de bord
   if (window.Chart && document.getElementById("chart-volume")) {
     Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
-    Chart.defaults.color = "#94a3b8";
-    Chart.defaults.borderColor = "rgba(148,163,184,.12)";
+    Chart.defaults.color = "#555";
+    Chart.defaults.borderColor = "#e5e5e5";
     Chart.defaults.animation.duration = 1100;
     Chart.defaults.animation.easing = "easeOutQuart";
     fetch(document.body.dataset.ts || "/api/timeseries?days=30", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (ts) {
@@ -56,8 +56,8 @@
       new Chart(document.getElementById("chart-volume"), {
         type: "bar",
         data: { labels: labels, datasets: ts.themes.map(function (t) {
-          return { label: t.code + " · " + t.label, data: t.data, backgroundColor: t.color, borderWidth: 0, borderRadius: 3, stack: "s" };
-        }).concat([{ type: "line", label: "Criticité élevée ou critique", data: ts.high, borderColor: "#22d3ee", backgroundColor: "#22d3ee",
+          return { label: t.code + " · " + t.label, data: t.data, backgroundColor: t.color, borderWidth: 0, borderRadius: 0, stack: "s" };
+        }).concat([{ type: "line", label: "Criticité élevée ou critique", data: ts.high, borderColor: "#1a1a1a", backgroundColor: "#1a1a1a",
                      borderWidth: 1.5, pointRadius: 0, tension: .25 }]) },
         options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
           animation: { delay: function (c) { return c.type === "data" ? c.dataIndex * 18 + c.datasetIndex * 40 : 0; } },
@@ -67,7 +67,7 @@
       var sums = ts.themes.map(function (t) { return t.data.reduce(function (a, b) { return a + b; }, 0); });
       new Chart(document.getElementById("chart-themes"), {
         type: "doughnut",
-        data: { labels: ts.themes.map(function (t) { return t.label; }), datasets: [{ data: sums, backgroundColor: ts.themes.map(function (t) { return t.color; }), borderWidth: 2, borderColor: "#0b1120", hoverOffset: 8 }] },
+        data: { labels: ts.themes.map(function (t) { return t.label; }), datasets: [{ data: sums, backgroundColor: ts.themes.map(function (t) { return t.color; }), borderWidth: 2, borderColor: "#fff", hoverOffset: 6 }] },
         options: { maintainAspectRatio: false, cutout: "68%", animation: { animateRotate: true, duration: 1400 }, plugins: { legend: { position: "right", labels: { boxWidth: 10, font: { size: 11 } } } } }
       });
     });
@@ -207,20 +207,16 @@
   }
 
   // Bandeau défilant : vitesse constante quelle que soit la longueur
-  var track = document.querySelector(".ticker .track");
+  var track = document.querySelector(".flash .track, .ticker .track");
   if (track && !reduce) {
     var w = track.scrollWidth / 2;
     track.style.setProperty("--dur", Math.max(30, Math.round(w / 55)) + "s");
   }
 
-  // Effet de lumière qui suit le curseur sur les cartes
-  if (!reduce && window.matchMedia("(pointer:fine)").matches) {
-    document.addEventListener("pointermove", function (e) {
-      var c = e.target.closest && e.target.closest(".card,.item,.fam");
-      if (!c) return;
-      var r = c.getBoundingClientRect();
-      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      c.style.setProperty("--my", (e.clientY - r.top) + "px");
-    }, { passive: true });
-  }
+  // Date du jour dans l'en-tête (« lundi 22 décembre 2026 »)
+  var today = document.getElementById("today");
+  if (today) today.textContent = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+
+  // Compteurs des chiffres clés
+  document.querySelectorAll(".chiffres [data-count]").forEach(countUp);
 })();
