@@ -35,7 +35,9 @@ def _compile(term: str) -> Term:
     t = norm(term)
     prefix = t.endswith("*")
     t = t.rstrip("*")
-    body = re.escape(t).replace(r"\ ", r"\s+")
+    # espace ou trait d'union interchangeables ; « * » au milieu d'une expression = fin de mot libre
+    parts = re.split(r"([\s\-]+|\*)", t)
+    body = "".join(r"[\s\-]+" if p.strip(" -") == "" and p else r"[a-z0-9\-]*" if p == "*" else re.escape(p) for p in parts)
     pat = r"(?<![a-z0-9])" + body + (r"[a-z0-9\-]*" if prefix else r"(?![a-z0-9])")
     return Term(raw=term.rstrip("*"), pattern=re.compile(pat), weight=weight)
 
@@ -49,6 +51,7 @@ class Taxonomy:
     france: list[Term] = field(default_factory=list)
     critical: dict[int, list[Term]] = field(default_factory=dict)
     actors: dict[str, list[tuple[str, re.Pattern]]] = field(default_factory=dict)
+    levels: dict[str, int] = field(default_factory=dict)
 
     def theme_label(self, code: str | None) -> str:
         if not code:
@@ -74,6 +77,7 @@ def load(path: str | None = None) -> Taxonomy:
         for rcode, risk in th["risks"].items():
             tx.risk_terms[rcode] = [_compile(k) for k in risk["keywords"]]
             tx.risk_theme[rcode] = code
+    tx.levels = {code: int(th.get("level", 0)) for code, th in data["themes"].items()}
     tx.election_strong = [_compile(k) for k in data["election_context"]["strong"]]
     tx.france = [_compile(k) for k in data["election_context"]["france"]]
     tx.critical = {int(lvl): [_compile(k if k.endswith("*") else k + "*") for k in terms] for lvl, terms in data["critical_terms"].items()}
@@ -203,6 +207,8 @@ def classify(title: str, body: str, source_category: str = "media", tx: Taxonomy
         if s:
             crit = lvl
             break
+    # Niveau de la famille de risque (critique / élevé / modéré, estimé par l'utilisateur).
+    crit = max([crit] + [tx.levels.get(th, 0) for th in theme_scores])
     # Une criticité élevée n'a de sens que si la publication est pertinente.
     if relevance < 30:
         crit = min(crit, 1)

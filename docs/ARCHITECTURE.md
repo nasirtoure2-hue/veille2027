@@ -47,7 +47,7 @@
 1. **Échéance** : toutes les 20 s, le collecteur sélectionne les sources dont l'intervalle est écoulé (intervalle doublé à chaque échec, plafonné à 1 h).
 2. **Récupération** : requête conditionnelle (`ETag`, `If-Modified-Since`) — un flux inchangé ne coûte presque rien. Pages HTML : contrôle `robots.txt`, visite limitée aux nouvelles pages.
 3. **Dédoublonnage** : URL canonique (paramètres de suivi retirés) puis empreinte du titre sur 7 jours, toutes sources confondues. L'intégration en base est sérialisée pour garantir ce contrôle.
-4. **Classification par règles** : thèmes A-F, sous-risques, mots-clés, acteurs, pertinence 0-100, criticité 0-3. Sous le seuil de pertinence : écartée (comptabilisée « hors sujet » dans le journal).
+4. **Classification par règles** : thèmes A-J, sous-risques, mots-clés, acteurs, pertinence 0-100, criticité 0-3. Sous le seuil de pertinence : écartée (comptabilisée « hors sujet » dans le journal).
 5. **Enregistrement** : métadonnées + extrait fourni par la source + lien d'origine ; PDF archivé si autorisé.
 6. **Rapprochement** : similarité de titre/extrait avec les publications des 72 dernières heures → sujet (« cluster ») multi-sources.
 7. **Alertes immédiates** : criticité ≥ élevée, source prioritaire, règles de surveillance.

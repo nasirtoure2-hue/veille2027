@@ -54,7 +54,7 @@ def test_refilter_supprime_hors_sujet(fresh_db, monkeypatch):
               (sid, f"https://media.example.org/{i}", f"https://media.example.org/{i}", t, f"h{i}", db.now_iso()))
     db.ex("INSERT INTO alerts(created_at,level,kind,title,article_id,dedup_key) VALUES (?,?,?,?,?,?)", (db.now_iso(), 2, "menace", "x", 2, "k2"))
     monkeypatch.setattr(settings, "presidential_only", True)
-    assert retention.refilter() == {"articles": 1}
+    assert retention.refilter()["articles"] == 1
     assert db.q1("SELECT COUNT(*) n FROM articles")["n"] == 1
     assert db.q1("SELECT COUNT(*) n FROM alerts")["n"] == 0
 
@@ -101,3 +101,36 @@ def test_pages_resultats_automatiques_ecartees():
     from app.taxonomy import is_presidential
     assert not is_presidential("Nuku-Hiva : résultats de l’élection présidentielle 2027 - RTL")
     assert is_presidential("Présidentielle 2027 : Bruno Le Maire renonce à sa candidature")
+
+
+def test_risques_utilisateur(fresh_db, monkeypatch):
+    """Familles de risques de l'utilisateur : classement, niveau, et rejet des publications sans risque."""
+    from app.taxonomy import classify
+    cas = {
+        "Présidentielle 2027 : Viginum détecte une opération Storm-1516": ("A", 3),
+        "Présidentielle : un projet d'attentat contre le siège du parti déjoué": ("B", 3),
+        "Le site de LFI victime d'une attaque DDoS avant la présidentielle": ("C", 3),
+        "Présidentielle : un deepfake de Bardella circule": ("D", 2),
+        "Présidentielle : des drones au-dessus d'une centrale, crainte de sabotage": ("G", 2),
+        "Présidentielle 2027 : le RN essuie un refus des banques": ("H", 1),
+        "Présidentielle : la pénurie d'assesseurs inquiète les maires": ("I", 1),
+        "Présidentielle : la décision sur l'inéligibilité de Marine Le Pen": ("J", 2),
+    }
+    for titre, (theme, crit) in cas.items():
+        c = classify(titre, "")
+        assert c.theme == theme and c.criticity >= crit, (titre, c.theme, c.criticity)
+    assert not classify("Présidentielle 2027 : Bruno Le Maire renonce à sa candidature", "").risks
+
+    from app import collector
+    from app.collector import RawItem
+    from app.config import settings
+    from conftest import add_source
+    monkeypatch.setattr(settings, "presidential_only", True)
+    monkeypatch.setattr(settings, "require_risk", True)
+    sid = add_source(fresh_db, keep_all=1)
+    src = fresh_db.q1("SELECT * FROM sources WHERE id=?", (sid,))
+    items = [RawItem(title="Présidentielle 2027 : Bruno Le Maire renonce", url="https://m.example.org/1", excerpt="Il se retire."),
+             RawItem(title="Présidentielle 2027 : un deepfake vise Bardella", url="https://m.example.org/2", excerpt="Vidéo truquée.")]
+    collector.ingest(src, items)
+    titres = [r["title"] for r in fresh_db.q("SELECT title FROM articles")]
+    assert titres == ["Présidentielle 2027 : un deepfake vise Bardella"]

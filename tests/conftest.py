@@ -10,6 +10,7 @@ os.environ.pop("ANTHROPIC_API_KEY", None)
 os.environ["VEILLE_AI_ENABLED"] = "0"
 os.environ["VEILLE_PRESIDENTIAL_ONLY"] = "0"  # les tests historiques couvrent le filtre général ; voir test_presidential.py
 os.environ["VEILLE_MAX_AGE_HOURS"] = "0"  # fixtures datées : voir test_fraicheur dans test_presidential.py
+os.environ["VEILLE_REQUIRE_RISK"] = "0"  # filtre « au moins un risque » : voir test_risques.py
 
 
 @pytest.fixture()

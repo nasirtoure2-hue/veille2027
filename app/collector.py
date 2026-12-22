@@ -469,6 +469,9 @@ def ingest(source, items: list[RawItem], client: httpx.Client | None = None) -> 
         if settings.presidential_only and not is_presidential(it.title, body):
             st.off_topic += 1
             continue
+        if settings.require_risk and not c.risks:
+            st.off_topic += 1
+            continue
         if not source["keep_all"] and c.relevance < settings.min_relevance:
             st.off_topic += 1
             continue

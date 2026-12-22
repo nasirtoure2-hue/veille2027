@@ -15,72 +15,96 @@ La classification combine (1) des **règles par mots-clés** toujours actives et
 
 ## Score de pertinence (0-100)
 
-Combinaison de la présence de termes de risque (thèmes A-F, pondérés, titre compté double), du rattachement à l'échéance électorale (présidentielle, scrutin, candidats…) et du contexte français. Les publications sous le seuil `VEILLE_MIN_RELEVANCE` (20 par défaut) sont écartées comme hors sujet, sauf pour les sources marquées « tout conserver ». L'analyse IA est réservée aux publications de pertinence ≥ `VEILLE_AI_MIN_RELEVANCE` (35).
+Combinaison de la présence de termes de risque (thèmes A-J, pondérés, titre compté double), du rattachement à l'échéance électorale (présidentielle, scrutin, candidats…) et du contexte français. Les publications sous le seuil `VEILLE_MIN_RELEVANCE` (20 par défaut) sont écartées comme hors sujet, sauf pour les sources marquées « tout conserver ». L'analyse IA est réservée aux publications de pertinence ≥ `VEILLE_AI_MIN_RELEVANCE` (35).
 
-## A. Sécurité et ordre public
-
-| Code | Risque | Exemples de mots-clés |
-|---|---|---|
-| A1 | Terrorisme et extrémisme violent | terroris, attentat, djihad, jihad, dgsi, pnat, extrémis, ultradroite |
-| A2 | Violences politiques | violence politique, violences politiques, political violence, agression d'un élu, agressions d'élus, agressé, permanence vandalisée, permanence saccagée |
-| A3 | Radicalisation | radicalis, groupuscule, dissolution, mouvance, milice |
-| A4 | Menaces contre candidats, élus, institutions | menace de mort, menaces de mort, death threat, menacé, protection rapprochée, tentative d'assassinat, assassinat, harcèlement des élus |
-| A5 | Troubles à l'ordre public | émeute, riot, affrontements, maintien de l'ordre, black bloc, manifestation violente, dégradations, couvre-feu |
-| A6 | Menaces sur les opérations électorales | bureau de vote, bureaux de vote, urnes, fraude électorale, electoral fraud, dépouillement, procurations, listes électorales |
-
-## B. Désinformation et manipulation de l'information
+## A. Ingérences étrangères — niveau estimé : critique
 
 | Code | Risque | Exemples de mots-clés |
 |---|---|---|
-| B1 | Campagnes de désinformation | désinformation, disinformation, misinformation, infox, fake news, fausses informations, fausse information, manipulation de l'information |
-| B2 | Ingérences étrangères (informationnelles) | ingérence, interference, foreign influence, influence étrangère, viginum, doppelgänger, doppelganger, storm-1516 |
-| B3 | Fausses informations sur candidats et institutions | rumeur, fausse rumeur, diffamation, faux site, usurpation, typosquatting, site clone, faux articles |
-| B4 | Manipulation des réseaux sociaux | bots, bot network, faux comptes, fake accounts, inauthentic, comportement inauthentique, astroturf, trolls |
-| B5 | Deepfakes et contenus générés par IA | deepfake, hypertrucage, trucage, contenu généré par ia, ia générative, generative ai, voice cloning, clonage de voix |
-| B6 | Opérations informationnelles coordonnées / cyberactivisme | opération d'influence, influence operation, coordinated, coordonnée, campagne coordonnée, hacktivis, cyberactivis, lutte informationnelle |
+| A1 | Russie et opérations nommées (Matriochka, Storm-1516, CopyCop) | russie, russia, russe, kremlin, poutine, putin, matriochka, matryoshka |
+| A2 | Faux médias, usurpation de logos, faux comptes | faux médias, faux média, faux site, site* miroir, sites clones, usurpation, logo usurpé, logos usurpés |
+| A3 | Mercenaires de l'influence et diaspora | mercenaires de l'influence, mercenaire, officine, société* d'influence, diaspora, agent* d'influence |
+| A4 | Espionnage et agents de proximité | espionnage, espion, espionage, agent* de proximité, agent* étranger, recrutement* par un service, dgsi |
 
-## C. Cyber et numérique
+## B. Terrorisme et violences politiques — niveau estimé : critique
 
 | Code | Risque | Exemples de mots-clés |
 |---|---|---|
-| C1 | Cyberattaques contre les institutions | cyberattaqu, cyber-attaqu, cyberattack, cyber attack, cybersécurité, cybersecurity, piratage, piraté |
-| C2 | Attaques contre les systèmes électoraux | vote électronique, e-voting, système électoral, election infrastructure, procuration en ligne, maprocuration, plateforme électorale |
-| C3 | Rançongiciels et attaques informatiques | rançongiciel, ransomware, lockbit, extorsion, ddos, déni de service, noname057, malware |
-| C4 | Compromission de données sensibles | fuite de données, data breach, data leak, fuite, leak, exfiltration, hack and leak, macronleaks |
-| C5 | Attaques contre les infrastructures numériques | infrastructure critique, infrastructures critiques, critical infrastructure, sabotage, câble sous-marin, panne massive, réseau électrique |
-| C6 | Menaces contre médias et organisations politiques | site du parti, partis politiques, équipe de campagne, campaign staff, média piraté, journalistes visés, espionnage, espionage |
+| B1 | Projet d'attentat et jihadisme | projet d'attentat, attentat, terroris, jihadis, djihadis, jihad, djihad, pnat |
+| B2 | Ultradroite et ultragauche | ultradroite, ultra-droite, ultragauche, ultra-gauche, extrême droite radicale, groupuscule, milice, radicalis |
+| B3 | Menaces de mort et violences contre partis et candidats | menace* de mort, death threat, siège d* parti, siège du rn, siège de lfi, siège de la france insoumise, siège du rassemblement national, siège de renaissance |
+| B4 | Sécurité des meetings et protection des candidats | protection des candidats, protection rapprochée, sécurité des candidats, sécurité des meetings, sécurité du meeting, meeting perturbé, meeting interrompu, meeting sous haute sécurité |
 
-## D. Politique et institutionnel
+## C. Cyberattaques — niveau estimé : critique
 
 | Code | Risque | Exemples de mots-clés |
 |---|---|---|
-| D1 | Instabilité politique et institutionnelle | motion de censure, censure du gouvernement, dissolution, démission du gouvernement, instabilité, crise politique, crise institutionnelle, remaniement |
-| D2 | Crise de confiance envers les institutions | défiance, crise de confiance, confiance dans les institutions, abstention, baromètre de la confiance, cevipof, antiparlementaris |
-| D3 | Contestation des résultats et de la légitimité | contestation des résultats, contester les résultats, élection volée, stolen election, fraude massive, légitimité du scrutin, recours, annulation de l'élection |
-| D4 | Blocage institutionnel | blocage institutionnel, paralysie, article 16, vacance du pouvoir, budget rejeté, shutdown, loi spéciale |
-| D5 | Tensions politiques à risque | polarisation politique, tensions politiques, inéligibilité, ineligibility, exécution provisoire, procès, condamnation, affaire judiciaire |
+| C1 | Piratage de partis et fuites de données de militants | piratage, piraté, hack, cyberattaqu, cyber-attaqu, cyberattack, fuite de données, fuite* de données |
+| C2 | Hack and leak | hack and leak, hack-and-leak, macronleaks, macron leaks, documents piratés, e-mails piratés, mails piratés |
+| C3 | Hameçonnage, DDoS et rançongiciels | hameçonnage, phishing, ddos, déni de service, noname057, rançongiciel, ransomware, logiciel malveillant |
+| C4 | Prestataires, messageries et parrainages électroniques | prestataire* informatique, prestataire* de campagne, chaîne d'approvisionnement, supply chain, messagerie* piratée, messageries chiffrées, messageries cryptées, boucle* signal |
 
-## E. Géopolitique et ingérences étrangères
-
-| Code | Risque | Exemples de mots-clés |
-|---|---|---|
-| E1 | Influence d'États étrangers | russie, russia, kremlin, chine, china, iran, azerbaïdjan, azerbaijan |
-| E2 | Opérations de déstabilisation | déstabilisation, destabiliz, destabilis, guerre hybride, hybrid warfare, hybrid threat, menace hybride, menaces hybrides |
-| E3 | Interférences dans le débat public | ingérence dans les élections, election interference, election meddling, interférence, ingérence étrangère, foreign interference |
-| E4 | Instrumentalisation des tensions internationales | ukraine, gaza, israël, nouvelle-calédonie, outre-mer, afrique, sahel, instrumentalis |
-| E5 | Financement étranger illicite | financement étranger, foreign funding, prêt russe, financement illégal, financement illicite, dark money, corruption, blanchiment |
-| E6 | Réseaux d'influence étrangers | agent d'influence, agents d'influence, réseau d'influence, influence network, lobbying, proxy, relais d'influence, espion |
-
-## F. Sociétal et économique
+## D. Désinformation et IA — niveau estimé : élevé
 
 | Code | Risque | Exemples de mots-clés |
 |---|---|---|
-| F1 | Tensions sociales | tensions sociales, colère sociale, malaise social, fracture sociale, mécontentement |
-| F2 | Mobilisations et mouvements contestataires | grève, strike, mobilisation, manifestation, gilets jaunes, bloquons tout, intersyndicale, blocage |
-| F3 | Polarisation de la société | polarisation, polarization, fracturation, archipellisation, clivage, radicalité |
-| F4 | Violences et tensions communautaires | communautaris, antisémit, antisemit, islamophob, racis, haine, hate crime, violences urbaines |
-| F5 | Crises économiques | dette publique, déficit, agences de notation, dégradation de la note, récession, inflation, pouvoir d'achat, chômage |
-| F6 | Perturbation des transports et services essentiels | pénurie, panne, transports perturbés, grève sncf, grève ratp, blackout, coupure d'électricité, services essentiels |
+| D1 | Deepfakes et clonage de voix | deepfake, deep fake, hypertrucage, vidéo truquée, vidéos truquées, clonage de voix, voix clonée, voice cloning |
+| D2 | Rumeurs sur la santé et faux sondages | rumeur, état de santé, santé du candidat, santé de la candidate, faux sondage, sondage* bidon, sondage* truqué, commission des sondages |
+| D3 | Bots, algorithmes et microciblage | bots, bot, réseau* de bots, algorithme, algorithm, microciblage, micro-ciblage, ciblage politique |
+| D4 | Influenceurs et silence électoral | influenceu, silence électoral, période de réserve, réserve électorale |
+| D5 | Désinformation (général) | désinformation, disinformation, infox, fake news, fausse* information, manipulation de l'information, propagande |
+
+## E. Contestation du résultat — niveau estimé : élevé
+
+| Code | Risque | Exemples de mots-clés |
+|---|---|---|
+| E1 | Accusations de fraude et sincérité du scrutin | fraude, frauduleu, truqué, élection volée, stolen election, sincérité du scrutin, sincérité de l'élection, intégrité du scrutin |
+| E2 | Recours et annulation | recours électoral, recours devant le conseil constitutionnel, recours contre l'élection, contentieux électoral, annulation de l'élection, annuler l'élection, annulation du scrutin, contestation des résultats |
+| E3 | Complotisme, scénario roumain et défiance | complotis, conspiration, scénario roumain, scenario roumain, roumanie, romania, défiance, crise de confiance |
+| E4 | Dates du scrutin | dates du scrutin, date du scrutin, date de la présidentielle, présidentielle anticipée, élection anticipée, report de l'élection, report du scrutin, avancer la présidentielle |
+
+## F. Troubles à l'ordre public — niveau estimé : élevé
+
+| Code | Risque | Exemples de mots-clés |
+|---|---|---|
+| F1 | Émeutes et affrontements | émeute, riot, affrontement, heurts, violences urbaines, black bloc, maintien de l'ordre, ordre public |
+| F2 | Manifestations, 1er-Mai et blocages | manifestation, manifestant, 1er-mai, 1er mai, premier mai, blocage, bloquons tout, grève |
+| F3 | Soirée électorale | soirée électorale, soir du second tour, soir du premier tour, soir de l'élection |
+
+## G. Menaces hybrides — niveau estimé : élevé
+
+| Code | Risque | Exemples de mots-clés |
+|---|---|---|
+| G1 | Sabotage et drones | sabotage, saboté, drone, menace* hybride, guerre hybride, hybrid threat, hybrid warfare, déstabilisation |
+| G2 | Réseau électrique, télécoms et transports | réseau électrique, coupure* d'électricité, blackout, panne géante, télécom, telecom, réseau ferroviaire, infrastructure* de transport |
+| G3 | Câbles sous-marins | câble* sous-marin, cable* sous-marin, undersea cable, submarine cable |
+
+## H. Financement — niveau estimé : modéré
+
+| Code | Risque | Exemples de mots-clés |
+|---|---|---|
+| H1 | Prêts étrangers et refus des banques | prêt* étranger, prêt russe, prêt hongrois, banque* étrangère, refus des banques, banques refusent, refusent de prêter, banque de la démocratie |
+| H2 | Dons dissimulés, prête-noms et cryptoactifs | dons dissimulés, don* illégal, dons illicites, prête-nom, cryptoactif, crypto-actif, cryptomonnaie, bitcoin |
+| H3 | Comptes de campagne et dépenses non déclarées | comptes de campagne, compte de campagne, dépenses non déclarées, dépense* de campagne, financement de la campagne, financement de campagne, cnccfp, plafond des dépenses |
+
+## I. Organisation du vote — niveau estimé : modéré
+
+| Code | Risque | Exemples de mots-clés |
+|---|---|---|
+| I1 | Listes électorales et procurations | listes électorales, liste électorale, inscription* sur les listes, procuration, maprocuration, radiation* des listes, mal inscrit |
+| I2 | Assesseurs et bureaux de vote | assesseur, bureau* de vote, dépouillement, machines à voter |
+| I3 | Outre-mer et vote à l'étranger | outre-mer, ultramarin, vote à l'étranger, français de l'étranger, français établis hors de france, vote par internet, vote électronique, consulat |
+| I4 | Remontée des résultats | remontée des résultats, transmission des résultats, proclamation des résultats, résultats officiels |
+
+## J. Juridique et institutionnel — niveau estimé : modéré
+
+| Code | Risque | Exemples de mots-clés |
+|---|---|---|
+| J1 | Inéligibilité | inéligibilit, inéligible, ineligib, exécution provisoire, procès en appel, cour d'appel |
+| J2 | Parrainages | parrainage, 500 signatures, signatures d'élus |
+| J3 | Décès ou empêchement d'un candidat | décès d'un candidat, décès du candidat, empêchement, candidat empêché, retrait de candidature |
+| J4 | Temps de parole | temps de parole, équité du temps de parole, pluralisme, arcom |
+| J5 | Loi anti-ingérences | loi anti-ingérence, loi contre les ingérences, loi sur les ingérences, proposition de loi* ingérence, loi ingérence, loi* visant à prévenir les ingérences |
 
 ## Acteurs suivis (dictionnaire)
 

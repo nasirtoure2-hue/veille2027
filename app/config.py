@@ -51,6 +51,8 @@ class Settings:
     max_age_hours: int = int(os.environ.get("VEILLE_MAX_AGE_HOURS", "24"))
     # Écarter les publications sans date de parution (fraîcheur invérifiable)
     require_date: bool = _bool("VEILLE_REQUIRE_DATE", True)
+    # Ne retenir que les publications qui évoquent au moins un risque de la taxonomie (config/taxonomy.yaml).
+    require_risk: bool = _bool("VEILLE_REQUIRE_RISK", True)
     min_relevance: int = int(os.environ.get("VEILLE_MIN_RELEVANCE", "20"))
     heartbeat_max_s: int = int(os.environ.get("VEILLE_HEARTBEAT_MAX_S", "180"))
     scheduler_tick: int = int(os.environ.get("VEILLE_TICK_SECONDS", "20"))

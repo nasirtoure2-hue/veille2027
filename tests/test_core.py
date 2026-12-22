@@ -26,7 +26,7 @@ def test_canonical_and_fingerprint():
 
 def test_classify_relevant_and_offtopic():
     c = classify("Ingérence russe : des deepfakes visent la présidentielle 2027", "Des faux comptes amplifient des vidéos truquées.")
-    assert c.relevance >= 60 and c.theme == "B" and "B5" in c.risks and c.criticity >= 2
+    assert c.relevance >= 60 and c.theme == "A" and "D1" in c.risks and "A2" in c.risks and c.criticity == 3
     c2 = classify("Recette de la bûche de Noël", "Une recette gourmande.")
     assert c2.relevance < 20 and c2.theme is None
 

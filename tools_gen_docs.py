@@ -41,10 +41,10 @@ t = ["# Classification des risques et des thématiques", "", "_Document génér�
      "| Élevé | Menace sérieuse ou incident avéré significatif |",
      "| Critique | Menace grave ou imminente, incident majeur |", "",
      "## Score de pertinence (0-100)", "",
-     "Combinaison de la présence de termes de risque (thèmes A-F, pondérés, titre compté double), du rattachement à l'échéance électorale (présidentielle, scrutin, candidats…) et du contexte français. "
+     "Combinaison de la présence de termes de risque (thèmes A-J, pondérés, titre compté double), du rattachement à l'échéance électorale (présidentielle, scrutin, candidats…) et du contexte français. "
      f"Les publications sous le seuil `VEILLE_MIN_RELEVANCE` (20 par défaut) sont écartées comme hors sujet, sauf pour les sources marquées « tout conserver ». L'analyse IA est réservée aux publications de pertinence ≥ `VEILLE_AI_MIN_RELEVANCE` (35).", ""]
 for code, th in tax["themes"].items():
-    t += [f"## {code}. {th['label']}", "", "| Code | Risque | Exemples de mots-clés |", "|---|---|---|"]
+    t += [f"## {code}. {th['label']} — niveau estimé : {({3: 'critique', 2: 'élevé', 1: 'modéré'}).get(th.get('level'), 'non précisé')}", "", "| Code | Risque | Exemples de mots-clés |", "|---|---|---|"]
     for rc, r in th["risks"].items():
         kws = ", ".join(k.split("^")[0].rstrip("*") for k in r["keywords"][:8])
         t.append(f"| {rc} | {r['label']} | {kws} |")

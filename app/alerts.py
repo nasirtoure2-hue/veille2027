@@ -76,7 +76,9 @@ def evaluate_article(a, after_ai: bool = False) -> None:
     tx = load()
     theme_label = tx.theme_label(a["theme"])
     src = a["publisher"] or a["s_name"]
-    if a["criticity"] >= 2:
+    # Toute publication retenue évoque désormais un risque : on n'alerte que sur les familles « critiques »
+    # (ingérences, terrorisme, cyber) et sur les risques « élevés » fortement pertinents.
+    if a["criticity"] >= 3 or (a["criticity"] == 2 and a["relevance"] >= 60):
         create(a["criticity"], "menace", a["title"],
                f"Criticité potentielle {CRITICITY_LABELS[a['criticity']].lower()} — {theme_label}. Source : {src}.",
                article_id=a["id"], theme=a["theme"], dedup_key=f"menace:{a['id']}")

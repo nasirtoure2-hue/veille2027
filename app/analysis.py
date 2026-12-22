@@ -46,7 +46,7 @@ ARTICLE_SCHEMA = {
     "properties": {
         "summary": {"type": "string"},
         "key_points": {"type": "array", "items": {"type": "string"}},
-        "themes": {"type": "array", "items": {"type": "string", "enum": ["A", "B", "C", "D", "E", "F"]}},
+        "themes": {"type": "array", "items": {"type": "string", "enum": list("ABCDEFGHIJ")}},
         "risks": {"type": "array", "items": {"type": "string"}},
         "actors": {
             "type": "array",
@@ -102,7 +102,7 @@ Tu analyses UNE publication à la fois. Règles impératives :
    faible = information de contexte ; modere = risque à suivre ; eleve = menace sérieuse ou incident avéré significatif ; critique = menace grave, imminente ou incident majeur.
 5. "relevance" (0-100) : intérêt de la publication pour la veille sur les risques liés à la présidentielle 2027.
 6. "weak_signal" = true seulement si la publication contient un élément émergent, inhabituel ou précurseur pouvant annoncer un risque futur, encore peu couvert ; justifie dans weak_signal_reason (sinon chaîne vide).
-7. "risks" : codes de sous-risques de la taxonomie ci-dessous (ex. "B2"). "themes" : lettres A-F.
+7. "risks" : codes de sous-risques de la taxonomie ci-dessous (ex. "B2"). "themes" : lettres A-J.
 8. Rédige en français, de façon factuelle, sobre et neutre politiquement. Résumé : 2 à 4 phrases.
 
 Taxonomie :

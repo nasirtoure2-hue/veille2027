@@ -75,7 +75,9 @@ def purge(days: int | None = None, now: datetime | None = None) -> dict:
 def refilter() -> dict:
     """Supprime les publications déjà collectées qui ne se rattachent pas à l'élection présidentielle
     (après activation du filtre VEILLE_PRESIDENTIAL_ONLY), avec leurs alertes et les sujets devenus vides."""
-    from .taxonomy import is_presidential
+    import json
+
+    from .taxonomy import classify, is_presidential
 
     if not settings.presidential_only:
         return {"skipped": True}
@@ -92,10 +94,24 @@ def refilter() -> dict:
         pub = pub if pub.tzinfo else pub.replace(tzinfo=timezone.utc)
         return pub < col - timedelta(hours=settings.max_age_hours)
 
-    ids = [r["id"] for r in db.q("SELECT id, title, excerpt, published_at, collected_at FROM articles")
-           if stale(r) or not is_presidential(r["title"], r["excerpt"] or "")]
+    rows = db.q("SELECT a.id, a.title, a.excerpt, a.published_at, a.collected_at, s.category FROM articles a "
+                "LEFT JOIN sources s ON s.id=a.source_id")
+    ids, updates = [], []
+    for r in rows:
+        if stale(r) or not is_presidential(r["title"], r["excerpt"] or ""):
+            ids.append(r["id"]); continue
+        # Reclassement avec la taxonomie en vigueur ; sans risque identifié, la publication sort de la veille.
+        c = classify(r["title"], r["excerpt"] or "", r["category"] or "media")
+        if settings.require_risk and not c.risks:
+            ids.append(r["id"]); continue
+        updates.append((c.theme, json.dumps(c.themes), json.dumps(c.risks), json.dumps(c.keywords, ensure_ascii=False),
+                        c.relevance, c.criticity, r["id"]))
+    if updates:
+        with db.tx() as conn:
+            conn.executemany("UPDATE articles SET theme=?, themes=?, risks=?, keywords=?, relevance=?, criticity=? "
+                             "WHERE id=? AND (ai_status IS NULL OR ai_status!='done')", updates)
     if not ids:
-        return {"articles": 0}
+        return {"articles": 0, "reclassees": len(updates)}
     with db.tx() as conn:
         for i in range(0, len(ids), 500):
             chunk = ids[i:i + 500]
@@ -105,4 +121,4 @@ def refilter() -> dict:
         conn.execute("DELETE FROM alerts WHERE cluster_id IS NOT NULL AND cluster_id NOT IN (SELECT DISTINCT cluster_id FROM articles WHERE cluster_id IS NOT NULL)")
         conn.execute("DELETE FROM clusters WHERE id NOT IN (SELECT DISTINCT cluster_id FROM articles WHERE cluster_id IS NOT NULL)")
     log.info("Refiltrage présidentielle : %s publication(s) supprimée(s)", len(ids))
-    return {"articles": len(ids)}
+    return {"articles": len(ids), "reclassees": len(updates)}
