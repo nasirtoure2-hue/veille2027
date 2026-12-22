@@ -37,9 +37,11 @@ def import_sources(path: str | None = None, update: bool = True) -> tuple[int, i
             int(s.get("interval", 600)), 1 if s.get("enabled", True) else 0, 1 if s.get("critical") else 0, 1 if s.get("keep_all") else 0,
             1 if s.get("allow_download") else 0, s.get("reliability", "B"), s.get("lang", "fr"), s.get("notes", ""),
         )
-        existing = db.q1("SELECT id FROM sources WHERE key=?", (s["key"],))
+        existing = db.q1("SELECT id, url FROM sources WHERE key=?", (s["key"],))
         if existing:
             if update:
+                if existing["url"] != s["url"]:  # nouvelle adresse : on repart de zéro (pas d'attente due aux échecs passés)
+                    db.ex("UPDATE sources SET consecutive_failures=0, last_error=NULL, last_check_at=NULL, etag=NULL, last_modified=NULL WHERE key=?", (s["key"],))
                 db.ex("""UPDATE sources SET name=?, category=?, type=?, url=?, params=?, interval_seconds=?, enabled=?, critical=?, keep_all=?,
                          allow_download=?, reliability=?, lang=?, notes=? WHERE key=?""", row + (s["key"],))
                 updated += 1
