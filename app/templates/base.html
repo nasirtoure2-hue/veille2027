@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{% if static %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <title>{% block title %}Veille 2027{% endblock %} — Veille présidentielle 2027</title>
 <link rel="stylesheet" href="/static/app.css?v={{ version }}">
 </head>
-<body data-live="1" data-autorefresh="{% block autorefresh %}0{% endblock %}">
+<body data-live="{{ 0 if static else 1 }}" data-autorefresh="{% block autorefresh %}0{% endblock %}"{% if static %} data-built="{{ built_at }}" data-ts="{{ base }}/api/timeseries.json"{% endif %}>
 <div class="topbar"><button id="menu-toggle" aria-label="Menu">☰</button><strong>Veille 2027</strong></div>
 <div class="layout">
 <aside class="side">
@@ -21,15 +21,17 @@
     {{ nav('/sources', 'Sources') }}
     {% if user.role in ('analyst','admin') %}<h4>Analyse</h4>{{ nav('/admin/regles', 'Règles de surveillance') }}{% endif %}
     {% if user.role == 'admin' %}<h4>Administration</h4>{{ nav('/admin/utilisateurs', 'Utilisateurs') }}{{ nav('/admin/journal', 'Journal & supervision') }}{% endif %}
-    <h4>Compte</h4>{{ nav('/compte', 'Mon compte') }}
+    {% if not static %}<h4>Compte</h4>{{ nav('/compte', 'Mon compte') }}{% endif %}
   </nav>
-  <div class="who">{{ user.username }} · {{ ROLES[user.role] }}
+  {% if static %}<div class="who">Consultation publique<br>Mis à jour : {{ built_at|dt }}<br><span id="built-ago"></span></div>
+  {% else %}<div class="who">{{ user.username }} · {{ ROLES[user.role] }}
     <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ user.csrf }}"><button class="small sec">Se déconnecter</button></form>
-  </div>
+  </div>{% endif %}
 </aside>
 <main class="main">
-  {% if not worker_ok %}<div class="banner err"><strong>Collecte interrompue ou non démarrée.</strong> Le processus de collecte n'a pas donné signe de vie {{ worker_hb|ago if worker_hb else 'depuis son installation' }}. Les nouvelles publications n'arrivent plus tant qu'il n'est pas relancé (voir docs/MAINTENANCE.md).</div>{% endif %}
+  {% if not worker_ok and not static %}<div class="banner err"><strong>Collecte interrompue ou non démarrée.</strong> Le processus de collecte n'a pas donné signe de vie {{ worker_hb|ago if worker_hb else 'depuis son installation' }}. Les nouvelles publications n'arrivent plus tant qu'il n'est pas relancé (voir docs/MAINTENANCE.md).</div>{% endif %}
   <div id="live" class="banner info"></div>
+  {% if static %}<div id="stale" class="banner err" style="display:none"></div>{% endif %}
   {% block content %}{% endblock %}
   <p class="disclaimer">Les niveaux de criticité, résumés et détections sont des appréciations automatiques indicatives, à valider par un analyste. Chaque information renvoie à sa source d'origine. Veille 2027 v{{ version }}.</p>
 </main>

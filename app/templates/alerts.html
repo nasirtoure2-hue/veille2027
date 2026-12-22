@@ -1,13 +1,13 @@
 {% extends "base.html" %}{% from "_macros.html" import crit, pager %}
 {% block title %}Alertes{% endblock %}
 {% block content %}
-<h1>Alertes</h1><p class="sub">{{ total }} alerte(s). Les alertes sont aussi envoyées par e-mail aux utilisateurs abonnés (page « Mon compte »).</p>
-<form class="card row" method="get">
+<h1>Alertes</h1><p class="sub">{{ total }} alerte(s). {% if not static %}Les alertes sont aussi envoyées par e-mail aux utilisateurs abonnés (page « Mon compte »).{% endif %}</p>
+{% if not static %}<form class="card row" method="get">
   <div><label>Niveau minimal</label><select name="level"><option value="">Tous</option>{% for k, v in CRIT.items() %}<option value="{{ k }}" {{ 'selected' if level == k|string }}>{{ v }}</option>{% endfor %}</select></div>
   <div><label>Type</label><select name="kind"><option value="">Tous</option>{% for k, v in KINDS.items() %}<option value="{{ k }}" {{ 'selected' if kind == k }}>{{ v }}</option>{% endfor %}</select></div>
   <div><label>État</label><select name="etat"><option value="ouvertes">Ouvertes</option><option value="traitees" {{ 'selected' if etat=='traitees' }}>Traitées</option><option value="toutes" {{ 'selected' if etat=='toutes' }}>Toutes</option></select></div>
   <div><label>&nbsp;</label><button>Filtrer</button></div>
-</form>
+</form>{% endif %}
 <div class="card" style="margin-top:14px"><div class="tablewrap"><table class="tbl"><thead><tr>
   {% if user.role in ('analyst','admin') %}<th><input type="checkbox" id="ack-all" style="width:auto" aria-label="Tout sélectionner"></th>{% endif %}
   <th>Date</th><th>Niveau</th><th>Type</th><th>Alerte</th><th class="hide-sm">E-mail</th><th>État</th></tr></thead><tbody>

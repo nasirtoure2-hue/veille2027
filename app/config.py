@@ -73,6 +73,9 @@ class Settings:
     # Rétention : nombre de jours conservés (0 = tout conserver).
     # 2 = on garde aujourd'hui et hier ; chaque nuit, ce qui précède est supprimé.
     retention_days: int = int(os.environ.get("VEILLE_RETENTION_DAYS", "0"))
+    # Mode « site statique » (publication sur GitHub Pages) : lecture seule, sans connexion
+    static_mode: bool = _bool("VEILLE_STATIC", False)
+    static_base: str = os.environ.get("VEILLE_STATIC_BASE", "").rstrip("/")
     download_pdf: bool = _bool("VEILLE_DOWNLOAD_PDF", True)
     log_max_mb: int = int(os.environ.get("VEILLE_LOG_MAX_MB", "10"))
     log_backups: int = int(os.environ.get("VEILLE_LOG_BACKUPS", "10"))

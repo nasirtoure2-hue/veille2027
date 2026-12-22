@@ -2,8 +2,8 @@
 {% block title %}Fil de veille{% endblock %}
 {% block content %}
 <div class="row"><h1>Fil de veille</h1><span class="spacer"></span><a class="btn sec small" href="/export.csv?{{ qs }}">Exporter (CSV)</a></div>
-<p class="sub">{{ total }} publication(s){% if p %} correspondant aux filtres{% endif %} — les plus récentes en premier, nouvelles publications signalées en direct.</p>
-<form class="card filters" method="get" action="/fil">
+<p class="sub">{% if static %}<span id="count">{{ total }}</span> publication(s) — les plus récentes en premier. Page mise à jour automatiquement par la collecte.{% else %}{{ total }} publication(s){% if p %} correspondant aux filtres{% endif %} — les plus récentes en premier, nouvelles publications signalées en direct.{% endif %}</p>
+<form class="card filters" {% if static %}id="sfilter"{% else %}method="get" action="/fil"{% endif %}>
   <div class="wide"><label>Recherche plein texte</label><input name="q" value="{{ p.q or '' }}" placeholder='ex. ingérence russe, "faux sites", -sport'></div>
   <div><label>Thématique</label><select name="theme"><option value="">Toutes</option>{% for c, t in tx.themes.items() %}<option value="{{ c }}" {{ 'selected' if p.theme == c }}>{{ c }} · {{ t.label }}</option>{% endfor %}</select></div>
   <div><label>Type de risque</label><select name="risk"><option value="">Tous</option>{% for c, t in tx.themes.items() %}<optgroup label="{{ t.label }}">{% for rc, r in t.risks.items() %}<option value="{{ rc }}" {{ 'selected' if p.risk == rc }}>{{ rc }} {{ r.label }}</option>{% endfor %}</optgroup>{% endfor %}</select></div>
@@ -21,8 +21,9 @@
   <div><label><input type="checkbox" name="weak" value="1" {{ 'checked' if p.weak }} style="width:auto"> Signaux faibles</label></div>
   <div class="row"><button>Filtrer</button><a class="btn sec" href="/fil">Réinitialiser</a></div>
 </form>
-<div style="margin-top:14px">
+<div style="margin-top:14px" id="items">
 {% for a in rows %}{{ item(a, tx) }}{% else %}<div class="card meta">Aucune publication ne correspond.</div>{% endfor %}
+{% if static %}<div class="card meta" id="none" style="display:none">Aucune publication ne correspond.</div>{% endif %}
 </div>
 {{ pager(page, pages, '/fil?' ~ (qs ~ '&' if qs else '')) }}
 {% endblock %}

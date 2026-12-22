@@ -48,7 +48,7 @@
   if (window.Chart && document.getElementById("chart-volume")) {
     Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
     Chart.defaults.color = "#5b6470";
-    fetch("/api/timeseries?days=30", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (ts) {
+    fetch(document.body.dataset.ts || "/api/timeseries?days=30", { credentials: "same-origin" }).then(function (r) { return r.json(); }).then(function (ts) {
       var labels = ts.labels.map(function (d) { return d.slice(8, 10) + "/" + d.slice(5, 7); });
       new Chart(document.getElementById("chart-volume"), {
         type: "bar",
@@ -67,5 +67,75 @@
         options: { maintainAspectRatio: false, cutout: "62%", plugins: { legend: { position: "right", labels: { boxWidth: 10, font: { size: 11 } } } } }
       });
     });
+  }
+  // ---- Mode site statique (publication publique) ----
+  var built = document.body.dataset.built;
+  if (built) {
+    var age = Math.round((Date.now() - new Date(built).getTime()) / 60000);
+    var ago = document.getElementById("built-ago");
+    if (ago) ago.textContent = age < 60 ? "il y a " + Math.max(0, age) + " min" : "il y a " + Math.round(age / 60) + " h";
+    var stale = document.getElementById("stale");
+    if (stale && age > 90) {
+      stale.style.display = "block";
+      stale.textContent = "Dernière mise à jour il y a " + (age < 120 ? age + " min" : Math.round(age / 60) + " h") +
+        " : la collecte automatique est peut-être interrompue. Les informations ci-dessous peuvent être dépassées.";
+    }
+  }
+
+  var sf = document.getElementById("sfilter");
+  if (sf) {
+    var norm = function (t) { return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+    var items = Array.prototype.slice.call(document.querySelectorAll("#items .item"));
+    items.forEach(function (el, i) { el._t = norm(el.textContent + " " + el.dataset.actors); el._i = i; });
+    var box = document.getElementById("items"), none = document.getElementById("none"), count = document.getElementById("count");
+    var val = function (n) { var e = sf.elements[n]; return !e ? "" : (e.type === "checkbox" ? (e.checked ? "1" : "") : e.value.trim()); };
+    var apply = function () {
+      var q = norm(val("q")), terms = [], neg = [];
+      (q.match(/"[^"]+"|\S+/g) || []).forEach(function (w) {
+        if (w === "or" || w === "ou") return;
+        var minus = w.charAt(0) === "-"; w = w.replace(/^-/, "").replace(/"/g, "");
+        if (w) (minus ? neg : terms).push(w);
+      });
+      var f = { theme: val("theme"), risk: val("risk"), crit: val("crit"), source: val("source"), category: val("category"),
+                doc: val("doc_type"), weak: val("weak"), kw: norm(val("kw")), actor: norm(val("actor")),
+                pf: val("pub_from"), pt: val("pub_to"), cf: val("col_from"), ct: val("col_to") };
+      var n = 0;
+      items.forEach(function (el) {
+        var d = el.dataset, ok =
+          terms.every(function (t) { return el._t.indexOf(t) >= 0; }) && !neg.some(function (t) { return el._t.indexOf(t) >= 0; }) &&
+          (!f.theme || (" " + d.themes + " ").indexOf(" " + f.theme + " ") >= 0) &&
+          (!f.risk || (" " + d.risks + " ").indexOf(" " + f.risk + " ") >= 0) &&
+          (!f.crit || +d.crit >= +f.crit) && (!f.source || d.src === f.source) && (!f.category || d.cat === f.category) &&
+          (!f.doc || d.doc === f.doc) && (!f.weak || d.weak === "1") &&
+          (!f.kw || norm(d.kw).indexOf(f.kw) >= 0) && (!f.actor || norm(d.actors).indexOf(f.actor) >= 0) &&
+          (!f.pf || (d.pub && d.pub >= f.pf)) && (!f.pt || (d.pub && d.pub <= f.pt)) &&
+          (!f.cf || d.col >= f.cf) && (!f.ct || d.col <= f.ct);
+        el.style.display = ok ? "" : "none";
+        if (ok) n++;
+      });
+      var sort = val("sort"), key = { criticite: "crit", pertinence: "rel" }[sort];
+      var ordered = items.slice().sort(function (a, b) {
+        if (key) return (+b.dataset[key] - +a.dataset[key]) || (a._i - b._i);
+        if (sort === "date_pub") return (b.dataset.pub || "").localeCompare(a.dataset.pub || "") || (a._i - b._i);
+        return a._i - b._i;
+      });
+      ordered.forEach(function (el) { box.insertBefore(el, none || null); });
+      if (count) count.textContent = n;
+      if (none) none.style.display = n ? "none" : "block";
+    };
+    // Préremplissage depuis l'adresse (liens « mot-clé », « risque », « source »… des autres pages)
+    var qp = new URLSearchParams(location.search);
+    qp.forEach(function (v, k) {
+      var e = sf.elements[k];
+      if (e) { if (e.type === "checkbox") e.checked = v === "1"; else e.value = v; }
+    });
+    sf.addEventListener("submit", function (e) {
+      e.preventDefault(); apply();
+      var u = new URLSearchParams();
+      Array.prototype.forEach.call(sf.elements, function (el) { if (el.name && val(el.name)) u.set(el.name, val(el.name)); });
+      history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : ""));
+    });
+    sf.addEventListener("change", function () { apply(); });
+    apply();
   }
 })();

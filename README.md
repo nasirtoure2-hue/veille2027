@@ -44,6 +44,21 @@ http://127.0.0.1:8000. Les lancements suivants démarrent directement. **Ctrl+C*
 Voir **`docs/DEPLOIEMENT.md`** : un petit serveur (VPS) + `sudo bash deploy/install.sh`.
 Hébergement gratuit alwaysdata (version allégée, rétention 2 jours) : **`deploy/alwaysdata/GUIDE.md`**.
 
+## Version publique gratuite (GitHub Actions + GitHub Pages)
+
+Sans serveur ni carte bancaire : le fichier `.github/workflows/veille.yml` exécute la collecte toutes les
+15 minutes sur les serveurs de GitHub, conserve la base dans la branche `data` (aujourd'hui + hier) et publie
+une version **en lecture seule et publique** du site sur `https://COMPTE.github.io/DEPOT/`.
+
+- Mise en route : dépôt **public**, puis Settings → Pages → Source : **GitHub Actions** ; lancer une première
+  fois le workflow (onglet Actions → « Collecte et publication » → Run workflow).
+- Pas de connexion ni de gestion des utilisateurs, pas de réglages depuis le site : les sources se modifient
+  dans `config/sources.yaml` (chaque modification déclenche une publication).
+- Le filtrage du fil se fait dans le navigateur. Si la page n'a pas été mise à jour depuis plus de 90 minutes,
+  un bandeau rouge le signale (collecte peut-être interrompue).
+- GitHub peut retarder les exécutions planifiées, et les désactive après 60 jours sans activité sur le dépôt.
+- Génération locale : `python -m app.static_site --out _site --base /DEPOT`.
+
 ## Documentation
 
 | Document | Contenu |

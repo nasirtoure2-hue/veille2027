@@ -81,7 +81,14 @@ async def _login_redirect(request: Request, exc: LoginRequired):
     return RedirectResponse(f"/login?next={request.url.path}", status_code=303)
 
 
+STATIC = settings.static_mode
+PUBLIC_USER = {"id": 0, "username": "public", "role": "reader", "csrf": "", "email": None}
+ALL = 100000  # mode statique : tout sur une page (filtrage dans le navigateur)
+
+
 def user_dep(request: Request):
+    if STATIC:
+        return PUBLIC_USER
     u = auth.session_user(request.cookies.get(COOKIE))
     if not u:
         raise LoginRequired()
@@ -108,7 +115,8 @@ def render(request: Request, name: str, user, **ctx: Any) -> HTMLResponse:
     open_alerts = db.q1("SELECT COUNT(*) n, MAX(level) m FROM alerts WHERE acknowledged_at IS NULL")
     return templates.TemplateResponse(request, name, {
         "user": user, "tx": tx, "worker_ok": worker_ok, "worker_hb": hb, "open_alerts": open_alerts,
-        "ai_on": settings.ai_available, "retention": settings.retention_days, "path": request.url.path, **ctx,
+        "ai_on": settings.ai_available, "retention": settings.retention_days, "path": request.url.path,
+        "static": STATIC, "base": settings.static_base, "built_at": db.now_iso(), **ctx,
     })
 
 
@@ -263,7 +271,7 @@ def dashboard(request: Request, user=Depends(user_dep)):
 @app.get("/fil", response_class=HTMLResponse)
 def feed(request: Request, page: int = 1, user=Depends(user_dep)):
     p = params_from(request)
-    per = 40
+    per = ALL if STATIC else 40
     total, rows = search_articles(p, per, (max(1, page) - 1) * per)
     sources = db.q("SELECT id, name FROM sources ORDER BY name")
     max_id = db.q1("SELECT MAX(id) m FROM articles")["m"] or 0
@@ -283,7 +291,8 @@ def export_csv(request: Request, user=Depends(user_dep)):
     for r in rows:
         w.writerow([r["id"], r["title"], r["s_name"], r["publisher"] or "", r["published_at"] or "", r["collected_at"], r["url"], tx.theme_label(r["theme"]),
                     ",".join(db.jloads(r["risks"])), CRITICITY_LABELS[r["criticity"]], r["relevance"], r["weak_signal"], r["summary"], r["summary_method"]])
-    db.audit(user["username"], "export_csv", p)
+    if not STATIC:
+        db.audit(user["username"], "export_csv", p)
     return Response("\ufeff" + buf.getvalue(), media_type="text/csv; charset=utf-8",
                     headers={"Content-Disposition": f"attachment; filename=veille2027-{datetime.now():%Y%m%d-%H%M}.csv"})
 
@@ -325,6 +334,8 @@ def cluster_page(request: Request, cid: int, user=Depends(user_dep)):
 @app.get("/alertes", response_class=HTMLResponse)
 def alerts_page(request: Request, level: str = "", kind: str = "", etat: str = "ouvertes", page: int = 1, user=Depends(user_dep)):
     where, args = [], []
+    if STATIC:
+        etat = "toutes"
     if level != "":
         where.append("level >= ?"); args.append(int(level))
     if kind:
@@ -334,7 +345,7 @@ def alerts_page(request: Request, level: str = "", kind: str = "", etat: str = "
     elif etat == "traitees":
         where.append("acknowledged_at IS NOT NULL")
     w = (" WHERE " + " AND ".join(where)) if where else ""
-    per = 50
+    per = ALL if STATIC else 50
     total = db.q1(f"SELECT COUNT(*) n FROM alerts{w}", args)["n"]
     rows = db.q(f"SELECT * FROM alerts{w} ORDER BY id DESC LIMIT ? OFFSET ?", args + [per, (max(1, page) - 1) * per])
     return render(request, "alerts.html", user, rows=rows, total=total, page=page, pages=max(1, (total + per - 1) // per),
@@ -392,7 +403,7 @@ def report_generate(period: str = Form("daily"), csrf: str = Form(""), user=Depe
 def documents(request: Request, page: int = 1, user=Depends(user_dep)):
     p = params_from(request)
     p["docs"] = "1"
-    per = 40
+    per = ALL if STATIC else 40
     total, rows = search_articles(p, per, (max(1, page) - 1) * per)
     return render(request, "documents.html", user, rows=rows, total=total, page=page, pages=max(1, (total + per - 1) // per), p=p,
                   qs="&".join(f"{k}={v}" for k, v in p.items() if k != "docs"))
