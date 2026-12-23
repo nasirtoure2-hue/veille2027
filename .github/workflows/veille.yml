@@ -83,15 +83,43 @@ jobs:
           git commit -q -m "Base au $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data:data
 
+      # GitHub Pages ignore les publications trop rapprochées (~90/h auparavant) : on ne publie
+      # que s'il y a du nouveau depuis la version en ligne, et au plus une fois toutes les 6 min
+      # (au moins toutes les 20 min pour rafraîchir l'heure de mise à jour).
+      - name: Publication nécessaire ?
+        id: gate
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import re, sqlite3, urllib.request
+          from datetime import datetime, timezone
+          now = datetime.now(timezone.utc)
+          url = "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/?nocache=%d" % now.timestamp()
+          try:
+              html = urllib.request.urlopen(url, timeout=20).read().decode("utf-8", "ignore")
+              built = datetime.fromisoformat(re.search(r'data-built="([^"]+)"', html).group(1))
+          except Exception as e:
+              print(f"live=?") ; print("deploy=true"); raise SystemExit
+          c = sqlite3.connect("data/veille.db")
+          last = c.execute("SELECT MAX(collected_at) FROM articles").fetchone()[0]
+          new = bool(last) and datetime.fromisoformat(last) > built
+          age = (now - built).total_seconds() / 60
+          print(f"age={age:.0f}")
+          print("deploy=" + ("true" if (new and age >= 6) or age >= 20 else "false"))
+          PY
+          cat "$GITHUB_OUTPUT"
+
       - name: Génération du site
+        if: steps.gate.outputs.deploy == 'true'
         run: python -m app.static_site --out _site --base "/${{ github.event.repository.name }}"
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.gate.outputs.deploy == 'true'
         with:
           path: _site
 
       # GitHub renvoie parfois une erreur passagère (« Fetching artifact metadata failed ») : nouvel essai.
       - id: deploy
+        if: steps.gate.outputs.deploy == 'true'
         uses: actions/deploy-pages@v4
         continue-on-error: true
 
